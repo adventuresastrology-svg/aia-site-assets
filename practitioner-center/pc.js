@@ -1086,7 +1086,7 @@ function pcPlacementTitle(ctx, body, fallbackTitle){
   return pcEsc(fallbackTitle || base);
 }
 function pcPlacementBody(ctx, entry){
-  if (!entry) return '<p class="pc-muted">No library text for this placement yet.</p>';
+  if (!entry) return (window.PC_CONFIG && window.PC_CONFIG.demo) ? '<p class="pc-muted">The demo includes the full library for the sample client and the Big 3 for everyone. Subscribers get the complete library for every client.</p>' : '<p class="pc-muted">No library text for this placement yet.</p>';
   if (ctx.opts.short) return pcP(pcSentences(entry.plainEnglish, 2)) + pcLabel('Try this', pcSentences(entry.whatHelps, 2));
   return pcLabel('In plain English', entry.plainEnglish) + pcLabel('Your strength', entry.strength) +
     pcLabel('Growth edge', entry.shadow || entry.growthPattern) + pcLabel('In real life', entry.realLife || entry.theGift) + pcLabel('What helps', entry.whatHelps);
@@ -1908,7 +1908,7 @@ PcSupaStore.prototype = {
 };
 
 /* Demo store: nothing leaves the page and nothing is kept after closing it. */
-function PcDemoStore(lib){ this.lib = lib; this.user = null; this.db = {clients: [], sessions: [], reports: []}; this.prof = {display_name: 'Demo Practitioner', business_name: '', approved: true, closing_note: ''}; }
+function PcDemoStore(lib){ this.lib = lib; this.user = null; var seed = (window.PC_CONFIG && window.PC_CONFIG.demoClients) || []; this.db = {clients: JSON.parse(JSON.stringify(seed)), sessions: [], reports: []}; this.prof = {display_name: 'Demo Practitioner', business_name: '', approved: true, closing_note: ''}; }
 function pcId(){ return 'd' + Math.random().toString(36).slice(2, 10); }
 function pcP_(v){ return Promise.resolve(v); }
 PcDemoStore.prototype = {
@@ -2461,6 +2461,7 @@ PcDemoStore.prototype = {
     var chips = '';
     for (var i = 0; i < PC_REPORTS.length; i++) {
       var R = PC_REPORTS[i], on = b.reports.indexOf(R.id) >= 0;
+      if (CFG.demo && (CFG.demoHide || ['year', 'numerology']).indexOf(R.id) >= 0) continue;
       chips += '<button class="pc-rchip' + (on ? ' is-on' : '') + '" style="--rc:' + R.color + '" data-act="report" data-v="' + R.id + '" title="' + esc(R.tagline) + '"><span class="pc-rchip-i">' + R.icon + '</span>' + esc(R.name) + (on ? '<b>✓</b>' : '') + '</button>';
     }
     var bar = '<div class="pc-card pc-stick pc-toolbar"><div class="pc-bar-row"><div class="pc-optrow"><span>Length</span><div class="pc-switch">' + ['full','concise','snapshot'].map(function(k){ return '<button class="' + (b.length === k ? 'is-on' : '') + '" data-act="length" data-v="' + k + '">' + {full: 'Full', concise: 'Concise', snapshot: 'Key cards'}[k] + '</button>'; }).join('') + '</div></div>' +
