@@ -2077,7 +2077,7 @@ PcDemoStore.prototype = {
     var mode = S.authMode || 'in';
     var h = '<div class="pc-screen"><div class="pc-auth pc-card"><span class="pc-lock">Private practitioner area</span>';
     if (mode === 'in') h += '<h2>Welcome back</h2><p class="pc-muted">Sign in to see your clients. Each practitioner sees only their own files.</p>';
-    else if (mode === 'up') h += '<h2>Create your practitioner account</h2><p class="pc-muted">After you confirm your email, Risa approves new practitioners before client files open.</p>';
+    else if (mode === 'up') h += '<h2>Create your practitioner account</h2><p class="pc-muted">After you confirm your email, subscribe and your client files open right away.</p>';
     else h += '<h2>Reset your password</h2><p class="pc-muted">We will email you a reset link.</p>';
     h += msgHTML();
     if (mode === 'up') h += '<label class="pc-f"><span>Your name (shown on reports)</span><input class="pc-in" id="pc-a-name" autocomplete="name"></label>';
@@ -2085,7 +2085,7 @@ PcDemoStore.prototype = {
     if (mode !== 'reset') h += '<label class="pc-f"><span>Password' + (mode === 'up' ? ' (8+ characters)' : '') + '</span><input class="pc-in" id="pc-a-pw" type="password" autocomplete="' + (mode === 'up' ? 'new-password' : 'current-password') + '"></label>';
     h += '<button class="pc-btn big" data-act="auth"' + (S.busy ? ' disabled' : '') + '>' + (mode === 'in' ? 'Sign in' : mode === 'up' ? 'Create account' : 'Send reset link') + '</button>';
     h += '<p style="margin-top:14px">' + (mode !== 'in' ? '<button class="pc-link" data-act="authmode" data-v="in">Back to sign in</button>' : '<button class="pc-link" data-act="authmode" data-v="up">New here? Create an account</button> · <button class="pc-link" data-act="authmode" data-v="reset">Forgot password</button>') + '</p>';
-    h += '<p class="pc-soon"><strong>New here?</strong> The Practitioner Center is $23 a month. Create an account, subscribe, and Risa will approve you. <a href="/practitioner-reports">Learn more</a></p>';
+    h += '<p class="pc-soon"><strong>New here?</strong> The Practitioner Center is $23 a month. Create an account, subscribe, and you are in right away. <a href="/practitioner-reports">Learn more</a></p>';
     if (CFG.demo) h += '<p class="pc-note">Demo mode: type anything to sign in. Nothing you enter is saved or sent anywhere, and it all disappears when you close the page.</p>';
     return h + '</div></div>';
   }
@@ -2116,8 +2116,20 @@ PcDemoStore.prototype = {
     if (u.id && /^[A-Za-z0-9_-]{1,200}$/.test(String(u.id))) q.push('client_reference_id=' + u.id);
     return PC_PAY_LINK + (q.length ? '?' + q.join('&') : '');
   }
+  function pcWatchApproval(){
+    if (S._watch || !S.store || !S.store.live) return;
+    var tries = 0;
+    S._watch = setInterval(function(){
+      tries++;
+      if (!S.user || (S.profile && S.profile.approved) || tries > 300) { clearInterval(S._watch); S._watch = null; return; }
+      S.store.profile().then(function(p){
+        if (p && p.approved && S._watch) { clearInterval(S._watch); S._watch = null; afterLogin(S.user); }
+      }).catch(function(){});
+    }, 6000);
+  }
   function pendingView(){
-    return '<div class="pc-screen"><div class="pc-auth pc-card"><span class="pc-lock">Almost there</span><h2>Your account is waiting for approval</h2><p>Thank you for joining, ' + esc(S.profile.display_name) + '! Risa reviews each new practitioner before client files and the interpretation library open. You will be able to sign in and start right away once you are approved.</p><p><a class="pc-btn" href="' + esc(pcPayLink()) + '" target="_blank" rel="noopener">Subscribe for $23 a month</a></p><p class="pc-soon">Payment is handled securely by Stripe, with your email already filled in. Once your subscription comes through, Risa approves your account by hand. Then tap Check again. You can cancel any time.</p><button class="pc-btn ghost" data-act="recheck">Check again</button></div></div>';
+    pcWatchApproval();
+    return '<div class="pc-screen"><div class="pc-auth pc-card"><span class="pc-lock">One step left</span><h2>Start your subscription</h2><p>Welcome, ' + esc(S.profile.display_name) + '! Your account is ready. Subscribe below and your client files, chart studio and the interpretation library open right away.</p><p><a class="pc-btn" href="' + esc(pcPayLink()) + '" target="_blank" rel="noopener">Subscribe for $23 a month</a></p><p class="pc-soon">Payment is handled securely by Stripe, with your email already filled in. Keep this page open: it opens on its own within a minute of your payment. You can cancel any time.</p><button class="pc-btn ghost" data-act="recheck">Check again</button></div></div>';
   }
 
   /* ---------- settings ---------- */
