@@ -2077,7 +2077,7 @@ PcDemoStore.prototype = {
     var mode = S.authMode || 'in';
     var h = '<div class="pc-screen"><div class="pc-auth pc-card"><span class="pc-lock">Private practitioner area</span>';
     if (mode === 'in') h += '<h2>Welcome back</h2><p class="pc-muted">Sign in to see your clients. Each practitioner sees only their own files.</p>';
-    else if (mode === 'up') h += '<h2>Create your practitioner account</h2><p class="pc-muted">After you confirm your email, subscribe and your client files open right away.</p>';
+    else if (mode === 'up') h += '<h2>Create your practitioner account</h2><p class="pc-muted">Create your account, then subscribe and your client files open right away.</p>';
     else h += '<h2>Reset your password</h2><p class="pc-muted">We will email you a reset link.</p>';
     h += msgHTML();
     if (mode === 'up') h += '<label class="pc-f"><span>Your name (shown on reports)</span><input class="pc-in" id="pc-a-name" autocomplete="name"></label>';
