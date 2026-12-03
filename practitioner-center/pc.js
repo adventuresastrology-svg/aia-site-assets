@@ -1973,6 +1973,7 @@ PcDemoStore.prototype = {
       S.store = new PcSupaStore(CFG.supabaseUrl, CFG.supabaseKey);
     }
     if (S.store.live) S.store.sb.auth.onAuthStateChange(function(ev){ if (ev === 'PASSWORD_RECOVERY') { S.recovery = true; render(); } });
+    if (CFG.demo && CFG.demoAutoStart !== false) { S._demoOpen = true; S.store.signIn('visitor@demo.example').then(afterLogin).catch(function(){ render(); }); return; }
     S.store.session().then(function(u){ if (u) afterLogin(u); else render(); }).catch(function(){ render(); });
   }
   function afterLogin(u){
@@ -1985,7 +1986,7 @@ PcDemoStore.prototype = {
         applyLibrary();
         if (!libCount()) { S.lib = null; if (p.is_admin) { S.lib = {}; S.step = 'settings'; S.msg = {ok: 'Welcome! First, load your interpretation library below.'}; } }
         return S.store.clients();
-      }).then(function(cl){ S.clients = cl; return loadHome(); }).then(function(){ render(); var h = libCount() ? readHandoff() : null; if (h) applyHandoff(h); });
+      }).then(function(cl){ S.clients = cl; return loadHome(); }).then(function(){ render(); var h = libCount() ? readHandoff() : null; if (h) applyHandoff(h); if (S._demoOpen) { S._demoOpen = false; if (S.clients.length) { S.step = 'clients'; S.ctab = 'overview'; openClient(S.clients[0].id); } } });
     }).catch(fail);
   }
 
