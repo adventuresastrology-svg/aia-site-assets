@@ -2084,7 +2084,7 @@ PcDemoStore.prototype = {
     if (mode !== 'reset') h += '<label class="pc-f"><span>Password' + (mode === 'up' ? ' (8+ characters)' : '') + '</span><input class="pc-in" id="pc-a-pw" type="password" autocomplete="' + (mode === 'up' ? 'new-password' : 'current-password') + '"></label>';
     h += '<button class="pc-btn big" data-act="auth"' + (S.busy ? ' disabled' : '') + '>' + (mode === 'in' ? 'Sign in' : mode === 'up' ? 'Create account' : 'Send reset link') + '</button>';
     h += '<p style="margin-top:14px">' + (mode !== 'in' ? '<button class="pc-link" data-act="authmode" data-v="in">Back to sign in</button>' : '<button class="pc-link" data-act="authmode" data-v="up">New here? Create an account</button> · <button class="pc-link" data-act="authmode" data-v="reset">Forgot password</button>') + '</p>';
-    h += '<p class="pc-soon"><strong>Coming soon:</strong> $23/month for practitioners. <a href="/practitioner-reports">Join the waitlist</a></p>';
+    h += '<p class="pc-soon"><strong>New here?</strong> The Practitioner Center is $23 a month. Create an account, subscribe, and Risa will approve you. <a href="/practitioner-reports">Learn more</a></p>';
     if (CFG.demo) h += '<p class="pc-note">Demo mode: type anything to sign in. Nothing you enter is saved or sent anywhere, and it all disappears when you close the page.</p>';
     return h + '</div></div>';
   }
@@ -2108,8 +2108,15 @@ PcDemoStore.prototype = {
   function recoveryView(){
     return '<div class="pc-screen"><div class="pc-auth pc-card"><h2>Choose a new password</h2>' + msgHTML() + '<label class="pc-f"><span>New password (8+ characters)</span><input class="pc-in" id="pc-r-pw" type="password" autocomplete="new-password"></label><button class="pc-btn big" data-act="setpw">Save new password</button></div></div>';
   }
+  var PC_PAY_LINK = 'https://buy.stripe.com/9B6eVe6MS5BkgJUbde9Ve00';
+  function pcPayLink(){
+    var u = S.user || {}, q = [];
+    if (u.email) q.push('prefilled_email=' + encodeURIComponent(u.email));
+    if (u.id && /^[A-Za-z0-9_-]{1,200}$/.test(String(u.id))) q.push('client_reference_id=' + u.id);
+    return PC_PAY_LINK + (q.length ? '?' + q.join('&') : '');
+  }
   function pendingView(){
-    return '<div class="pc-screen"><div class="pc-auth pc-card"><span class="pc-lock">Almost there</span><h2>Your account is waiting for approval</h2><p>Thank you for joining, ' + esc(S.profile.display_name) + '! Risa reviews each new practitioner before client files and the interpretation library open. You will be able to sign in and start right away once you are approved.</p><button class="pc-btn ghost" data-act="recheck">Check again</button></div></div>';
+    return '<div class="pc-screen"><div class="pc-auth pc-card"><span class="pc-lock">Almost there</span><h2>Your account is waiting for approval</h2><p>Thank you for joining, ' + esc(S.profile.display_name) + '! Risa reviews each new practitioner before client files and the interpretation library open. You will be able to sign in and start right away once you are approved.</p><p><a class="pc-btn" href="' + esc(pcPayLink()) + '" target="_blank" rel="noopener">Subscribe for $23 a month</a></p><p class="pc-soon">Payment is handled securely by Stripe, with your email already filled in. Once your subscription comes through, Risa approves your account by hand. Then tap Check again. You can cancel any time.</p><button class="pc-btn ghost" data-act="recheck">Check again</button></div></div>';
   }
 
   /* ---------- settings ---------- */
