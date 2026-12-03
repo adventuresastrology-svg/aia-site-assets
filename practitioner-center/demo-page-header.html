@@ -1,0 +1,19 @@
+<!-- Practitioner Center: public demo (nothing is saved). Code: github.com/adventuresastrology-svg/aia-site-assets -->
+<script>
+window.PC_CONFIG = {"demo":true,"idleMinutes":60,"demoClients":[{"id":"sample1","name":"Juniper Hale (sample client)","pronouns":"she/her","email":"","notes":"A made-up client for trying out the Practitioner Center. Open Report Library to build her reading, or Chart Design to try the chart tools.","y":1990,"mo":3,"d":14,"h":7,"mi":45,"timeKnown":true,"lat":45.5152,"lon":-122.6784,"tz":"America/Los_Angeles","placeLabel":"Portland, Oregon","house":"E","chironLon":null}]};
+(function(){
+  var B = "https://cdn.jsdelivr.net/gh/adventuresastrology-svg/aia-site-assets@71ddba53e710ed895755c56dcde367da6d436d66/practitioner-center/";
+  var SRC = ["https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js", B + "pc-demo-lib.js", B + "pc.js"];
+  function next(i){ if (i >= SRC.length) return; var s = document.createElement("script"); s.src = SRC[i]; s.onload = function(){ next(i + 1); }; document.body.appendChild(s); }
+  function start(){
+    if (document.getElementById("pc-root")) return;
+    var host = document.querySelector("#sections") || document.querySelector("main") || document.body;
+    var wrap = document.createElement("section");
+    wrap.style.cssText = "padding:32px 16px 48px;background:#f6efe3";
+    wrap.innerHTML = '<div style="max-width:1100px;margin:0 auto 14px;padding:12px 16px;border:1px solid #d9c9a8;border-radius:12px;background:#fffaf1;font-family:Georgia,serif;font-size:16px;color:#2b2135">You are in the <b>Practitioner Center demo</b>. Type any email and password to sign in. A sample client is waiting for you. Nothing you enter is saved. <a href="/practitioner-reports" style="color:#0f9e94;font-weight:bold">See plans and join</a></div><div id="pc-root"></div>';
+    host.insertBefore(wrap, host.firstChild);
+    next(0);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();
+</script>

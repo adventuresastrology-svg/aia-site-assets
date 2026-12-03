@@ -1,0 +1,128 @@
+<!-- Practitioner Center feature page (pcf v1.0) | Adventures In Astrology | images and sample PDF: github.com/adventuresastrology-svg/aia-site-assets/practitioner-center/showcase -->
+<style>
+.pcf-wrap{max-width:1040px;margin:0 auto;padding:28px 18px 10px;color:#16302A !important;font-family:'EB Garamond',Georgia,serif !important;font-size:19px;line-height:1.6}
+.pcf-wrap *{box-sizing:border-box}
+.pcf-wrap p{color:#16302A !important}
+.pcf-wrap a{color:#0E6058 !important}
+.pcf-hero{background:#F4EFE4 !important;border:1px solid #C9E1DD;border-radius:18px;padding:36px 28px;text-align:center}
+.pcf-tag{display:inline-block;background:#C9E1DD !important;color:#0E6058 !important;border-radius:999px;padding:5px 16px;font-family:'Cinzel',Georgia,serif !important;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px}
+.pcf-wrap h2.pcf-title{font-family:'Cinzel',Georgia,serif !important;color:#4E3F7A !important;font-size:clamp(30px,5vw,42px);line-height:1.15;margin:4px 0 12px;letter-spacing:.02em}
+.pcf-lead{max-width:700px;margin:0 auto 20px !important}
+.pcf-price{display:inline-block;background:#4E3F7A !important;color:#fff !important;border-radius:14px;padding:12px 24px;font-family:'Cinzel',Georgia,serif !important;font-size:22px;letter-spacing:.03em}
+.pcf-price span{display:block;font-family:'EB Garamond',Georgia,serif !important;font-size:16px;letter-spacing:0;color:#fff !important;opacity:.95}
+.pcf-ctas{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
+.pcf-btn{display:inline-block;background:#0E6058 !important;color:#fff !important;text-decoration:none !important;border-radius:999px;padding:12px 26px;font-family:'Cinzel',Georgia,serif !important;font-size:15px;letter-spacing:.06em;border:2px solid #0E6058}
+.pcf-btn:hover{background:#16302A !important;border-color:#16302A}
+.pcf-wrap a.pcf-btn{color:#fff !important}
+.pcf-wrap a.pcf-btn.pcf-ghost{color:#0E6058 !important}
+.pcf-btn.pcf-ghost{background:#fff !important;color:#0E6058 !important}
+.pcf-btn.pcf-ghost:hover{background:#C9E1DD !important}
+.pcf-wrap h3.pcf-h{font-family:'Cinzel',Georgia,serif !important;color:#0E6058 !important;font-size:26px;text-align:center;margin:44px 0 6px}
+.pcf-sub{text-align:center;max-width:680px;margin:0 auto 18px !important}
+.pcf-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.pcf-card{background:#fff !important;border:1px solid #C9E1DD;border-radius:14px;padding:18px 20px}
+.pcf-card b{display:block;font-family:'Cinzel',Georgia,serif !important;color:#4E3F7A !important;font-size:17px;margin-bottom:6px;letter-spacing:.02em}
+.pcf-card p{margin:0 !important;font-size:17.5px}
+.pcf-shots{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.pcf-shots figure,.pcf-wide figure{margin:0;background:#fff !important;border:1px solid #C9E1DD;border-radius:14px;padding:10px;overflow:hidden}
+.pcf-wrap figure img{display:block;width:100%;height:auto;border-radius:8px}
+.pcf-wrap figcaption{font-size:15.5px;color:#16302A !important;padding:8px 4px 2px;line-height:1.4}
+.pcf-wrap figcaption b{font-family:'Cinzel',Georgia,serif !important;color:#4E3F7A !important;font-size:14px;letter-spacing:.03em;display:block}
+.pcf-wide{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.pcf-sample{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.2fr);gap:14px;align-items:center;background:#F4EFE4 !important;border:1px solid #C9E1DD;border-radius:18px;padding:18px}
+.pcf-sample img{width:100%;border-radius:8px;border:1px solid #D9CFBC;box-shadow:0 4px 14px rgba(22,48,42,.12)}
+.pcf-sample p{font-size:18px;margin:0 0 12px !important}
+.pcf-chips{text-align:center;max-width:820px;margin:0 auto}
+.pcf-chips span{display:inline-block;background:#fff !important;border:1px solid #C9E1DD;border-radius:999px;padding:6px 14px;margin:4px;font-size:16.5px;color:#16302A !important}
+.pcf-steps{list-style:none;padding:0;margin:0 auto;max-width:680px}
+.pcf-steps li{display:flex;gap:12px;align-items:flex-start;margin:0 0 12px;font-size:18px;color:#16302A !important}
+.pcf-steps i{flex:0 0 34px;height:34px;border-radius:50%;background:#C9E1DD !important;color:#0E6058 !important;font-style:normal;font-family:'Cinzel',Georgia,serif !important;display:flex;align-items:center;justify-content:center;font-size:15px}
+.pcf-faq{max-width:760px;margin:0 auto}
+.pcf-faq details{background:#fff !important;border:1px solid #C9E1DD;border-radius:12px;margin:0 0 10px;padding:0 18px}
+.pcf-faq summary{cursor:pointer;font-family:'Cinzel',Georgia,serif !important;color:#4E3F7A !important;font-size:16.5px;letter-spacing:.02em;padding:14px 0;min-height:44px;list-style-position:inside}
+.pcf-faq details p{margin:0 0 14px !important;font-size:17.5px}
+.pcf-end{text-align:center;margin:40px 0 6px}
+.pcf-end p{max-width:620px;margin:0 auto 6px !important}
+@media (max-width:760px){.pcf-shots{grid-template-columns:1fr}.pcf-wide{grid-template-columns:1fr}.pcf-sample{grid-template-columns:1fr 1fr}.pcf-sample>div:last-child{grid-column:1/-1}}
+</style>
+<div class="pcf-wrap">
+  <section class="pcf-hero">
+    <span class="pcf-tag">For practitioners</span>
+    <h2 class="pcf-title">Practitioner Center</h2>
+    <p class="pcf-lead">A private workspace for astrologers, coaches and intuitive readers. Keep your client files in one safe place, draw professional charts, and send branded PDF readings written from the Adventures In Astrology interpretation library.</p>
+    <div class="pcf-price">$23 a month<span>No limits on clients, charts or readings | Cancel any time</span></div>
+    <div class="pcf-ctas">
+      <a class="pcf-btn" href="/practitioner-center-demo">Try the free demo</a>
+      <a class="pcf-btn pcf-ghost" href="/practitioner-center">Join now</a>
+      <a class="pcf-btn pcf-ghost" href="#pcf-sample">See a sample reading</a>
+    </div>
+  </section>
+
+  <h3 class="pcf-h">What you get</h3>
+  <p class="pcf-sub">Everything a reading practice needs, from the first client intake to the finished PDF, in one place that works on a laptop or an iPad.</p>
+  <div class="pcf-grid">
+    <div class="pcf-card"><b>Private client files</b><p>Birth data, session notes, saved charts and past readings for every client. Only you can see your files, and the Center locks itself after a period of no activity.</p></div>
+    <div class="pcf-card"><b>Readings from a professional library</b><p>Pick a client and a reading type, and the interpretations fill in from Risa's library in plain, client-friendly language. Choose full, concise or key-card length, in a standard or archetype voice.</p></div>
+    <div class="pcf-card"><b>Your branding on every PDF</b><p>Your name, practice name and closing note on a polished reading in three designs. Edit any section, add your own notes, or use your own interpretation library instead.</p></div>
+    <div class="pcf-card"><b>Chart Design Station</b><p>Fifteen chart types, including transits, progressions, solar arc, returns, synastry, composite, Davison, relocated and draconic. Eight house systems, tropical or sidereal, six wheel designs and print-quality export.</p></div>
+    <div class="pcf-card"><b>Timing and rectification</b><p>A timeline of transits, progressions and solar arcs with exact dates, stations, ingresses and eclipses. A rectification lab tests every minute of a time window against the client's life events.</p></div>
+    <div class="pcf-card"><b>Traditional and technical depth</b><p>Essential dignities with Lilly scores, receptions and almutens. Declinations with out-of-bounds planets, parallels and antiscia. Ceres, Pallas, Juno, Vesta and Eris. Every position checked against the Swiss Ephemeris.</p></div>
+  </div>
+
+  <h3 class="pcf-h">A look inside</h3>
+  <p class="pcf-sub">These are from the demo, using a made-up sample client.</p>
+  <div class="pcf-shots">
+    <figure><img src="https://cdn.jsdelivr.net/gh/adventuresastrology-svg/aia-site-assets@e05ae48fd1dd209b9f1f6c11d214ca18f885a118/practitioner-center/showcase/wheel-astrolabe.jpg" alt="Birth chart wheel in the Astrolabe design" loading="lazy"><figcaption><b>Astrolabe design</b>Element-tinted signs, degree and minute labels, aspect lines.</figcaption></figure>
+    <figure><img src="https://cdn.jsdelivr.net/gh/adventuresastrology-svg/aia-site-assets@e05ae48fd1dd209b9f1f6c11d214ca18f885a118/practitioner-center/showcase/wheel-starlight.jpg" alt="Birth chart wheel in the Starlight design" loading="lazy"><figcaption><b>Starlight design</b>A dark wheel for slides and social posts.</figcaption></figure>
+    <figure><img src="https://cdn.jsdelivr.net/gh/adventuresastrology-svg/aia-site-assets@e05ae48fd1dd209b9f1f6c11d214ca18f885a118/practitioner-center/showcase/wheel-pastel.jpg" alt="Birth chart wheel in the Soft pastel design" loading="lazy"><figcaption><b>Soft pastel design</b>Your practice name prints on every chart you export.</figcaption></figure>
+  </div>
+  <div class="pcf-wide">
+    <figure><img src="https://cdn.jsdelivr.net/gh/adventuresastrology-svg/aia-site-assets@e05ae48fd1dd209b9f1f6c11d214ca18f885a118/practitioner-center/showcase/builder.jpg" alt="The Report Library, choosing readings for a client" loading="lazy"><figcaption><b>Report Library</b>Choose readings, length, voice and design. Chart themes are found for you.</figcaption></figure>
+    <figure><img src="https://cdn.jsdelivr.net/gh/adventuresastrology-svg/aia-site-assets@e05ae48fd1dd209b9f1f6c11d214ca18f885a118/practitioner-center/showcase/timeline.jpg" alt="Transit and progression timeline" loading="lazy"><figcaption><b>Timeline</b>When each transit, progression and solar arc is in orb, with dots on the exact dates.</figcaption></figure>
+    <figure><img src="https://cdn.jsdelivr.net/gh/adventuresastrology-svg/aia-site-assets@e05ae48fd1dd209b9f1f6c11d214ca18f885a118/practitioner-center/showcase/rectification.jpg" alt="Rectification lab score graph" loading="lazy"><figcaption><b>Rectification lab</b>A score for every minute in the window, a strip for each life event, and an honest chance test.</figcaption></figure>
+    <figure><img src="https://cdn.jsdelivr.net/gh/adventuresastrology-svg/aia-site-assets@e05ae48fd1dd209b9f1f6c11d214ca18f885a118/practitioner-center/showcase/dignities.jpg" alt="Essential dignities table" loading="lazy"><figcaption><b>Dignities</b>Rulership, exaltation, triplicity, term and face for every traditional planet.</figcaption></figure>
+  </div>
+
+  <h3 class="pcf-h" id="pcf-sample">A sample reading</h3>
+  <div class="pcf-sample">
+    <img src="https://cdn.jsdelivr.net/gh/adventuresastrology-svg/aia-site-assets@e05ae48fd1dd209b9f1f6c11d214ca18f885a118/practitioner-center/showcase/sample-cover.jpg" alt="Cover of a sample Birth Chart Reading" loading="lazy">
+    <img src="https://cdn.jsdelivr.net/gh/adventuresastrology-svg/aia-site-assets@e05ae48fd1dd209b9f1f6c11d214ca18f885a118/practitioner-center/showcase/sample-page.jpg" alt="A page from the sample reading" loading="lazy">
+    <div>
+      <p>This is a full Birth Chart Reading for a made-up client, exactly as the Center produces it. Where it says "Your Practice Name", your own name and practice appear.</p>
+      <p>Seventeen pages: the chart wheel and positions, the Big 3, every planet by sign and house, the nodes, elemental balance, aspects and the chart's major themes.</p>
+      <a class="pcf-btn" href="https://cdn.jsdelivr.net/gh/adventuresastrology-svg/aia-site-assets@e05ae48fd1dd209b9f1f6c11d214ca18f885a118/practitioner-center/showcase/sample-birth-chart-reading.pdf" target="_blank" rel="noopener">Open the sample PDF</a>
+    </div>
+  </div>
+
+  <h3 class="pcf-h">Reading types included</h3>
+  <div class="pcf-chips"><span>Birth Chart Reading</span><span>Big 3 Snapshot</span><span>Archetype Cast</span><span>Year Ahead (Annual Profection)</span><span>Solar Return</span><span>Progressions</span><span>Draconic Soul Chart</span><span>Synastry</span><span>Soul Growth</span><span>Destiny Matrix</span><span>Tree of Life</span><span>Numerology Profile</span><span>Human Design</span><span>Tarot Birth Cards</span></div>
+
+  <h3 class="pcf-h">How to join</h3>
+  <ol class="pcf-steps">
+    <li><i>1</i><span><a href="/practitioner-center">Create your account</a> in the Practitioner Center.</span></li>
+    <li><i>2</i><span>Tap <b>Subscribe for $23 a month</b>. Payment is handled securely by Stripe.</span></li>
+    <li><i>3</i><span>Risa approves your account, then tap <b>Check again</b> to open your workspace.</span></li>
+    <li><i>4</i><span>Add your first client and build their reading.</span></li>
+  </ol>
+
+  <h3 class="pcf-h">Questions</h3>
+  <div class="pcf-faq">
+    <details><summary>Is there a limit on clients, charts or readings?</summary><p>No. Add as many clients, save as many charts and make as many readings as your practice needs.</p></details>
+    <details><summary>Who can see my clients?</summary><p>Only you. Every practitioner has a private account, and the Center locks itself after a period of no activity to keep client files safe.</p></details>
+    <details><summary>Can I use my own interpretations?</summary><p>Yes. You can edit any section of a reading before you send it, keep your own notes beside the library text, or load your own interpretation library and use it in place of the Adventures In Astrology text.</p></details>
+    <details><summary>How accurate are the charts?</summary><p>Planets, angles and house cusps are calculated in your browser and checked against the Swiss Ephemeris to within half an arcminute. Asteroid positions come from the Swiss Ephemeris and from NASA JPL data.</p></details>
+    <details><summary>Do my clients need an account?</summary><p>No. You send them their finished reading as a PDF they can keep.</p></details>
+    <details><summary>What do I need to use it?</summary><p>A web browser on a laptop, desktop or iPad. There is nothing to install.</p></details>
+    <details><summary>Can I cancel?</summary><p>Yes, any time. Let Risa know and your subscription stops at the end of the month you have paid for.</p></details>
+    <details><summary>Is anything I type in the demo saved?</summary><p>No. The demo runs entirely in your browser and everything disappears when you close the page.</p></details>
+  </div>
+
+  <div class="pcf-end">
+    <div class="pcf-ctas">
+      <a class="pcf-btn" href="/practitioner-center-demo">Try the free demo</a>
+      <a class="pcf-btn pcf-ghost" href="/practitioner-center">Join for $23 a month</a>
+    </div>
+    <h3 class="pcf-h" style="margin-top:40px">Questions before you join?</h3>
+    <p>Leave your name and email below and Risa will get back to you.</p>
+  </div>
+</div>
