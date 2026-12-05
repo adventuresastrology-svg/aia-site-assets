@@ -896,6 +896,14 @@
     var mount = document.getElementById('aia-mycharts');
     if (!mount || mount.__aiamc) { return; }
     mount.__aiamc = 1;
+    /* let the dashboard use the full page width inside Squarespace's block grid */
+    var fe = mount.closest ? mount.closest('.fe-block') : null;
+    if (fe) { fe.style.setProperty('grid-column', '2 / -2', 'important'); }
+    var sec = mount.closest ? mount.closest('section') : null;
+    if (sec) {
+      var cw = sec.querySelector('.content-wrapper');
+      if (cw) { cw.style.setProperty('padding-top', '2vmax', 'important'); cw.style.setProperty('padding-bottom', '3vmax', 'important'); }
+    }
     mount.addEventListener('click', clickPage);
     mount.addEventListener('change', changePage);
     mount.addEventListener('input', inputPage);
