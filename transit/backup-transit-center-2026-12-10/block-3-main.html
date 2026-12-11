@@ -1,0 +1,1589 @@
+<div class="sqs-block website-component-block sqs-block-website-component sqs-block-code code-block" data-block-css="[&quot;https://definitions.sqspcdn.com/website-component-definition/static-assets/website.components.code/64035452-49fb-4c0c-aee8-99b5820cb447_1132/website.components.code.styles.css&quot;]" data-block-scripts="[&quot;https://definitions.sqspcdn.com/website-component-definition/static-assets/website.components.code/64035452-49fb-4c0c-aee8-99b5820cb447_1132/website.components.code.visitor.js&quot;]" data-block-type="1337" data-definition-name="website.components.code" data-sqsp-block="code" data-website-component-id="yui_3_17_2_1_1791266175093_430" id="block-yui_3_17_2_1_1791266175093_430"><div class="sqs-block-content"><div
+  class="sqs-code-container"
+  
+  
+    data-localized="{&quot;enableSafeModeButton&quot;:&quot;Preview in safe mode&quot;,&quot;enableSafeModeText&quot;:&quot;This block contains embedded scripts. Embedded scripts are disabled while you're logged in and editing your site.&quot;,&quot;enableSafeModeTitle&quot;:&quot;Embedded Scripts&quot;,&quot;exitSafeModeButton&quot;:&quot;Exit safe preview&quot;,&quot;exitSafeModeText&quot;:&quot;Please view the page after logging out for accurate rendering.&quot;,&quot;exitSafeModeTitle&quot;:&quot;Safe Preview&quot;,&quot;globalSafeMode&quot;:&quot;Embedded Code: This block contains embedded code that has been disabled.&quot;,&quot;scriptDisabled&quot;:&quot;Script Disabled&quot;}"
+  
+  
+  
+  
+>
+  
+    <!-- ============ ADVENTURES IN ASTROLOGY · THE TRANSIT CENTER (v3 · with Annual Profections) ============
+     Single Squarespace code block. CSS prefix: trc-   Root: #trc-root
+     Live positions: Astronomy Engine (MIT), computed in the visitor's browser.
+     Nothing the visitor types is saved; it resets every visit. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+#trc-root{
+  --bg:#F5FBFA; --bg2:#EEF7FF; --card:#FFFFFF; --ink:#16313A; --dim:#4E6870; --ln:#D5E6E6;
+  --turq:#0D9C8C; --turqbg:#DDF7F2; --violet:#6E4FD8; --violetbg:#ECE6FF;
+  --terra:#D9603A; --terrabg:#FFE9E0; --gold:#B7860B; --goldbg:#FFF4D6;
+  --blue:#2577C9; --bluebg:#E1F0FF; --green:#4C8A1F; --greenbg:#E9F6DC;
+  --hero1:#E2FAF5; --hero2:#EEE7FF; --shadow:0 2px 10px rgba(22,49,58,.07);
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:"Space Mono",ui-monospace,Menlo,monospace;
+  --fs:16px;
+  position:relative; max-width:1180px; margin:0 auto; padding:22px 18px 56px;
+  font-family:var(--sans); font-size:var(--fs); line-height:1.6; color:var(--ink);
+  background:var(--bg); border-radius:20px;
+}
+#trc-root[data-theme="dark"]{
+  --bg:#0F2730; --bg2:#13303B; --card:#173A46; --ink:#EAF7F5; --dim:#A9C8C9; --ln:#2B5260;
+  --turq:#4FE0CE; --turqbg:#18474F; --violet:#B9A2FF; --violetbg:#2C2C5A;
+  --terra:#FF9B78; --terrabg:#4A2C28; --gold:#F3C55B; --goldbg:#433A1E;
+  --blue:#7DBBFF; --bluebg:#1D3A5C; --green:#A6DB72; --greenbg:#26412A;
+  --hero1:#123A40; --hero2:#24264A; --shadow:none;
+}
+#trc-root *{box-sizing:border-box}
+#trc-root h1,#trc-root h2,#trc-root h3,#trc-root h4{font-family:var(--serif);font-weight:700;color:var(--ink);margin:0 0 8px;line-height:1.2;letter-spacing:0}
+#trc-root h2{font-size:1.75em}
+#trc-root h3{font-size:1.15em}
+#trc-root p{margin:0 0 10px}
+#trc-root a{color:var(--violet)}
+#trc-root button,#trc-root select,#trc-root input{font:inherit;color:inherit}
+#trc-root .trc-sec{margin-top:44px;scroll-margin-top:90px}
+#trc-root .trc-eyebrow{font-family:var(--mono);font-size:.74em;letter-spacing:.14em;text-transform:uppercase;color:var(--turq);font-weight:700;margin-bottom:6px}
+#trc-root .trc-lead{color:var(--dim);max-width:720px}
+#trc-root .trc-g{font-family:"Segoe UI Symbol","Noto Sans Symbols","Apple Symbols",var(--sans);font-variant-emoji:text}
+
+/* ---- top bar ---- */
+#trc-root .trc-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+#trc-root .trc-brand{font-family:var(--mono);font-size:.78em;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+#trc-root .trc-ctrls{display:flex;flex-wrap:wrap;gap:8px}
+#trc-root .trc-seg{display:inline-flex;border:2px solid var(--ln);border-radius:999px;overflow:hidden;background:var(--card)}
+#trc-root .trc-seg button{border:0;background:none;padding:6px 13px;cursor:pointer;font-size:.86em;font-weight:600;color:var(--dim)}
+#trc-root .trc-seg button[aria-pressed="true"]{background:var(--violet);color:#fff}
+#trc-root[data-theme="dark"] .trc-seg button[aria-pressed="true"]{color:#14112B}
+
+/* ---- HERO: the sky right now ---- */
+#trc-root .trc-hero{position:relative;overflow:hidden;border-radius:22px;padding:26px 22px 22px;
+  background:linear-gradient(135deg,var(--hero1),var(--hero2));border:2px solid var(--ln)}
+#trc-root .trc-hero:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;
+  background-image:radial-gradient(circle at 12% 22%,var(--violet) 1px,transparent 1.6px),radial-gradient(circle at 78% 14%,var(--turq) 1px,transparent 1.6px),radial-gradient(circle at 45% 80%,var(--gold) 1px,transparent 1.6px),radial-gradient(circle at 90% 70%,var(--violet) 1px,transparent 1.6px);
+  background-size:180px 160px,230px 210px,200px 190px,260px 240px}
+#trc-root .trc-hero > *{position:relative}
+#trc-root .trc-hero-head{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between;margin-bottom:16px}
+#trc-root .trc-hero h1{font-size:clamp(2.1em,5vw,3.3em);margin:0}
+#trc-root .trc-hero h1 span{color:var(--violet)}
+#trc-root .trc-live{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:.78em;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--terra)}
+#trc-root .trc-live i{width:9px;height:9px;border-radius:50%;background:var(--terra);animation:trcPulse 1.6s infinite}
+#trc-root .trc-live.trc-past{color:var(--blue)} #trc-root .trc-live.trc-past i{background:var(--blue);animation:none}
+@keyframes trcPulse{0%,100%{opacity:1}50%{opacity:.25}}
+#trc-root .trc-when{font-size:1.05em;font-weight:600;margin-top:4px}
+#trc-root .trc-datebar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#trc-root .trc-btn{border:2px solid var(--ln);background:var(--card);border-radius:999px;padding:6px 13px;font-size:.86em;font-weight:600;cursor:pointer;color:var(--ink)}
+#trc-root .trc-btn:hover{border-color:var(--violet)}
+#trc-root .trc-btn.trc-primary{background:var(--violet);border-color:var(--violet);color:#fff}
+#trc-root[data-theme="dark"] .trc-btn.trc-primary{color:#14112B}
+#trc-root input[type=date]{border:2px solid var(--ln);background:var(--card);border-radius:999px;padding:5px 10px;font-size:.86em}
+
+#trc-root .trc-sumrow{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:14px;margin-bottom:14px}
+@media (max-width:720px){#trc-root .trc-sumrow{grid-template-columns:1fr}}
+#trc-root .trc-moon{display:flex;gap:14px;align-items:center;background:var(--card);border-radius:18px;padding:14px;box-shadow:var(--shadow);border:2px solid var(--ln)}
+#trc-root .trc-moon svg{flex:0 0 74px}
+#trc-root .trc-moon b{display:block;font-family:var(--serif);font-size:1.2em}
+#trc-root .trc-moon small{color:var(--dim)}
+#trc-root .trc-big3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+#trc-root .trc-b3{background:var(--card);border-radius:18px;padding:12px 14px;border:2px solid var(--ln);box-shadow:var(--shadow)}
+#trc-root .trc-b3 .trc-k{font-family:var(--mono);font-size:.7em;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+#trc-root .trc-b3 .trc-v{font-family:var(--serif);font-size:1.3em;font-weight:700}
+#trc-root .trc-b3 .trc-v .trc-g{color:var(--violet)}
+#trc-root .trc-b3 small{color:var(--dim);display:block;line-height:1.35}
+
+/* planet tiles */
+#trc-root .trc-planets{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px}
+#trc-root .trc-pt{position:relative;text-align:left;background:var(--card);border:2px solid var(--ln);border-top:6px solid var(--el,var(--turq));border-radius:16px;padding:10px 11px 9px;cursor:pointer;box-shadow:var(--shadow);transition:transform .12s}
+#trc-root .trc-pt:hover,#trc-root .trc-pt[aria-expanded="true"]{transform:translateY(-2px);border-color:var(--violet);border-top-color:var(--el,var(--turq))}
+#trc-root .trc-pt .trc-pg{font-size:1.7em;line-height:1;color:var(--ink)}
+#trc-root .trc-pt .trc-pn{font-weight:700;font-size:.95em;display:block;margin-top:3px}
+#trc-root .trc-pt .trc-ps{display:block;font-family:var(--mono);font-size:.84em;color:var(--ink);margin-top:2px}
+#trc-root .trc-pt .trc-ps .trc-g{color:var(--el,var(--turq));font-size:1.1em}
+#trc-root .trc-pt .trc-pa{display:block;font-size:.76em;color:var(--dim);line-height:1.3;margin-top:3px}
+#trc-root .trc-rx{position:absolute;top:8px;right:8px;font-family:var(--mono);font-size:.68em;font-weight:700;background:var(--terrabg);color:var(--terra);border-radius:999px;padding:1px 7px}
+#trc-root .trc-pdetail{margin-top:12px;background:var(--card);border:2px solid var(--violet);border-radius:18px;padding:16px 18px;display:none}
+#trc-root .trc-pdetail.trc-on{display:block}
+#trc-root .trc-pdetail h3{margin-bottom:4px}
+#trc-root .trc-pdetail .trc-facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+#trc-root .trc-chip{display:inline-block;font-size:.8em;font-weight:600;border-radius:999px;padding:3px 11px;background:var(--turqbg);color:var(--ink);text-decoration:none}
+#trc-root a.trc-chip:hover{outline:2px solid var(--turq)}
+#trc-root .trc-tip{font-size:.85em;color:var(--dim);margin-top:10px}
+
+/* now / coming up */
+#trc-root .trc-nowrow{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media (max-width:760px){#trc-root .trc-nowrow{grid-template-columns:1fr}}
+#trc-root .trc-panel{background:var(--card);border:2px solid var(--ln);border-radius:18px;padding:14px 16px;box-shadow:var(--shadow)}
+#trc-root .trc-panel h3{display:flex;align-items:center;gap:8px}
+#trc-root .trc-list{list-style:none;margin:0;padding:0}
+#trc-root .trc-list li{display:flex;gap:11px;align-items:flex-start;padding:9px 0;border-top:1px dashed var(--ln)}
+#trc-root .trc-list li:first-child{border-top:0}
+#trc-root .trc-badge{flex:0 0 auto;min-width:54px;text-align:center;font-family:var(--mono);font-size:.74em;font-weight:700;border-radius:10px;padding:5px 6px;background:var(--violetbg);color:var(--violet);line-height:1.25}
+#trc-root .trc-badge.trc-sq{background:var(--terrabg);color:var(--terra)}
+#trc-root .trc-badge.trc-tr{background:var(--turqbg);color:var(--turq)}
+#trc-root .trc-badge.trc-gd{background:var(--goldbg);color:var(--gold)}
+#trc-root .trc-list b{display:block}
+#trc-root .trc-list small{color:var(--dim);display:block;line-height:1.4}
+#trc-root .trc-empty{color:var(--dim);font-style:italic}
+
+/* history chips */
+#trc-root .trc-timetravel{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.9em}
+#trc-root .trc-timetravel span{color:var(--dim);font-weight:600}
+
+/* jump nav */
+#trc-root .trc-jump{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;padding:10px 4px;margin:18px -4px 0;background:var(--bg)}
+#trc-root .trc-jump a{flex:0 0 auto;text-decoration:none;font-size:.86em;font-weight:700;color:var(--ink);background:var(--card);border:2px solid var(--ln);border-radius:999px;padding:6px 14px}
+#trc-root .trc-jump a:hover{border-color:var(--turq);color:var(--turq)}
+
+/* doors */
+#trc-root .trc-doors{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:14px}
+#trc-root .trc-door{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:2px solid var(--ln);border-radius:18px;padding:16px;box-shadow:var(--shadow);transition:transform .12s}
+#trc-root .trc-door:hover{transform:translateY(-3px);border-color:var(--c,var(--violet))}
+#trc-root .trc-door .trc-num{display:inline-flex;width:34px;height:34px;align-items:center;justify-content:center;border-radius:50%;font-family:var(--mono);font-weight:700;background:var(--cb,var(--violetbg));color:var(--c,var(--violet));margin-bottom:8px}
+#trc-root .trc-door b{display:block;font-family:var(--serif);font-size:1.15em;margin-bottom:3px}
+#trc-root .trc-door span{color:var(--dim);font-size:.92em}
+
+/* my transits */
+#trc-root .trc-form{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin:12px 0}
+#trc-root .trc-form label{display:flex;flex-direction:column;font-size:.85em;font-weight:700;gap:4px}
+#trc-root .trc-form input[type=date]{border-radius:12px;padding:8px 12px;font-size:1em}
+#trc-root .trc-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:760px){#trc-root .trc-cols{grid-template-columns:1fr}}
+#trc-root .trc-natal{font-family:var(--mono);font-size:.82em;color:var(--dim);margin-top:10px;line-height:1.7}
+
+/* basics */
+#trc-root .trc-four{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:12px}
+#trc-root .trc-four .trc-panel{border-left:6px solid var(--c)}
+#trc-root .trc-four .trc-panel h3{color:var(--c)}
+#trc-root .trc-speed{margin-top:14px}
+#trc-root .trc-bar{display:grid;grid-template-columns:110px 1fr 120px;gap:10px;align-items:center;font-size:.9em;padding:3px 0}
+#trc-root .trc-bar i{display:block;height:12px;border-radius:999px;background:linear-gradient(90deg,var(--turq),var(--violet))}
+#trc-root .trc-bar em{font-style:normal;color:var(--dim);font-size:.9em}
+@media (max-width:520px){#trc-root .trc-bar{grid-template-columns:80px 1fr;}#trc-root .trc-bar em{grid-column:2}}
+
+/* decoder */
+#trc-root .trc-dec{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+@media (max-width:640px){#trc-root .trc-dec{grid-template-columns:1fr}}
+#trc-root .trc-dec select{width:100%;border:2px solid var(--ln);background:var(--card);border-radius:12px;padding:9px 10px;font-weight:600}
+#trc-root .trc-out{background:var(--violetbg);border-radius:18px;padding:16px 18px}
+#trc-root .trc-out h3{font-size:1.3em}
+#trc-root .trc-out .trc-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+
+/* tools */
+#trc-root .trc-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 6px}
+#trc-root .trc-tabs button{border:2px solid var(--ln);background:var(--card);border-radius:999px;padding:7px 14px;font-weight:700;font-size:.88em;cursor:pointer;color:var(--ink)}
+#trc-root .trc-tabs button[aria-selected="true"]{background:var(--turq);border-color:var(--turq);color:#fff}
+#trc-root[data-theme="dark"] .trc-tabs button[aria-selected="true"]{color:#0F2730}
+#trc-root .trc-tabnote{color:var(--dim);font-size:.92em;margin:6px 0 10px}
+#trc-root .trc-filter{display:inline-flex;align-items:center;gap:7px;font-size:.88em;font-weight:600;cursor:pointer}
+#trc-root .trc-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+#trc-root .trc-card{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--ink);background:var(--card);border:2px solid var(--ln);border-radius:16px;padding:14px 15px;box-shadow:var(--shadow);transition:transform .12s}
+#trc-root .trc-card:hover{transform:translateY(-2px);border-color:var(--violet)}
+#trc-root .trc-card b{font-family:var(--serif);font-size:1.05em}
+#trc-root .trc-card span{color:var(--dim);font-size:.9em;line-height:1.45}
+#trc-root .trc-lvl{align-self:flex-start;font-family:var(--mono);font-size:.68em;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:2px 9px}
+#trc-root .trc-lvl.l1{background:var(--greenbg);color:var(--green)}
+#trc-root .trc-lvl.l2{background:var(--bluebg);color:var(--blue)}
+#trc-root .trc-lvl.l3{background:var(--violetbg);color:var(--violet)}
+#trc-root .trc-lvl.l4{background:var(--goldbg);color:var(--gold)}
+
+/* history feature */
+#trc-root .trc-hist{border-radius:22px;padding:22px;background:linear-gradient(135deg,var(--goldbg),var(--terrabg));border:2px solid var(--ln)}
+
+/* study path */
+#trc-root .trc-path{list-style:none;margin:14px 0 0;padding:0;counter-reset:s}
+#trc-root .trc-path li{counter-increment:s;display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-top:1px dashed var(--ln)}
+#trc-root .trc-path li:before{content:counter(s);flex:0 0 36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:700;background:var(--turqbg);color:var(--turq)}
+#trc-root .trc-path b{display:block}
+#trc-root .trc-path span{color:var(--dim);font-size:.92em}
+
+/* members */
+#trc-root .trc-member{border-radius:22px;padding:24px;background:linear-gradient(135deg,var(--violetbg),var(--turqbg));border:2px solid var(--ln);display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
+#trc-root .trc-member .trc-ctas{display:flex;flex-wrap:wrap;gap:10px}
+#trc-root .trc-member a.trc-btn{text-decoration:none;padding:10px 18px;font-size:.95em}
+#trc-root .trc-foot{margin-top:28px;font-size:.8em;color:var(--dim);text-align:center}
+#trc-root .trc-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#trc-root :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){#trc-root *{animation:none!important;transition:none!important}}
+@media (max-width:520px){#trc-root .trc-big3{gap:6px}#trc-root .trc-b3{padding:9px 8px}#trc-root .trc-b3 small{display:none}#trc-root .trc-b3 .trc-v{font-size:1em}#trc-root .trc-planets{grid-template-columns:repeat(3,1fr);gap:7px}#trc-root .trc-pt{padding:8px 7px}#trc-root .trc-pt .trc-pa{display:none}#trc-root .trc-pt .trc-ps{font-size:.74em}}
+</style>
+
+
+<div id="trc-root" data-theme="light" data-mode="plain">
+
+  <div class="trc-top">
+    <div class="trc-brand">Adventures In Astrology · Adventures in Transits</div>
+    <div class="trc-ctrls">
+      <div class="trc-seg" role="group" aria-label="Text size">
+        <button type="button" data-fs="14px" aria-pressed="false" aria-label="Smaller text">A−</button>
+        <button type="button" data-fs="16px" aria-pressed="true" aria-label="Normal text">A</button>
+        <button type="button" data-fs="19px" aria-pressed="false" aria-label="Bigger text">A+</button>
+      </div>
+      <div class="trc-seg" role="group" aria-label="Light or dark">
+        <button type="button" data-theme-set="light" aria-pressed="true">Light</button>
+        <button type="button" data-theme-set="dark" aria-pressed="false">Dark</button>
+      </div>
+      <div class="trc-seg" role="group" aria-label="Plain words or archetypes">
+        <button type="button" data-mode-set="plain" aria-pressed="true">Plain words</button>
+        <button type="button" data-mode-set="arch" aria-pressed="false">Archetypes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ HERO ============ -->
+  <section class="trc-hero" id="trc-sky" aria-labelledby="trc-h1">
+    <div class="trc-hero-head">
+      <div>
+        <div class="trc-live" id="trc-live"><i></i><span>Live sky</span></div>
+        <h1 id="trc-h1">The Sky <span>Right Now</span></h1>
+        <div class="trc-when" id="trc-when">Loading the planets…</div>
+      </div>
+      <div class="trc-datebar" aria-label="Change the date">
+        <button type="button" class="trc-btn" data-step="-1">Previous day</button>
+        <button type="button" class="trc-btn trc-primary" data-step="now">Now</button>
+        <button type="button" class="trc-btn" data-step="1">Next day</button>
+        <label class="trc-sr" for="trc-date">Pick a date</label>
+        <input type="date" id="trc-date" min="1800-01-01" max="2199-12-31">
+      </div>
+    </div>
+
+    <div class="trc-sumrow">
+      <div class="trc-moon" id="trc-moon"></div>
+      <div class="trc-big3" id="trc-big3"></div>
+    </div>
+
+    <div class="trc-planets" id="trc-planets" role="list"></div>
+    <div class="trc-pdetail" id="trc-pdetail" aria-live="polite"></div>
+    <p class="trc-tip">Tap any planet to see what it means where it is right now.</p>
+
+    <div class="trc-nowrow">
+      <div class="trc-panel">
+        <h3>Happening in the sky</h3>
+        <p class="trc-tip" style="margin:0 0 4px">The planets talking to each other today. These touch everyone.</p>
+        <ul class="trc-list" id="trc-now"></ul>
+      </div>
+      <div class="trc-panel">
+        <h3>Coming up</h3>
+        <p class="trc-tip" style="margin:0 0 4px">Sign changes, retrograde turns, New and Full Moons, eclipses.</p>
+        <ul class="trc-list" id="trc-next"></ul>
+      </div>
+    </div>
+
+    <div class="trc-timetravel">
+      <span>Time-travel the sky:</span>
+      <button type="button" class="trc-btn" data-jump="1969-07-20T20:17:00Z">Moon landing · 1969</button>
+      <button type="button" class="trc-btn" data-jump="1989-11-09T18:00:00Z">Berlin Wall falls · 1989</button>
+      <button type="button" class="trc-btn" data-jump="1929-10-29T14:00:00Z">Stock market crash · 1929</button>
+      <button type="button" class="trc-btn" data-jump="2000-01-01T00:00:00Z">Y2K · 2000</button>
+    </div>
+  </section>
+
+  <nav class="trc-jump" aria-label="Jump to a section">
+    <a href="#trc-start">Start here</a>
+    <a href="#trc-mine">My transits</a>
+    <a href="#trc-chart">Transit chart</a>
+    <a href="#trc-year">My year</a>
+    <a href="#trc-basics">Transits in 60 seconds</a>
+    <a href="#trc-decoder">Decoder</a>
+    <a href="#trc-tools">Every tool</a>
+    <a href="#trc-history">History</a>
+    <a href="#trc-path">Study path</a>
+    <a href="#trc-members">Members</a>
+  </nav>
+
+  <!-- ============ START HERE ============ -->
+  <section class="trc-sec" id="trc-start">
+    <div class="trc-eyebrow">Start here</div>
+    <h2>What do you want to do?</h2>
+    <p class="trc-lead">Pick one door. You don't need to know anything yet.</p>
+    <div class="trc-doors">
+      <a class="trc-door" href="#trc-basics" style="--c:var(--green);--cb:var(--greenbg)"><span class="trc-num">01</span><b>I'm new. What's a transit?</b><span>The whole idea in about a minute.</span></a>
+      <a class="trc-door" href="#trc-mine" style="--c:var(--violet);--cb:var(--violetbg)"><span class="trc-num">02</span><b>What's hitting MY chart?</b><span>Type your birthday. See the planets visiting you now.</span></a>
+      <a class="trc-door" href="#trc-decoder" style="--c:var(--terra);--cb:var(--terrabg)"><span class="trc-num">03</span><b>Explain a transit I have</b><span>Pick the planets. Get it in plain words.</span></a>
+      <a class="trc-door" href="/todays-sky" style="--c:var(--blue);--cb:var(--bluebg)"><span class="trc-num">04</span><b>Show me today's full chart</b><span>Today's Sky, with houses and the Rising sign.</span></a>
+      <a class="trc-door" href="/transit-advanced-study#lab" style="--c:var(--gold);--cb:var(--goldbg)"><span class="trc-num">05</span><b>Look back at my own life</b><span>Match big life events to the transits behind them.</span></a>
+      <a class="trc-door" href="#trc-history" style="--c:var(--turq);--cb:var(--turqbg)"><span class="trc-num">06</span><b>See transits in history</b><span>The sky during the moments that changed the world.</span></a>
+      <a class="trc-door" href="#trc-year" style="--c:var(--violet);--cb:var(--violetbg)"><span class="trc-num">07</span><b>What kind of year am I in?</b><span>Free Annual Profections report: your Time Lord for this year.</span></a>
+    </div>
+  </section>
+
+  <!-- ============ MY TRANSITS ============ -->
+  <section class="trc-sec" id="trc-mine">
+    <div class="trc-eyebrow">Quick check · no sign-up</div>
+    <h2>What's visiting my chart?</h2>
+    <p class="trc-lead">Enter your birthday. We'll compare your birth planets with the sky date shown at the top of the page. Nothing is saved.</p>
+    <div class="trc-form">
+      <label>Your birthday <input type="date" id="trc-bday" min="1800-01-01" max="2199-12-31"></label>
+      <button type="button" class="trc-btn trc-primary" id="trc-go">Show my transits</button>
+      <button type="button" class="trc-btn" id="trc-clear">Clear</button>
+    </div>
+    <div id="trc-mineout"></div>
+    <p class="trc-tip">Birthday only, so the Moon, Rising sign and houses are left out (they need a birth time). For the Moon, Rising sign and houses, use the <a href="#trc-chart">full transit chart</a> just below, or the <a href="/aspects-center">Adventures in Aspects</a>.</p>
+  </section>
+
+  <!-- ============ FULL TRANSIT CHART ============ -->
+<style>
+#trc-root .trc-tc-wrap{background:var(--card);border:2px solid var(--ln);border-radius:18px;padding:18px;box-shadow:var(--shadow)}
+#trc-root .trc-tc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:10px 0}
+#trc-root .trc-tc-box{border:1px solid var(--ln);border-radius:14px;padding:12px;background:var(--bg)}
+#trc-root .trc-tc-box h3{font-family:var(--serif);font-size:1.05em;margin:0 0 8px;color:var(--ink)}
+#trc-root .trc-tc-f{display:flex;flex-direction:column;gap:4px;font-size:.85em;font-weight:700;margin:0 0 9px;color:var(--ink)}
+#trc-root .trc-tc-f input,#trc-root .trc-tc-f select{font:inherit;font-weight:400;font-size:1.05em;border:2px solid var(--ln);border-radius:12px;padding:7px 10px;background:var(--card);color:var(--ink);width:100%;box-sizing:border-box}
+#trc-root .trc-tc-chk{display:flex;gap:8px;align-items:center;font-size:.88em;margin:2px 0 9px;color:var(--ink)}
+#trc-root .trc-tc-chk input{width:18px;height:18px;margin:0}
+#trc-root .trc-tc-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 8px}
+#trc-root .trc-tc-places{display:flex;flex-direction:column;gap:5px;margin:4px 0 8px}
+#trc-root .trc-tc-places button{text-align:left;border:1px solid var(--ln);background:var(--card);color:var(--ink);border-radius:10px;padding:7px 10px;font:inherit;font-size:.9em;cursor:pointer}
+#trc-root .trc-tc-places button:hover,#trc-root .trc-tc-places button.trc-tc-on{border-color:var(--violet);background:var(--violetbg)}
+#trc-root .trc-tc-note{font-size:.85em;color:var(--dim);margin:4px 0}
+#trc-root .trc-tc-ok{font-size:.88em;color:var(--turq);font-weight:700;margin:4px 0}
+#trc-root .trc-tc-err{font-size:.9em;color:var(--terra);font-weight:700;margin:6px 0}
+#trc-root .trc-tc-man{display:none;grid-template-columns:1fr 1fr;gap:8px}
+#trc-root .trc-tc-man.trc-tc-show{display:grid}
+#trc-root .trc-tc-res{margin-top:16px}
+#trc-root .trc-tc-top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:860px){#trc-root .trc-tc-top{grid-template-columns:1fr}}
+#trc-root .trc-tc-wheel{background:var(--bg);border:1px solid var(--ln);border-radius:16px;padding:8px}
+#trc-root .trc-tc-wheel svg{display:block;width:100%;height:auto;max-width:620px;margin:0 auto}
+#trc-root .trc-tc-key{display:flex;flex-wrap:wrap;gap:12px;font-size:.82em;color:var(--dim);margin:6px 4px 2px}
+#trc-root .trc-tc-key i{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+#trc-root .trc-tc-tbl{width:100%;border-collapse:collapse;font-size:.88em}
+#trc-root .trc-tc-tbl th{text-align:left;font-size:.8em;text-transform:uppercase;letter-spacing:.04em;color:var(--dim);border-bottom:2px solid var(--ln);padding:5px 6px}
+#trc-root .trc-tc-tbl td{border-bottom:1px solid var(--ln);padding:5px 6px;vertical-align:top;color:var(--ink)}
+#trc-root .trc-tc-g{font-family:"Segoe UI Symbol","Noto Sans Symbols 2","Noto Sans Symbols","Apple Symbols",var(--serif);font-size:1.15em}
+#trc-root .trc-tc-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+#trc-root .trc-tc-tabs .trc-btn[aria-pressed="true"]{background:var(--violetbg);border-color:var(--violet)}
+#trc-root .trc-tc-asp{border:1px solid var(--ln);border-left:5px solid var(--c,var(--violet));border-radius:12px;padding:10px 12px;margin:0 0 8px;background:var(--card)}
+#trc-root .trc-tc-asp b{font-family:var(--serif)}
+#trc-root .trc-tc-asp p{margin:5px 0 0;font-size:.93em}
+#trc-root .trc-tc-meta{font-size:.8em;color:var(--dim);margin-top:3px}
+#trc-root .trc-tc-filt{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+#trc-root .trc-tc-filt .trc-btn[aria-pressed="true"]{background:var(--turqbg);border-color:var(--turq)}
+</style>
+
+<section class="trc-sec" id="trc-chart">
+  <div class="trc-eyebrow">Full transit chart · birth date, time and place</div>
+  <h2>Calculate your transit chart</h2>
+  <p class="trc-lead">Put in your birth details to see your birth chart in the middle and the planets of any date around the outside, with your houses, every transit aspect, and when each one is exact. Nothing is sent anywhere except the town search.</p>
+
+  <div class="trc-tc-wrap">
+    <div class="trc-tc-grid">
+      <div class="trc-tc-box">
+        <h3>1. Your birth</h3>
+        <label class="trc-tc-f">Name (optional) <input type="text" id="trc-tc-name" maxlength="40" autocomplete="off"></label>
+        <label class="trc-tc-f">Birth date <input type="date" id="trc-tc-bdate" min="1800-01-01" max="2199-12-31"></label>
+        <label class="trc-tc-f">Birth time (from your birth certificate if you can) <input type="time" id="trc-tc-btime" value="12:00"></label>
+        <label class="trc-tc-chk"><input type="checkbox" id="trc-tc-notime"> I don't know my birth time</label>
+      </div>
+      <div class="trc-tc-box">
+        <h3>2. Birth place</h3>
+        <label class="trc-tc-f">Town or city <input type="text" id="trc-tc-place" placeholder="e.g. Roseville, California" autocomplete="off"></label>
+        <div class="trc-tc-row"><button type="button" class="trc-btn" id="trc-tc-find">Find place</button><button type="button" class="trc-btn" id="trc-tc-mantog">Enter coordinates by hand</button></div>
+        <div class="trc-tc-places" id="trc-tc-places"></div>
+        <div class="trc-tc-man" id="trc-tc-man">
+          <label class="trc-tc-f">Latitude (N +, S -) <input type="number" step="0.0001" id="trc-tc-lat"></label>
+          <label class="trc-tc-f">Longitude (E +, W -) <input type="number" step="0.0001" id="trc-tc-lon"></label>
+          <label class="trc-tc-f" style="grid-column:1/-1">Time zone <input type="text" id="trc-tc-tz" placeholder="e.g. America/Los_Angeles"></label>
+        </div>
+        <div id="trc-tc-placeok" class="trc-tc-ok"></div>
+      </div>
+      <div class="trc-tc-box">
+        <h3>3. Transit date</h3>
+        <label class="trc-tc-f">Date <input type="date" id="trc-tc-tdate" min="1800-01-01" max="2199-12-31"></label>
+        <label class="trc-tc-f">Time <input type="time" id="trc-tc-ttime"></label>
+        <div class="trc-tc-row">
+          <button type="button" class="trc-btn" data-tcstep="-30">-1 month</button>
+          <button type="button" class="trc-btn" data-tcstep="-1">-1 day</button>
+          <button type="button" class="trc-btn" data-tcstep="0">Now</button>
+          <button type="button" class="trc-btn" data-tcstep="1">+1 day</button>
+          <button type="button" class="trc-btn" data-tcstep="30">+1 month</button>
+        </div>
+        <p class="trc-tc-note">Transit time uses your device's time zone.</p>
+        <label class="trc-tc-f">House system <select id="trc-tc-hs"><option value="P">Placidus</option><option value="W">Whole Sign</option><option value="E">Equal</option></select></label>
+        <label class="trc-tc-chk"><input type="checkbox" id="trc-tc-save"> Remember my birth details on this device</label>
+      </div>
+    </div>
+    <div class="trc-form" style="margin:4px 0 0">
+      <button type="button" class="trc-btn trc-primary" id="trc-tc-go">Calculate transit chart</button>
+      <button type="button" class="trc-btn" id="trc-tc-clear">Clear</button>
+    </div>
+    <div id="trc-tc-msg"></div>
+  </div>
+
+  <div class="trc-tc-res" id="trc-tc-out"></div>
+  <p class="trc-tip">Tropical zodiac, geocentric positions, mean North Node, calculated in your browser with Astronomy Engine. Without a birth time, the chart uses noon and solar houses (your Sun sign as the 1st house), so the Moon can be off by up to about 6 degrees and the Rising sign and angles are left out.</p>
+</section>
+
+<script>
+(function(){
+  var tries = 0;
+  function boot(){
+    var sec = document.getElementById('trc-chart');
+    if (!sec) { if (tries++ < 40) setTimeout(boot, 300); return; }
+    if (sec.getAttribute('data-tc-ready')) return;
+    if (!window.Astronomy) { if (tries++ < 60) setTimeout(boot, 300); return; }
+    sec.setAttribute('data-tc-ready','1');
+    init(sec, window.Astronomy);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+  window.addEventListener('load', boot);
+  window.addEventListener('mercury:load', function(){ tries = 0; boot(); });
+
+  function init(sec, A){
+    var VS = '︎';
+    function $(id){ return document.getElementById(id); }
+    function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+    function norm(x){ x = x % 360; return x < 0 ? x + 360 : x; }
+    function rad(d){ return d * Math.PI / 180; }
+    function deg(r){ return r * 180 / Math.PI; }
+    function pad(n){ return (n < 10 ? '0' : '') + n; }
+
+    var SIGNS = ['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'];
+    var SG = ['♈','♉','♊','♋','♌','♍','♎','♏','♐','♑','♒','♓'];
+    var ELEM = ['fire','earth','air','water'];
+    var BODIES = ['Sun','Moon','Mercury','Venus','Mars','Jupiter','Saturn','Uranus','Neptune','Pluto','Node'];
+    var PG = {Sun:'☉',Moon:'☽',Mercury:'☿',Venus:'♀',Mars:'♂',Jupiter:'♃',Saturn:'♄',Uranus:'♅',Neptune:'♆',Pluto:'♇',Node:'☊',Asc:'AC',MC:'MC'};
+    var PNAME = {Node:'North Node',Asc:'Ascendant',MC:'Midheaven'};
+    function pn(b){ return PNAME[b] || b; }
+
+    var VISIT = {
+      Sun:'shines a spotlight on', Moon:'briefly stirs the feelings around', Mercury:'brings thoughts, talks and messages to',
+      Venus:'brings ease, affection and pleasure to', Mars:'brings energy, drive and heat to', Jupiter:'expands and opens doors for',
+      Saturn:'tests, structures and matures', Uranus:'shakes up and frees', Neptune:'softens, inspires and blurs',
+      Pluto:'deepens and transforms', Node:'points your growth toward'
+    };
+    var NATAL = {
+      Sun:'your identity and life direction', Moon:'your feelings, needs and sense of home', Mercury:'the way you think, learn and speak',
+      Venus:'what you love, value and enjoy', Mars:'the way you act, assert yourself and go after things', Jupiter:'your faith, luck and growth',
+      Saturn:'your responsibilities, limits and long-term goals', Uranus:'your need for freedom and change', Neptune:'your dreams, ideals and spirituality',
+      Pluto:'your deepest power and capacity to change', Node:'your path of growth', Asc:'how you show up, your body and fresh starts',
+      MC:'your career, reputation and public path'
+    };
+    var LAST = {
+      Moon:'a few hours', Sun:'about two days', Mercury:'a day or two (longer near a retrograde)', Venus:'a few days',
+      Mars:'about a week', Jupiter:'a few weeks', Saturn:'one to three months, sometimes in three passes',
+      Uranus:'about a year, often in three passes', Neptune:'one to two years, often in three passes', Pluto:'one to two years, often in three passes',
+      Node:'a few weeks'
+    };
+    var HOUSE = ['','self, body and how you begin things','money, possessions and self-worth','communication, siblings, neighbors and short trips',
+      'home, family and roots','creativity, romance, children and play','daily work, health and routines','partners, contracts and one-to-one relationships',
+      'shared resources, intimacy, debt and deep change','beliefs, higher learning, travel and publishing','career, reputation and public life',
+      'friends, groups, community and hopes','rest, retreat, the unseen and spiritual life'];
+    var ASPECTS = [
+      {a:0,n:'conjunct',name:'Conjunction',g:'☌',c:'var(--gold)',col:'#B7860B',feel:'The two energies fuse, so the effect is strong and direct.'},
+      {a:60,n:'sextile',name:'Sextile',g:'⚹',c:'var(--turq)',col:'#0D9C8C',feel:'An opening or opportunity that works best when you take a small step toward it.'},
+      {a:90,n:'square',name:'Square',g:'□',c:'var(--terra)',col:'#D9603A',feel:'Friction that asks for action and adjustment, and often builds something real.'},
+      {a:120,n:'trine',name:'Trine',g:'△',c:'var(--turq)',col:'#0D9C8C',feel:'Ease and support. Things flow, so use it on purpose before it passes.'},
+      {a:180,n:'opposite',name:'Opposition',g:'☍',c:'var(--terra)',col:'#D9603A',feel:'A pull between two sides, often shown to you through other people. Balance is the task.'}
+    ];
+    var ORB = {Moon:1,Sun:2,Mercury:2,Venus:2,Mars:2,Jupiter:3,Saturn:3,Uranus:3,Neptune:3,Pluto:3,Node:2};
+    var SCAN = {Sun:6,Mercury:40,Venus:50,Mars:80,Jupiter:200,Saturn:300,Uranus:420,Neptune:480,Pluto:480,Node:60};
+
+    /* ---------- astronomy ---------- */
+    function lonOf(b, d){
+      var t = A.MakeTime(d);
+      if (b === 'Sun') return A.SunPosition(t).elon;
+      if (b === 'Moon') return A.EclipticGeoMoon(t).lon;
+      if (b === 'Node'){
+        var T = (t.tt) / 36525;
+        return norm(125.04452 - 1934.136261*T + 0.0020708*T*T + T*T*T/450000);
+      }
+      var v = A.GeoVector(A.Body[b], t, true);
+      var r = A.RotateVector(A.Rotation_EQJ_ECT(t), v);
+      return norm(A.SphereFromVector(r).lon);
+    }
+    function speed(b, d){
+      var a = lonOf(b, new Date(d.getTime() - 432e5)), c = lonOf(b, new Date(d.getTime() + 432e5));
+      var x = c - a; if (x > 180) x -= 360; if (x < -180) x += 360; return x;
+    }
+    function obliq(d){ return A.e_tilt(A.MakeTime(d)).tobl; }
+    function angles(d, lat, lon){
+      var t = A.MakeTime(d);
+      var ramc = norm(A.SiderealTime(t) * 15 + lon);
+      var e = rad(obliq(d)), r = rad(ramc), f = rad(lat);
+      var mc = norm(deg(Math.atan2(Math.sin(r), Math.cos(r) * Math.cos(e))));
+      var asc = norm(deg(Math.atan2(Math.cos(r), -(Math.sin(r) * Math.cos(e) + Math.tan(f) * Math.sin(e)))));
+      return {asc:asc, mc:mc, ramc:ramc, eps:obliq(d)};
+    }
+    function raToLon(ra, eps){ var r = rad(ra), e = rad(eps); return norm(deg(Math.atan2(Math.sin(r), Math.cos(r) * Math.cos(e)))); }
+    function placidus(an, lat){
+      var e = rad(an.eps), f = rad(lat), cus = [];
+      function cusp(fr, upper){
+        var ra = upper ? an.ramc + fr * 90 : an.ramc + 180 - fr * 90, lam = 0, i, dec, x, ad;
+        for (i = 0; i < 30; i++){
+          lam = raToLon(ra, an.eps);
+          dec = Math.asin(Math.sin(e) * Math.sin(rad(lam)));
+          x = Math.tan(f) * Math.tan(dec);
+          if (Math.abs(x) >= 1) return null;
+          ad = deg(Math.asin(x));
+          ra = upper ? an.ramc + fr * (90 + ad) : an.ramc + 180 - fr * (90 - ad);
+        }
+        return raToLon(ra, an.eps);
+      }
+      var c11 = cusp(1/3, true), c12 = cusp(2/3, true), c2 = cusp(2/3, false), c3 = cusp(1/3, false);
+      if (c11 === null || c12 === null || c2 === null || c3 === null) return null;
+      cus[1] = an.asc; cus[10] = an.mc; cus[11] = c11; cus[12] = c12; cus[2] = c2; cus[3] = c3;
+      cus[4] = norm(an.mc + 180); cus[5] = norm(c11 + 180); cus[6] = norm(c12 + 180);
+      cus[7] = norm(an.asc + 180); cus[8] = norm(c2 + 180); cus[9] = norm(c3 + 180);
+      return cus;
+    }
+    function equalFrom(start){ var c = [], i; for (i = 1; i <= 12; i++) c[i] = norm(start + (i - 1) * 30); return c; }
+    function houseOf(l, cus){
+      for (var i = 1; i <= 12; i++){
+        var a = cus[i], b = cus[i === 12 ? 1 : i + 1], span = norm(b - a);
+        if (norm(l - a) < span) return i;
+      }
+      return 1;
+    }
+    function sep(a, b){ var x = Math.abs(norm(a) - norm(b)) % 360; return x > 180 ? 360 - x : x; }
+
+    /* ---------- time zones ---------- */
+    function tzOffsetMs(ms, tz){
+      var dtf = new Intl.DateTimeFormat('en-US', {timeZone:tz, hourCycle:'h23', year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', second:'2-digit'});
+      var p = {}, parts = dtf.formatToParts(new Date(ms));
+      for (var i = 0; i < parts.length; i++) p[parts[i].type] = parts[i].value;
+      var h = +p.hour; if (h === 24) h = 0;
+      var asUtc = Date.UTC(+p.year, +p.month - 1, +p.day, h, +p.minute, +p.second);
+      return asUtc - Math.floor(ms / 1000) * 1000;
+    }
+    function zonedToUtc(y, m, d, hh, mi, tz){
+      var local = Date.UTC(y, m - 1, d, hh, mi, 0), g = local, i;
+      for (i = 0; i < 3; i++) g = local - tzOffsetMs(g, tz);
+      return new Date(g);
+    }
+    function validTz(tz){ try { new Intl.DateTimeFormat('en-US', {timeZone:tz}); return true; } catch(e){ return false; } }
+
+    /* ---------- formatting ---------- */
+    function dms(l){
+      var s = Math.floor(norm(l) / 30), x = norm(l) - s * 30, dd = Math.floor(x), mm = Math.floor((x - dd) * 60);
+      return dd + '°' + pad(mm) + '′';
+    }
+    function sgn(l){ return SIGNS[Math.floor(norm(l) / 30)]; }
+    function sgl(l){ return SG[Math.floor(norm(l) / 30)] + VS; }
+    function ord(n){ var s = ['th','st','nd','rd'], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); }
+    function fmtDay(d){ return d.toLocaleDateString(undefined, {year:'numeric', month:'short', day:'numeric'}); }
+    function orbTxt(o){ var dd = Math.floor(o), mm = Math.round((o - dd) * 60); if (mm === 60){ dd++; mm = 0; } return dd + '°' + pad(mm) + '′'; }
+
+    /* ---------- place search ---------- */
+    var place = null;
+    function setPlace(p){
+      place = p;
+      $('trc-tc-placeok').textContent = p ? ('Using ' + p.label + ' (' + p.lat.toFixed(2) + ', ' + p.lon.toFixed(2) + ', ' + p.tz + ')') : '';
+    }
+    function findPlace(){
+      var q = $('trc-tc-place').value.replace(/^\s+|\s+$/g, '');
+      var box = $('trc-tc-places');
+      if (q.length < 2){ box.innerHTML = '<p class="trc-tc-note">Type at least two letters of the town.</p>'; return; }
+      var name = q.split(',')[0].replace(/^\s+|\s+$/g, ''), rest = q.toLowerCase().split(',').slice(1).join(' ').replace(/^\s+|\s+$/g, '');
+      box.innerHTML = '<p class="trc-tc-note">Searching...</p>';
+      var url = 'https://geocoding-api.open-meteo.com/v1/search?count=10&language=en&format=json&name=' + encodeURIComponent(name);
+      var xhr = new XMLHttpRequest();
+      xhr.open('GET', url, true);
+      xhr.onreadystatechange = function(){
+        if (xhr.readyState !== 4) return;
+        var res = [];
+        try { res = (JSON.parse(xhr.responseText).results) || []; } catch(e){ res = []; }
+        if (rest){
+          var f = res.filter(function(r){ return ((r.admin1 || '') + ' ' + (r.country || '') + ' ' + (r.country_code || '')).toLowerCase().indexOf(rest) >= 0; });
+          if (f.length) res = f;
+        }
+        if (!res.length){ box.innerHTML = '<p class="trc-tc-note">No match found. Try the nearest larger town, or enter coordinates by hand.</p>'; return; }
+        box.innerHTML = '';
+        res.slice(0, 6).forEach(function(r, k){
+          var b = document.createElement('button');
+          b.type = 'button';
+          var label = r.name + (r.admin1 ? ', ' + r.admin1 : '') + (r.country ? ', ' + r.country : '');
+          b.textContent = label;
+          b.onclick = function(){
+            var all = box.querySelectorAll('button'); for (var i = 0; i < all.length; i++) all[i].className = '';
+            b.className = 'trc-tc-on';
+            $('trc-tc-lat').value = r.latitude; $('trc-tc-lon').value = r.longitude; $('trc-tc-tz').value = r.timezone || '';
+            setPlace({label:label, lat:r.latitude, lon:r.longitude, tz:r.timezone || 'UTC'});
+          };
+          box.appendChild(b);
+          if (k === 0) b.onclick();
+        });
+      };
+      xhr.onerror = function(){ box.innerHTML = '<p class="trc-tc-note">The town search could not be reached. Enter coordinates by hand instead.</p>'; };
+      xhr.send();
+    }
+    $('trc-tc-find').onclick = findPlace;
+    $('trc-tc-place').addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.keyCode === 13){ e.preventDefault(); findPlace(); } });
+    $('trc-tc-mantog').onclick = function(){ var m = $('trc-tc-man'); m.className = m.className.indexOf('trc-tc-show') >= 0 ? 'trc-tc-man' : 'trc-tc-man trc-tc-show'; };
+    function manualSync(){
+      var la = parseFloat($('trc-tc-lat').value), lo = parseFloat($('trc-tc-lon').value), tz = $('trc-tc-tz').value.replace(/\s/g, '');
+      if (!isNaN(la) && !isNaN(lo) && Math.abs(la) <= 90 && Math.abs(lo) <= 180 && tz && validTz(tz)){
+        var lbl = (place && place.lat === la && place.lon === lo) ? place.label : 'your coordinates';
+        setPlace({label:lbl, lat:la, lon:lo, tz:tz});
+      }
+    }
+    ['trc-tc-lat','trc-tc-lon','trc-tc-tz'].forEach(function(id){ $(id).addEventListener('change', manualSync); });
+
+    /* ---------- transit date ---------- */
+    function setTransit(d){
+      $('trc-tc-tdate').value = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+      $('trc-tc-ttime').value = pad(d.getHours()) + ':' + pad(d.getMinutes());
+    }
+    function getTransit(){
+      var v = $('trc-tc-tdate').value, tm = $('trc-tc-ttime').value || '12:00';
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return new Date();
+      var p = v.split('-'), q = tm.split(':');
+      return new Date(+p[0], +p[1] - 1, +p[2], +q[0] || 0, +q[1] || 0, 0);
+    }
+    setTransit(new Date());
+    var steps = sec.querySelectorAll('[data-tcstep]');
+    for (var si = 0; si < steps.length; si++){
+      steps[si].onclick = function(){
+        var n = +this.getAttribute('data-tcstep');
+        var d = n === 0 ? new Date() : new Date(getTransit().getTime() + n * 864e5);
+        setTransit(d);
+        if (lastNatal) run(true);
+      };
+    }
+    $('trc-tc-notime').onchange = function(){ $('trc-tc-btime').disabled = this.checked; };
+
+    /* ---------- saved details (opt-in) ---------- */
+    var KEY = 'trc-tc-birth';
+    try {
+      var sv = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (sv){
+        $('trc-tc-name').value = sv.name || ''; $('trc-tc-bdate').value = sv.date || ''; $('trc-tc-btime').value = sv.time || '12:00';
+        $('trc-tc-notime').checked = !!sv.notime; $('trc-tc-btime').disabled = !!sv.notime;
+        $('trc-tc-place').value = sv.placeText || ''; $('trc-tc-hs').value = sv.hs || 'P'; $('trc-tc-save').checked = true;
+        if (sv.place){ $('trc-tc-lat').value = sv.place.lat; $('trc-tc-lon').value = sv.place.lon; $('trc-tc-tz').value = sv.place.tz; setPlace(sv.place); }
+      }
+    } catch(e){}
+    function saveMaybe(){
+      try {
+        if ($('trc-tc-save').checked){
+          localStorage.setItem(KEY, JSON.stringify({name:$('trc-tc-name').value, date:$('trc-tc-bdate').value, time:$('trc-tc-btime').value,
+            notime:$('trc-tc-notime').checked, placeText:$('trc-tc-place').value, place:place, hs:$('trc-tc-hs').value}));
+        } else localStorage.removeItem(KEY);
+      } catch(e){}
+    }
+    $('trc-tc-save').onchange = saveMaybe;
+
+    /* ---------- chart build ---------- */
+    var lastNatal = null, view = 'all', aspFilter = 'all';
+    function msg(t){ $('trc-tc-msg').innerHTML = t ? '<p class="trc-tc-err">' + esc(t) + '</p>' : ''; }
+
+    function buildNatal(){
+      var dv = $('trc-tc-bdate').value;
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(dv)) { msg('Please enter your birth date.'); return null; }
+      manualSync();
+      if (!place) { msg('Please find your birth place (or enter coordinates by hand) so the time zone and houses are correct.'); return null; }
+      var notime = $('trc-tc-notime').checked;
+      var tm = notime ? '12:00' : ($('trc-tc-btime').value || '12:00');
+      var p = dv.split('-'), q = tm.split(':');
+      var utc = zonedToUtc(+p[0], +p[1], +p[2], +q[0], +q[1], place.tz);
+      var pos = {}, i;
+      for (i = 0; i < BODIES.length; i++) pos[BODIES[i]] = {lon:lonOf(BODIES[i], utc), rx:BODIES[i] !== 'Node' && BODIES[i] !== 'Sun' && BODIES[i] !== 'Moon' && speed(BODIES[i], utc) < 0};
+      var hs = $('trc-tc-hs').value, cus, an = null, hsUsed;
+      if (notime){
+        cus = equalFrom(Math.floor(pos.Sun.lon / 30) * 30); hsUsed = 'Solar houses (Sun sign as 1st house)';
+      } else {
+        an = angles(utc, place.lat, place.lon);
+        pos.Asc = {lon:an.asc}; pos.MC = {lon:an.mc};
+        if (hs === 'W'){ cus = equalFrom(Math.floor(an.asc / 30) * 30); hsUsed = 'Whole Sign'; }
+        else if (hs === 'E'){ cus = equalFrom(an.asc); hsUsed = 'Equal'; }
+        else { cus = placidus(an, place.lat); hsUsed = 'Placidus'; if (!cus){ cus = equalFrom(an.asc); hsUsed = 'Equal (Placidus cannot be drawn this far north or south)'; } }
+      }
+      return {utc:utc, pos:pos, cus:cus, an:an, notime:notime, hs:hsUsed, name:$('trc-tc-name').value.replace(/^\s+|\s+$/g, ''), place:place, local:dv + ' ' + tm};
+    }
+
+    function buildTransits(d){
+      var pos = {}, i;
+      for (i = 0; i < BODIES.length; i++){
+        var sp = speed(BODIES[i], d);
+        pos[BODIES[i]] = {lon:lonOf(BODIES[i], d), rx:BODIES[i] !== 'Node' && sp < 0, sp:sp};
+      }
+      return pos;
+    }
+
+    function exactNear(tb, natLon, asp, d){
+      if (tb === 'Moon') return null;
+      var span = SCAN[tb] || 60, best = null, bestDay = 0, prev = null, k, cands = [];
+      var step = span > 100 ? 2 : 1;
+      var series = [];
+      for (k = -span; k <= span; k += step){
+        var o = Math.abs(sep(lonOf(tb, new Date(d.getTime() + k * 864e5)), natLon) - asp);
+        series.push({k:k, o:o});
+      }
+      for (k = 1; k < series.length - 1; k++){
+        if (series[k].o <= series[k-1].o && series[k].o <= series[k+1].o && series[k].o < 1.2) cands.push(series[k]);
+      }
+      if (!cands.length) return null;
+      cands.sort(function(a, b){ return Math.abs(a.k) - Math.abs(b.k); });
+      var near = cands[0];
+      // refine to the hour
+      var lo = near.k - step, hi = near.k + step, h, bo = 999, bk = near.k;
+      for (h = lo * 24; h <= hi * 24; h++){
+        var oo = Math.abs(sep(lonOf(tb, new Date(d.getTime() + h * 36e5)), natLon) - asp);
+        if (oo < bo){ bo = oo; bk = h / 24; }
+      }
+      var passes = cands.filter(function(c){ return c.o < 0.35; }).length;
+      return {date:new Date(d.getTime() + bk * 864e5), passes:passes};
+    }
+
+    function aspectsList(T, N, d){
+      var out = [], tb, nb, i, j;
+      var natalPts = BODIES.concat(N.pos.Asc ? ['Asc','MC'] : []);
+      for (i = 0; i < BODIES.length; i++){
+        tb = BODIES[i];
+        for (j = 0; j < natalPts.length; j++){
+          nb = natalPts[j];
+          var s = sep(T[tb].lon, N.pos[nb].lon);
+          for (var k = 0; k < ASPECTS.length; k++){
+            var o = Math.abs(s - ASPECTS[k].a), lim = ORB[tb];
+            if (nb === 'Moon' && N.notime) lim = Math.max(lim, 2);
+            if (o <= lim){
+              var s2 = sep(lonOf(tb, new Date(d.getTime() + 864e5 / (tb === 'Moon' ? 24 : 1))), N.pos[nb].lon);
+              var app = Math.abs(s2 - ASPECTS[k].a) < o;
+              out.push({t:tb, n:nb, asp:ASPECTS[k], orb:o, app:app});
+            }
+          }
+        }
+      }
+      out.sort(function(a, b){ return a.orb - b.orb; });
+      return out;
+    }
+
+    /* ---------- wheel ---------- */
+    function wheel(N, T, asps){
+      var S = 600, cx = 300, cy = 300, R0 = 292, R1 = 262, R2 = 214, R3 = 168, R4 = 128;
+      var base = N.pos.Asc ? N.pos.Asc.lon : N.cus[1];
+      function ang(l){ return rad(180 + norm(l) - base); }
+      function X(l, r){ return (cx + r * Math.cos(ang(l))).toFixed(1); }
+      function Y(l, r){ return (cy - r * Math.sin(ang(l))).toFixed(1); }
+      var g = [], i;
+      var FONT = 'font-family="Segoe UI Symbol,Noto Sans Symbols 2,Noto Sans Symbols,Apple Symbols,serif"';
+      g.push('<svg viewBox="0 0 ' + S + ' ' + S + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Transit bi-wheel chart">');
+      g.push('<circle cx="300" cy="300" r="' + R0 + '" fill="var(--card)" stroke="var(--ink)" stroke-width="1.5"/>');
+      g.push('<circle cx="300" cy="300" r="' + R1 + '" fill="var(--bg2)" stroke="var(--ink)" stroke-width="1"/>');
+      g.push('<circle cx="300" cy="300" r="' + R2 + '" fill="var(--card)" stroke="var(--ln)" stroke-width="1"/>');
+      g.push('<circle cx="300" cy="300" r="' + R3 + '" fill="var(--bg)" stroke="var(--ink)" stroke-width="1"/>');
+      g.push('<circle cx="300" cy="300" r="' + R4 + '" fill="var(--card)" stroke="var(--ln)" stroke-width="1"/>');
+      var ecol = ['#D9603A','#4C8A1F','#2577C9','#6E4FD8'];
+      for (i = 0; i < 12; i++){
+        var a = i * 30;
+        g.push('<line x1="' + X(a, R1) + '" y1="' + Y(a, R1) + '" x2="' + X(a, R0) + '" y2="' + Y(a, R0) + '" stroke="var(--ink)" stroke-width="1"/>');
+        g.push('<text x="' + X(a + 15, (R0 + R1) / 2) + '" y="' + Y(a + 15, (R0 + R1) / 2) + '" text-anchor="middle" dominant-baseline="central" font-size="17" fill="' + ecol[i % 4] + '" ' + FONT + '>' + SG[i] + VS + '</text>');
+        for (var t = 5; t < 30; t += 5){
+          g.push('<line x1="' + X(a + t, R1) + '" y1="' + Y(a + t, R1) + '" x2="' + X(a + t, R1 + (t % 10 ? 4 : 7)) + '" y2="' + Y(a + t, R1 + (t % 10 ? 4 : 7)) + '" stroke="var(--dim)" stroke-width=".7"/>');
+        }
+      }
+      for (i = 1; i <= 12; i++){
+        var c = N.cus[i], ang4 = (i === 1 || i === 4 || i === 7 || i === 10) && N.pos.Asc;
+        g.push('<line x1="' + X(c, R4) + '" y1="' + Y(c, R4) + '" x2="' + X(c, ang4 ? R0 : R2) + '" y2="' + Y(c, ang4 ? R0 : R2) + '" stroke="' + (ang4 ? 'var(--ink)' : 'var(--dim)') + '" stroke-width="' + (ang4 ? 2 : .8) + '"/>');
+        var nx = N.cus[i === 12 ? 1 : i + 1], mid = norm(c + norm(nx - c) / 2);
+        g.push('<text x="' + X(mid, R4 - 13) + '" y="' + Y(mid, R4 - 13) + '" text-anchor="middle" dominant-baseline="central" font-size="11" fill="var(--dim)" font-family="var(--sans)">' + i + '</text>');
+      }
+      if (N.pos.Asc){
+        g.push('<text x="' + X(N.pos.Asc.lon, R0 + 0) + '" y="' + (+Y(N.pos.Asc.lon, R0) - 6) + '" text-anchor="start" font-size="11" font-weight="700" fill="var(--ink)" font-family="var(--sans)">AC</text>');
+        g.push('<text x="' + (+X(N.pos.MC.lon, R0) + 6) + '" y="' + (+Y(N.pos.MC.lon, R0) + 12) + '" font-size="11" font-weight="700" fill="var(--ink)" font-family="var(--sans)">MC</text>');
+      }
+      // aspect lines
+      for (i = 0; i < asps.length; i++){
+        var A1 = asps[i];
+        if (A1.n === 'Asc' || A1.n === 'MC') continue;
+        g.push('<line x1="' + X(T[A1.t].lon, R4) + '" y1="' + Y(T[A1.t].lon, R4) + '" x2="' + X(N.pos[A1.n].lon, R4) + '" y2="' + Y(N.pos[A1.n].lon, R4) + '" stroke="' + A1.asp.col + '" stroke-width="' + (A1.orb < 1 ? 2 : 1.2) + '" stroke-opacity=".8"' + (A1.asp.a === 60 || A1.asp.a === 120 ? '' : '') + '/>');
+      }
+      function spread(list, minGap){
+        list.sort(function(a, b){ return a.lon - b.lon; });
+        var dsp = list.map(function(p){ return p.lon; }), it, k;
+        for (it = 0; it < 40; it++){
+          var moved = false;
+          for (k = 0; k < dsp.length; k++){
+            var nx2 = (k + 1) % dsp.length; if (dsp.length < 2) break;
+            var gap = norm(dsp[nx2] - dsp[k]);
+            if (gap < minGap && !(k === dsp.length - 1 && gap > 300)){
+              var push = (minGap - gap) / 2; dsp[k] = norm(dsp[k] - push); dsp[nx2] = norm(dsp[nx2] + push); moved = true;
+            }
+          }
+          if (!moved) break;
+        }
+        for (k = 0; k < list.length; k++) list[k].d = dsp[k];
+        return list;
+      }
+      function ring(pos, keys, rIn, rOut, col){
+        var list = keys.map(function(b){ return {b:b, lon:pos[b].lon, rx:pos[b].rx}; });
+        spread(list, 7.5);
+        var rg = (rIn + rOut) / 2 + 6, rd = (rIn + rOut) / 2 - 13;
+        list.forEach(function(p){
+          g.push('<line x1="' + X(p.lon, rIn) + '" y1="' + Y(p.lon, rIn) + '" x2="' + X(p.lon, rIn + 6) + '" y2="' + Y(p.lon, rIn + 6) + '" stroke="' + col + '" stroke-width="1.5"/>');
+          g.push('<text x="' + X(p.d, rg) + '" y="' + Y(p.d, rg) + '" text-anchor="middle" dominant-baseline="central" font-size="18" fill="' + col + '" ' + FONT + '>' + PG[p.b] + VS + '<title>' + esc(pn(p.b) + ' ' + dms(p.lon) + ' ' + sgn(p.lon) + (p.rx ? ' retrograde' : '')) + '</title></text>');
+          g.push('<text x="' + X(p.d, rd) + '" y="' + Y(p.d, rd) + '" text-anchor="middle" dominant-baseline="central" font-size="9" fill="' + col + '" font-family="var(--sans)">' + Math.floor(norm(p.lon) % 30) + (p.rx ? 'r' : '') + '</text>');
+        });
+      }
+      ring(T, BODIES, R2, R1, 'var(--violet)');
+      ring(N.pos, BODIES, R3, R2, 'var(--ink)');
+      g.push('</svg>');
+      return g.join('');
+    }
+
+    /* ---------- render ---------- */
+    function interp(x, N, T){
+      var nh = N.pos[x.n] && x.n !== 'Asc' && x.n !== 'MC' ? houseOf(N.pos[x.n].lon, N.cus) : (x.n === 'Asc' ? 1 : 10);
+      var th = houseOf(T[x.t].lon, N.cus);
+      var s = 'Transiting ' + pn(x.t) + ' ' + VISIT[x.t] + ' ' + NATAL[x.n] + '. ' + x.asp.feel;
+      s += ' ' + pn(x.t) + ' is passing through your ' + ord(th) + ' house (' + HOUSE[th] + ')';
+      s += ', and your birth ' + pn(x.n) + ' sits in your ' + ord(nh) + ' house (' + HOUSE[nh] + '), so those are the areas of life where you are most likely to notice it.';
+      return s;
+    }
+
+    function render(N, T, d){
+      var asps = aspectsList(T, N, d);
+      var who = N.name ? esc(N.name) + "'s" : 'Your';
+      var h = [];
+      h.push('<div class="trc-tc-wrap">');
+      h.push('<h3 style="font-family:var(--serif);margin:0 0 4px;text-transform:none!important">' + who + ' transit chart for ' + esc(d.toLocaleString(undefined, {year:'numeric', month:'long', day:'numeric', hour:'numeric', minute:'2-digit'})) + '</h3>');
+      h.push('<p class="trc-tc-note">Born ' + esc(N.local) + ' in ' + esc(N.place.label) + ' (' + esc(N.place.tz) + ')' + (N.notime ? ', birth time unknown' : '') + '. Houses: ' + esc(N.hs) + '.</p>');
+      h.push('<div class="trc-tc-top"><div class="trc-tc-wheel">' + wheel(N, T, asps) +
+        '<div class="trc-tc-key"><span><b style="color:var(--violet)">Outer ring:</b> transits</span><span><b>Inner ring:</b> birth chart</span><span><i style="background:#B7860B"></i>conjunction</span><span><i style="background:#D9603A"></i>square / opposition</span><span><i style="background:#0D9C8C"></i>trine / sextile</span></div></div>');
+      h.push('<div><div class="trc-tc-tabs" role="tablist"><button type="button" class="trc-btn" data-tcv="all" aria-pressed="' + (view === 'all') + '">Transit aspects</button><button type="button" class="trc-btn" data-tcv="tr" aria-pressed="' + (view === 'tr') + '">Transit planets</button><button type="button" class="trc-btn" data-tcv="nat" aria-pressed="' + (view === 'nat') + '">Birth chart</button><button type="button" class="trc-btn" data-tcv="hs" aria-pressed="' + (view === 'hs') + '">House cusps</button></div>');
+      h.push('<div id="trc-tc-pane"></div></div></div>');
+      h.push('</div>');
+      $('trc-tc-out').innerHTML = h.join('');
+
+      function pane(){
+        var p = [], i;
+        if (view === 'all'){
+          p.push('<div class="trc-tc-filt"><button type="button" class="trc-btn" data-tcf="all" aria-pressed="' + (aspFilter === 'all') + '">All</button><button type="button" class="trc-btn" data-tcf="slow" aria-pressed="' + (aspFilter === 'slow') + '">Long-lasting (Jupiter to Pluto)</button><button type="button" class="trc-btn" data-tcf="fast" aria-pressed="' + (aspFilter === 'fast') + '">Quick (Sun to Mars, Moon)</button></div>');
+          var list = asps.filter(function(x){
+            var slow = ['Jupiter','Saturn','Uranus','Neptune','Pluto','Node'].indexOf(x.t) >= 0;
+            return aspFilter === 'all' || (aspFilter === 'slow' ? slow : !slow);
+          });
+          if (!list.length) p.push('<p class="trc-tc-note">No transit aspects within orb in this group on this date. Try the other groups or step the date forward.</p>');
+          for (i = 0; i < list.length; i++){
+            var x = list[i], ex = exactNear(x.t, N.pos[x.n].lon, x.asp.a, d);
+            p.push('<div class="trc-tc-asp" style="--c:' + x.asp.c + '"><b><span class="trc-tc-g" style="color:var(--violet)">' + PG[x.t] + VS + '</span> Transiting ' + pn(x.t) + (T[x.t].rx ? ' (retrograde)' : '') + ' ' + x.asp.n + ' <span class="trc-tc-g">' + PG[x.n] + (x.n === 'Asc' || x.n === 'MC' ? '' : VS) + '</span> your ' + pn(x.n) + '</b>');
+            p.push('<div class="trc-tc-meta">' + x.asp.name + ' (' + x.asp.a + '°) · orb ' + orbTxt(x.orb) + ' · ' + (x.app ? 'applying (building)' : 'separating (easing)') +
+              (ex ? ' · exact around ' + fmtDay(ex.date) + (ex.passes > 1 ? ' (' + ex.passes + ' exact passes in this window)' : '') : '') + ' · lasts ' + LAST[x.t] + '</div>');
+            p.push('<p>' + esc(interp(x, N, T)) + '</p></div>');
+          }
+        } else if (view === 'tr'){
+          p.push('<table class="trc-tc-tbl"><tr><th>Planet</th><th>Position</th><th>In your house</th></tr>');
+          for (i = 0; i < BODIES.length; i++){
+            var b = BODIES[i], hh = houseOf(T[b].lon, N.cus);
+            p.push('<tr><td><span class="trc-tc-g" style="color:var(--violet)">' + PG[b] + VS + '</span> ' + pn(b) + '</td><td>' + dms(T[b].lon) + ' <span class="trc-tc-g">' + sgl(T[b].lon) + '</span> ' + sgn(T[b].lon) + (T[b].rx ? ' (Rx)' : '') + '</td><td>' + ord(hh) + ' · ' + esc(HOUSE[hh]) + '</td></tr>');
+          }
+          p.push('</table><p class="trc-tc-note">Rx means retrograde: the planet appears to move backward, so its themes are reviewed and revisited.</p>');
+        } else if (view === 'nat'){
+          p.push('<table class="trc-tc-tbl"><tr><th>Point</th><th>Position</th><th>House</th></tr>');
+          var pts = BODIES.concat(N.pos.Asc ? ['Asc','MC'] : []);
+          for (i = 0; i < pts.length; i++){
+            var q = pts[i], hn = q === 'Asc' ? 1 : q === 'MC' ? 10 : houseOf(N.pos[q].lon, N.cus);
+            p.push('<tr><td><span class="trc-tc-g">' + PG[q] + (q === 'Asc' || q === 'MC' ? '' : VS) + '</span> ' + pn(q) + '</td><td>' + dms(N.pos[q].lon) + ' <span class="trc-tc-g">' + sgl(N.pos[q].lon) + '</span> ' + sgn(N.pos[q].lon) + (N.pos[q].rx ? ' (Rx)' : '') + '</td><td>' + (q === 'MC' && N.hs !== 'Placidus' ? '' : ord(hn)) + '</td></tr>');
+          }
+          p.push('</table>');
+          if (N.notime) p.push('<p class="trc-tc-note">Birth time unknown: the Moon is shown for noon and may be in a neighboring degree or sign.</p>');
+        } else {
+          p.push('<table class="trc-tc-tbl"><tr><th>House</th><th>Cusp</th><th>Area of life</th></tr>');
+          for (i = 1; i <= 12; i++) p.push('<tr><td>' + ord(i) + '</td><td>' + dms(N.cus[i]) + ' <span class="trc-tc-g">' + sgl(N.cus[i]) + '</span> ' + sgn(N.cus[i]) + '</td><td>' + esc(HOUSE[i]) + '</td></tr>');
+          p.push('</table>');
+        }
+        $('trc-tc-pane').innerHTML = p.join('');
+        var fb = $('trc-tc-pane').querySelectorAll('[data-tcf]');
+        for (i = 0; i < fb.length; i++) fb[i].onclick = function(){ aspFilter = this.getAttribute('data-tcf'); pane(); };
+      }
+      pane();
+      var tb = $('trc-tc-out').querySelectorAll('[data-tcv]');
+      for (var k = 0; k < tb.length; k++){
+        tb[k].onclick = function(){
+          view = this.getAttribute('data-tcv');
+          for (var z = 0; z < tb.length; z++) tb[z].setAttribute('aria-pressed', tb[z] === this ? 'true' : 'false');
+          pane();
+        };
+      }
+    }
+
+    function run(keepNatal){
+      msg('');
+      var N = keepNatal && lastNatal ? lastNatal : buildNatal();
+      if (!N) return;
+      lastNatal = N;
+      saveMaybe();
+      var d = getTransit();
+      try { render(N, buildTransits(d), d); }
+      catch(e){ msg('Something went wrong with the calculation. Please check the dates and try again.'); }
+      if (!keepNatal){ try { $('trc-tc-out').scrollIntoView({behavior:'smooth', block:'start'}); } catch(e){} }
+    }
+    $('trc-tc-go').onclick = function(){ run(false); };
+    ['trc-tc-tdate','trc-tc-ttime'].forEach(function(id){ $(id).addEventListener('change', function(){ if (lastNatal) run(true); }); });
+    $('trc-tc-hs').addEventListener('change', function(){ if (lastNatal) run(false); });
+    $('trc-tc-clear').onclick = function(){
+      lastNatal = null; $('trc-tc-out').innerHTML = ''; msg('');
+      ['trc-tc-name','trc-tc-bdate','trc-tc-place','trc-tc-lat','trc-tc-lon','trc-tc-tz'].forEach(function(id){ $(id).value = ''; });
+      $('trc-tc-btime').value = '12:00'; $('trc-tc-notime').checked = false; $('trc-tc-btime').disabled = false;
+      $('trc-tc-places').innerHTML = ''; setPlace(null); setTransit(new Date());
+      try { localStorage.removeItem(KEY); } catch(e){} $('trc-tc-save').checked = false;
+    };
+
+    // test hook
+    sec.__tc = {lonOf:lonOf, angles:angles, placidus:placidus, zonedToUtc:zonedToUtc, run:run, setPlace:setPlace};
+  }
+})();
+</script>
+
+
+
+  <!-- ============ MY YEAR: ANNUAL PROFECTIONS ============ -->
+  <section class="trc-sec" id="trc-year">
+    <div style="max-width:760px;margin:0 auto;padding:22px 20px;border:1px solid var(--ln,#D5E6E6);border-radius:16px;background:var(--card,#fff);color:var(--ink,#16313A);text-align:center">
+      <div style="font-size:.8em;letter-spacing:.12em;text-transform:uppercase;color:var(--dim,#4E6870)">Free tool | Annual Profections</div>
+      <h2 style="margin:6px 0 8px">What kind of year are you in?</h2>
+      <p style="margin:0 0 14px">Every birthday switches on a new house of your chart, and the planet that rules it becomes your Lord of the Year. Find yours at the Annual Profections Station, with monthly profections and a time machine that travels through every year of your life.</p>
+      <a href="/annual-profections-station" style="display:inline-block;padding:10px 20px;border-radius:999px;background:#0E6058;color:#fff;text-decoration:none;font-weight:600">Open the Annual Profections Station</a>
+      <p style="margin:12px 0 0;font-size:.9em;color:var(--dim,#4E6870)">Only know your birthday and Rising sign? That is enough to start.</p>
+    </div>
+  </section>
+
+  <!-- ~~~~~~~~~~~~ TRANSITS FOR TWO: SYNASTRY TRANSITS ~~~~~~~~~~~~ -->
+<section class="trc-sec" id="trc-two">
+  <style>
+  #trc-two .t2-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:12px 0}
+  #trc-two .t2-person{border:1px solid var(--ln,#D5E6E6);background:var(--card,#fff);border-radius:14px;padding:14px 16px}
+  #trc-two .t2-person h3{margin:0 0 8px;font-size:1.05em}
+  #trc-two .t2-person label{display:block;margin:0 0 8px;font-size:.92em}
+  #trc-two .t2-person input{display:block;width:100%;box-sizing:border-box;margin-top:3px;padding:7px 9px;border:1px solid var(--ln,#D5E6E6);border-radius:8px;background:var(--bg,#F5FBFA);color:var(--ink,#16313A);font:inherit}
+  #trc-two .t2-row{display:flex;gap:6px;align-items:flex-end}
+  #trc-two .t2-row label{flex:1}
+  #trc-two .t2-res{font-size:.88em;color:var(--dim,#4E6870);display:flex;flex-wrap:wrap;gap:6px}
+  #trc-two .t2-pl{font-size:.85em;padding:4px 10px}
+  #trc-two .t2-msg{color:#9b2c2c;font-weight:600;min-height:1em}
+  #trc-two .t2-card{border:1px solid var(--ln,#D5E6E6);border-left:5px solid #0E6058;background:var(--card,#fff);border-radius:12px;padding:12px 14px;margin:0 0 10px}
+  #trc-two .t2-card.t2-syn{border-left-color:#4E3F7A}
+  #trc-two .t2-card h4{margin:0 0 4px;font-size:1em}
+  #trc-two .t2-card p{margin:4px 0}
+  #trc-two .t2-arch{font-weight:400;font-style:italic;color:#4E3F7A;font-size:.92em;margin-left:4px}
+  #trc-two .t2-when{font-size:.85em;color:var(--dim,#4E6870);margin-bottom:2px}
+  #trc-two .t2-line{font-size:.93em}
+  #trc-two .t2-act{font-size:.93em;background:rgba(78,63,122,.08);border-radius:8px;padding:6px 9px}
+  #trc-two .t2-g{font-family:'Segoe UI Symbol','Apple Symbols','Noto Sans Symbols','DejaVu Sans',sans-serif;font-variant-emoji:text}
+  #trc-two .t2-tablewrap{overflow-x:auto}
+  #trc-two .t2-table{width:100%;border-collapse:collapse;font-size:.93em}
+  #trc-two .t2-table th,#trc-two .t2-table td{text-align:left;padding:6px;border-bottom:1px solid var(--ln,#D5E6E6)}
+  #trc-two h3{margin:20px 0 8px}
+  #trc-two .t2-month{font-weight:700;margin:16px 0 6px;padding-bottom:3px;border-bottom:1px solid var(--ln,#D5E6E6);color:#4E3F7A}
+  </style>
+  <div id="t2-root">
+    <div class="trc-eyebrow">Synastry transits | free | nothing is saved</div>
+    <h2>Transits for Two</h2>
+    <p class="trc-lead">Enter two birth charts to see which transits touch you both at the same time, which contacts between your charts they switch on, and what the year ahead holds for the relationship. Works for partners, friends, family and business partners.</p>
+    <div class="t2-pair">
+      <div class="t2-person"><h3>Person 1</h3>
+        <label>Name (optional)<input id="t2-an" type="text" autocomplete="off"></label>
+        <label>Birth date<input id="t2-ad" type="date" min="1900-01-01" max="2100-12-31"></label>
+        <label>Birth time (leave blank if unknown)<input id="t2-at" type="time"></label>
+        <div class="t2-row"><label>Birth place<input id="t2-ap" type="text" placeholder="City" autocomplete="off"></label><button type="button" class="trc-btn" id="t2-af">Find</button></div>
+        <div class="t2-res" id="t2-ar"></div>
+        <input id="t2-ala" type="hidden"><input id="t2-alo" type="hidden"><input id="t2-atz" type="hidden">
+      </div>
+      <div class="t2-person"><h3>Person 2</h3>
+        <label>Name (optional)<input id="t2-bn" type="text" autocomplete="off"></label>
+        <label>Birth date<input id="t2-bd" type="date" min="1900-01-01" max="2100-12-31"></label>
+        <label>Birth time (leave blank if unknown)<input id="t2-bt" type="time"></label>
+        <div class="t2-row"><label>Birth place<input id="t2-bp" type="text" placeholder="City" autocomplete="off"></label><button type="button" class="trc-btn" id="t2-bf">Find</button></div>
+        <div class="t2-res" id="t2-br"></div>
+        <input id="t2-bla" type="hidden"><input id="t2-blo" type="hidden"><input id="t2-btz" type="hidden">
+      </div>
+    </div>
+    <div class="trc-form">
+      <label>Date to check (blank means today) <input type="date" id="t2-date" min="1900-01-01" max="2100-12-31"></label>
+      <button type="button" class="trc-btn trc-primary" id="t2-go">Show our transits</button>
+      <button type="button" class="trc-btn" id="t2-clear">Clear</button>
+    </div>
+    <div class="t2-msg" id="t2-msg"></div>
+    <div id="t2-out"></div>
+    <p class="trc-tip">How it works: a planet moving through the sky can aspect a point in both charts at once. When it also touches both ends of an aspect between your charts (a synastry contact), that part of the relationship tends to come forward. For the contacts themselves, visit the <a href="/love">Love and Compatibility Center</a>; for one person's year, try the <a href="/annual-profections-station">Annual Profections Station</a>. The place search uses the free Open-Meteo service; all the math runs in your browser.</p>
+  </div>
+  <script>
+  !function(){"use strict";var t=Math.PI/180,e=180/Math.PI;function n(t){return(t%=360)<0?t+360:t}function r(e){return Math.sin(e*t)}function a(e){return Math.cos(e*t)}function o(e){return Math.tan(e*t)}function s(t,n){return Math.atan2(t,n)*e}function i(t){var e=Math.floor(t+.5),n=t+.5-e,r=e;if(e>=2299161){var a=Math.floor((e-1867216.25)/36524.25);r=e+1+a-Math.floor(a/4)}var o=r+1524,s=Math.floor((o-122.1)/365.25),i=Math.floor(365.25*s),u=Math.floor((o-i)/30.6001),h=o-i-Math.floor(30.6001*u)+n,l=u<14?u-1:u-13;return{y:l>2?s-4716:s-4715,m:l,d:Math.floor(h),h:24*(h-Math.floor(h))}}function u(t){var e,n=2e3+(t-2451545)/365.25;return n<1900?7.62+.5737*(e=n-1860)-.251754*e*e+.01680668*e*e*e-.0004473624*e*e*e*e+e*e*e*e*e/233174:n<1920?1.494119*(e=n-1900)-2.79-.0598939*e*e+.0061966*e*e*e-197e-6*e*e*e*e:n<1941?21.2+.84493*(e=n-1920)-.0761*e*e+.0020936*e*e*e:n<1961?29.07+.407*(e=n-1950)-e*e/233+e*e*e/2547:n<1986?45.45+1.067*(e=n-1975)-e*e/260-e*e*e/718:n<2005?63.86+.3345*(e=n-2e3)-.060374*e*e+.0017275*e*e*e+651814e-9*e*e*e*e+2373599e-11*e*e*e*e*e:n<2050?62.92+.32217*(e=n-2e3)+.005589*e*e:32*(e=(n-1820)/100)*e-20-.5628*(2150-n)}function h(t){var e=280.46646+36000.76983*t+3032e-7*t*t,o=357.52911+35999.05029*t-1537e-7*t*t,s=.016708634-42037e-9*t-1.267e-7*t*t,i=(1.914602-.004817*t-14e-6*t*t)*r(o)+(.019993-101e-6*t)*r(2*o)+289e-6*r(3*o),u=1.000001018*(1-s*s)/(1+s*a(o+i));return{lon:n(e+i),r:u}}var l={mercury:[48.3313,324587e-10,7.0047,5e-8,29.1241,101444e-10,.387098,0,.205635,5.59e-10,168.6562,4.0923344368],venus:[76.6799,24659e-9,3.3946,2.75e-8,54.891,138374e-10,.72333,0,.006773,-1.302e-9,48.0052,1.6021302244],mars:[49.5574,211081e-10,1.8497,-1.78e-8,286.5016,292961e-10,1.523688,0,.093405,2.516e-9,18.6021,.5240207766],jupiter:[100.4542,276854e-10,1.303,-1.557e-7,273.8777,164505e-10,5.20256,0,.048498,4.469e-9,19.895,.0830853001],saturn:[113.6634,23898e-9,2.4886,-1.081e-7,339.3939,297661e-10,9.55475,0,.055546,-9.499e-9,316.967,.0334442282],uranus:[74.0005,13978e-9,.7733,19e-9,96.6612,30565e-9,19.18171,-1.55e-8,.047318,7.45e-9,142.5905,.011725806],neptune:[131.7806,30173e-9,1.77,-255e-9,272.8461,-6027e-9,30.05826,3.313e-8,.008606,2.15e-9,260.2471,.005995147]};function c(t,n){var o,s,i=t+n*e*r(t)*(1+n*a(t));for(o=0;o<12&&(i-=s=(i-n*e*r(i)-t)/(1-n*a(i)),!(Math.abs(s)<1e-7));o++);return i}function p(t,e){var o=l[t],i=o[0]+o[1]*e,u=o[2]+o[3]*e,h=o[4]+o[5]*e,p=o[6]+o[7]*e,d=o[8]+o[9]*e,f=c(n(o[10]+o[11]*e),d),m=p*(a(f)-d),v=p*Math.sqrt(1-d*d)*r(f),g=s(v,m),b=Math.sqrt(m*m+v*v),y=b*(a(i)*a(g+h)-r(i)*r(g+h)*a(u)),M=b*(r(i)*a(g+h)+a(i)*r(g+h)*a(u)),T=b*r(g+h)*r(u),k=s(M,y),w=s(T,Math.sqrt(y*y+M*M)),L=n(19.895+.0830853001*e),j=n(316.967+.0334442282*e),A=n(142.5905+.011725806*e);return"jupiter"===t?k+=-.332*r(2*L-5*j-67.6)-.056*r(2*L-2*j+21)+.042*r(3*L-5*j+21)-.036*r(L-2*j)+.022*a(L-j)+.023*r(2*L-3*j+52)-.016*r(L-5*j-69):"saturn"===t?(k+=.812*r(2*L-5*j-67.6)-.229*a(2*L-4*j-2)+.119*r(L-2*j-3)+.046*r(2*L-6*j-69)+.014*r(L-3*j+32),w+=-.02*a(2*L-4*j-2)+.018*r(2*L-6*j-49)):"uranus"===t&&(k+=.04*r(j-2*A+6)+.035*r(j-3*A+33)-.015*r(L-A+20)),{lon:k,lat:w,r:b}}function d(t){var e=50.03+.033459652*t,n=238.95+.003968789*t;return{lon:238.9508+.00400703*t-19.799*r(n)+19.848*a(n)+.897*r(2*n)-4.956*a(2*n)+.61*r(3*n)+1.211*a(3*n)-.341*r(4*n)-.19*a(4*n)+.128*r(5*n)-.034*a(5*n)-.038*r(6*n)+.031*a(6*n)+.02*r(e-n)-.01*a(e-n),lat:-3.9082-5.453*r(n)-14.975*a(n)+3.527*r(2*n)+1.673*a(2*n)-1.051*r(3*n)+.328*a(3*n)+.179*r(4*n)-.292*a(4*n)+.019*r(5*n)+.1*a(5*n)-.031*r(6*n)-.026*a(6*n)+.011*a(e-n),r:40.72+6.68*r(n)+6.9*a(n)-1.18*r(2*n)-.03*a(2*n)+.15*r(3*n)-.14*a(3*n)}}function f(t){return-.00478*r(125.04-1934.136*t)}var m=["sun","moon","mercury","venus","mars","jupiter","saturn","uranus","neptune","pluto"];function v(t){var e,o,i,l,v,g,b=t+u(t)/86400,y=(b-2451545)/36525,M=b-2451543.5,T=h(y),k=f(y),w={},L=T.r*a(T.lon),j=T.r*r(T.lon);for(w.sun=n(T.lon-.00569+k),w.moon=n(function(t){var e=125.1228-.0529538083*t,o=5.1454,i=318.0634+.1643573223*t,u=60.2666,h=.0549,l=n(115.3654+13.0649929509*t),p=c(l,h),d=u*(a(p)-h),f=s(u*Math.sqrt(1-h*h)*r(p),d),m=a(e)*a(f+i)-r(e)*r(f+i)*a(o),v=s(r(e)*a(f+i)+a(e)*r(f+i)*a(o),m),g=n(356.047+.9856002585*t),b=l+i+e,y=b-(g+(282.9404+470935e-10*t)),M=b-e;return n(v+=-1.274*r(l-2*y)+.658*r(2*y)-.186*r(g)-.059*r(2*l-2*y)-.057*r(l-2*y+g)+.053*r(l+2*y)+.046*r(2*y-g)+.041*r(l-g)-.035*r(y)-.031*r(l+g)-.015*r(2*M-2*y)+.011*r(l-4*y))}(M)+k),e=2;e<m.length;e++)l=(i="pluto"===(o=m[e])?d(M):p(o,M)).r*a(i.lat)*a(i.lon)+L,v=i.r*a(i.lat)*r(i.lon)+j,g=.0057755*Math.sqrt(l*l+v*v),l=(i="pluto"===o?d(M-g):p(o,M-g)).r*a(i.lat)*a(i.lon)+L,v=i.r*a(i.lat)*r(i.lon)+j,w[o]=n(s(v,l)-.00569+k);return w.node=n(125.04452-1934.136261*y+.0020708*y*y+k),w}function g(t){return 23.439291-.0130042*t-164e-9*t*t+504e-9*t*t*t}function b(t,e,i){return n(s(r(t),a(t)*a(i)-o(e)*r(i)))}function y(t,e){return n(s(r(t),a(t)*a(e)))}function M(t,e,r){var o=g((t-2451545)/36525),s=function(t,e){var r=(t-2451545)/36525;return n(280.46061837+360.98564736629*(t-2451545)+387933e-9*r*r-r*r*r/3871e4+f(r)*a(g(r))+e)}(t,r),i=y(s,o);return{asc:b(s+90,e,o),mc:i,ramc:s,eps:o}}var T={sun:["Sun","\u2609","The Hero","identity, purpose and vitality"],moon:["Moon","\u263d","The Inner Child","feelings, needs and sense of home"],mercury:["Mercury","\u263f","The Messenger","thinking and communication"],venus:["Venus","\u2640","The Lover","love, affection and values"],mars:["Mars","\u2642","The Warrior","drive, desire and anger"],jupiter:["Jupiter","\u2643","The Teacher","growth, faith and generosity"],saturn:["Saturn","\u2644","The Elder","commitment, duty and limits"],uranus:["Uranus","\u2645","The Rebel","freedom and need for change"],neptune:["Neptune","\u2646","The Mystic","dreams, ideals and spirituality"],pluto:["Pluto","\u2647","The Alchemist","power, intensity and transformation"],node:["North Node","\u260a","The Soul's Compass","direction of growth"],asc:["Ascendant","AC","The Rising Self","body, self image and way of meeting life"],mc:["Midheaven","MC","The Calling","career, reputation and life direction"]},k={sun:"puts the spotlight on this part of your connection for a few days",mercury:"brings it into conversation: talks, plans, messages and misunderstandings",venus:"softens things and invites affection, pleasure and time together",mars:"adds heat: energy, desire, initiative, and sometimes arguments",jupiter:"opens doors: growth, generosity, shared plans and optimism",saturn:"asks for commitment and realism: tests, responsibilities and building something that lasts",uranus:"shakes things up: surprises, a need for space, and changes to the usual pattern",neptune:"blurs the edges: romance, compassion and inspiration, and also confusion or unclear expectations",pluto:"goes deep: power, intimacy, and changes that transform the bond"},w=[[0,"conjunction","\u260c","joins"],[60,"sextile","\u26b9","supports"],[90,"square","\u25a1","challenges"],[120,"trine","\u25b3","flows with"],[180,"opposition","\u260d","faces"]],L={sun:1,mercury:1,venus:1,mars:1.5,jupiter:2,saturn:2,uranus:2,neptune:2,pluto:2},j=["sun","mercury","venus","mars","jupiter","saturn","uranus","neptune","pluto"],A=["mars","jupiter","saturn","uranus","neptune","pluto"],H=["sun","moon","mercury","venus","mars","jupiter","saturn","uranus","neptune","pluto","node","asc","mc"],N=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],S={a:null,b:null};function I(t){return document.getElementById(t)}function q(t){return String(t).replace(/[&<>"']/g,function(t){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[t]})}function C(t){var e=T[t][1];return'<span class="t2-g">'+e+(1===e.length?"\ufe0e":"")+"</span>"}function J(t){var e=Math.floor(t),n=Math.floor(60*(t-e)+1e-9);return e+"\xb0"+(n<10?"0":"")+n+"'"}function P(t){var e=i(t);return e.d+" "+N[e.m-1]+" "+e.y}function D(t,e,r){var a,o=function(t,e){var r=Math.abs(n(t-e));return r>180?360-r:r}(t,e);for(a=0;a<w.length;a++)if(Math.abs(o-w[a][0])<=r)return{a:w[a],orb:Math.abs(o-w[a][0])};return null}function F(t,e){try{var n,r=new Intl.DateTimeFormat("en-US",{timeZone:t,hour12:!1,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit"}).formatToParts(new Date(e)),a={};for(n=0;n<r.length;n++)a[r[n].type]=r[n].value;var o=Date.UTC(parseInt(a.year,10),parseInt(a.month,10)-1,parseInt(a.day,10),parseInt(a.hour,10)%24,parseInt(a.minute,10),parseInt(a.second,10));return Math.round((o-e)/6e4)}catch(t){return null}}function O(t){var e=(I("t2-"+t+"n").value||"").replace(/^\s+|\s+$/g,"")||("a"===t?"Person 1":"Person 2"),n=I("t2-"+t+"d").value,r=I("t2-"+t+"t").value;if(!/^\d{4}-\d{2}-\d{2}$/.test(n))return{err:"Enter a birth date for "+q(e)+"."};var a=n.split("-"),o=+a[0];if(o<1900||o>2100)return{err:"Birth years from 1900 to 2100 are supported."};var s=/^\d{1,2}:\d{2}/.test(r),i=parseFloat(I("t2-"+t+"la").value),u=parseFloat(I("t2-"+t+"lo").value),h=I("t2-"+t+"tz").value;if(s&&(isNaN(i)||isNaN(u)))return{err:"Find the birth place for "+q(e)+", or leave the birth time blank."};var l=12,c=0;if(s){var p=r.split(":");l=+p[0],c=+p[1]}var d=2440587.5+function(t,e,n,r,a,o){var s,i,u=Date.UTC(t,e-1,n,r,a),h=0;if(o)for(s=0;s<3&&null!==(i=F(o,u-6e4*h));s++)h=i;return u-6e4*h}(o,+a[1],+a[2],l,c,h)/864e5,f=v(d);if(s){var m=M(d,i,u);f.asc=m.asc,f.mc=m.mc}else delete f.moon;return{name:e,jd:d,pts:f,timed:s}}function E(t){var e,n=[];for(e=0;e<H.length;e++)void 0!==t.pts[H[e]]&&n.push(H[e]);return n}function U(t,e,n,r){var a,o,s=[],i=E(n);for(a=0;a<i.length;a++)(o=D(t,n.pts[i[a]],L[e]*(r||1)))&&s.push({k:i[a],asp:o.a,orb:o.orb});return s}function z(t,e,n){var r,a,o,s=[];for(r=0;r<e.length;r++)for(a=0;a<n.length;a++)for(o=0;o<t.length;o++)t[o].a===e[r].k&&t[o].b===n[a].k&&s.push(t[o]);return s}function R(t){return"<b>"+q(t.name)+"</b>"}function $(t){return t.asp[1]+" "+C(t.k)+" "+T[t.k][0]}function x(t,e,n,r){var a=T[t.k],o='<div class="t2-card'+(t.syn&&t.syn.length?" t2-syn":"")+'">';return r&&(o+='<div class="t2-when">'+r+"</div>"),o+="<h4>Transiting "+C(t.k)+" "+a[0]+' <span class="t2-arch">'+a[2]+"</span></h4>",o+='<p class="t2-line">'+R(e)+": "+t.ha.map($).join(", ")+" | "+R(n)+": "+t.hb.map($).join(", ")+"</p>",o+="<p>"+a[0]+" "+k[t.k]+". For "+q(e.name)+" it touches "+T[t.ha[0].k][3]+"; for "+q(n.name)+", "+T[t.hb[0].k][3]+".</p>",t.syn&&t.syn.length&&(o+='<p class="t2-act"><b>Synastry contact switched on:</b> '+t.syn.map(function(t){return q(e.name)+"'s "+C(t.a)+" "+T[t.a][0]+" "+t.asp[1]+" "+q(n.name)+"'s "+C(t.b)+" "+T[t.b][0]}).join("; ")+".</p>"),o+"</div>"}function B(){var t=I("t2-out"),e=I("t2-msg"),n=O("a");if(n.err)e.innerHTML=n.err;else{var r=O("b");if(r.err)e.innerHTML=r.err;else{var a,o=I("t2-date").value;if(/^\d{4}-\d{2}-\d{2}$/.test(o)){var s=o.split("-");a=function(t,e,n,r){e<=2&&(t-=1,e+=12);var a=Math.floor(t/100),o=2-a+Math.floor(a/4);return t<1583&&(o=0),Math.floor(365.25*(t+4716))+Math.floor(30.6001*(e+1))+n+o-1524.5+r/24}(+s[0],+s[1],+s[2],12)}else a=2440587.5+(new Date).getTime()/864e5;e.innerHTML="",S.a=n,S.b=r;var u,h=function(t,e){var n,r,a,o=[],s=E(t),i=E(e);for(n=0;n<s.length;n++)for(r=0;r<i.length;r++)(a=D(t.pts[s[n]],e.pts[i[r]],"asc"===s[n]||"mc"===s[n]||"asc"===i[r]||"mc"===i[r]||"node"===s[n]||"node"===i[r]?3:4))&&o.push({a:s[n],b:i[r],asp:a.a,orb:a.orb});return o.sort(function(t,e){return t.orb-e.orb}),o}(n,r),l=function(t,e,n,r){var a,o,s,i,u=v(t),h=[];for(a=0;a<j.length;a++)s=U(u[o=j[a]],o,e),i=U(u[o],o,n),s.length&&i.length&&h.push({k:o,lon:u[o],ha:s,hb:i,syn:z(r,s,i)});return h}(a,n,r,h),c=function(t,e,n,r){var a,o,s,i,u,h,l,c,p,d={},f=[];for(a=0;a<=366;a++)for(o=v(t+a),s=0;s<A.length;s++)for(u=U(o[i=A[s]],i,e,.5),h=U(o[i],i,n,.5),l=0;l<u.length;l++)for(c=0;c<h.length;c++){p=i+"|"+u[l].k+u[l].asp[0]+"|"+h[c].k+h[c].asp[0];var m=u[l].orb+h[c].orb;!d[p]||a-d[p].last>3?(d[p]&&f.push(d[p]),d[p]={k:i,ha:u[l],hb:h[c],start:t+a,last:a,end:t+a,peak:t+a,best:m}):(d[p].last=a,d[p].end=t+a,m<d[p].best&&(d[p].best=m,d[p].peak=t+a))}for(p in d)d.hasOwnProperty(p)&&f.push(d[p]);for(s=0;s<f.length;s++)f[s].syn=z(r,[f[s].ha],[f[s].hb]);return f.sort(function(t,e){return t.peak-e.peak}),f}(a,n,r,h),p="";for(p+="<h3>On "+P(a)+': transits touching you both</h3><p class="trc-tip">Purple cards also switch on a synastry contact: the transit touches both ends of an aspect between your charts, so that part of the relationship tends to come to the front.</p>',l.length||(p+='<p class="trc-tip">No planet is aspecting both charts within orb on this date. Try another date, or see the year ahead below.</p>'),u=0;u<l.length;u++)p+=x(l[u],n,r);var d,f=[],m="",g={};for(u=0;u<c.length;u++){for(var b=[],y=0;y<c[u].syn.length;y++)c[u].syn[y].orb<=3&&b.push(c[u].syn[y]);b.length&&(g[d=c[u].k+"|"+c[u].ha.k+"|"+c[u].hb.k]||(g[d]={k:c[u].k,ha:c[u].ha,hb:c[u].hb,syn:b,passes:[],peak:c[u].peak,best:c[u].best},f.push(g[d])),g[d].passes.push(P(c[u].start)+(c[u].end-c[u].start>1?" to "+P(c[u].end):"")),c[u].best<g[d].best&&(g[d].best=c[u].best,g[d].peak=c[u].peak))}for(f.sort(function(t,e){return t.peak-e.peak}),p+='<h3>The year ahead together</h3><p class="trc-tip">From '+P(a)+" to "+P(a+366)+": every time Mars, Jupiter, Saturn, Uranus, Neptune or Pluto touches both ends of a contact between your charts (within 1 degree, contacts within 3 degrees). Retrograde planets can pass over the same spot up to three times; each pass is listed.</p>",f.length||(p+="<p>No slow-planet transit switches on a contact between your charts in this period. A quieter year for the relationship itself.</p>"),u=0;u<f.length;u++){var M=f[u],k=i(M.peak),w=["January","February","March","April","May","June","July","August","September","October","November","December"][k.m-1]+" "+k.y;w!==m&&(m=w,p+='<div class="t2-month">'+w+"</div>"),p+=x({k:M.k,ha:[M.ha],hb:[M.hb],syn:M.syn},n,r,(M.passes.length>1?M.passes.length+" passes: ":"Active ")+M.passes.join("; ")+" | closest "+P(M.peak))}for(p+='<h3>Your synastry contacts</h3><p class="trc-tip">The aspects between your two birth charts (orb 4 degrees, 3 for the angles and Node). These are the contacts that transits can switch on.</p><div class="t2-tablewrap"><table class="t2-table"><tr><th>'+q(n.name)+"</th><th>Aspect</th><th>"+q(r.name)+"</th><th>Orb</th></tr>",u=0;u<Math.min(h.length,24);u++)p+="<tr><td>"+C(h[u].a)+" "+T[h[u].a][0]+'</td><td><span class="t2-g">'+h[u].asp[2]+"\ufe0e</span> "+h[u].asp[1]+"</td><td>"+C(h[u].b)+" "+T[h[u].b][0]+"</td><td>"+J(h[u].orb)+"</td></tr>";p+="</table></div>",n.timed&&r.timed||(p+='<p class="trc-tip">Without a birth time, the Moon, Ascendant and Midheaven are left out for that person, because they move too far in a day.</p>'),t.innerHTML=p}}}function W(t){var e=(I("t2-"+t+"p").value||"").replace(/^\s+|\s+$/g,""),n=I("t2-"+t+"r");if(e.length<2)n.innerHTML="Type a city name first.";else{n.innerHTML="Searching...";var r=new XMLHttpRequest;r.open("GET","https://geocoding-api.open-meteo.com/v1/search?count=6&language=en&format=json&name="+encodeURIComponent(e.split(",")[0])),r.onload=function(){var e=[];try{e=JSON.parse(r.responseText).results||[]}catch(t){e=[]}if(e.length){n.innerHTML=e.map(function(t,e){return'<button type="button" class="trc-btn t2-pl" data-i="'+e+'">'+q(t.name+(t.admin1?", "+t.admin1:"")+(t.country?", "+t.country:""))+"</button>"}).join("");var a,o=n.querySelectorAll("button");for(a=0;a<o.length;a++)o[a].onclick=function(){var r=e[+this.getAttribute("data-i")];I("t2-"+t+"la").value=r.latitude,I("t2-"+t+"lo").value=r.longitude,I("t2-"+t+"tz").value=r.timezone||"",I("t2-"+t+"p").value=r.name+(r.country?", "+r.country:""),n.innerHTML="Set: "+q(r.name)+(r.timezone?" | "+q(r.timezone):"")}}else n.innerHTML="No match. Try another spelling."},r.onerror=function(){n.innerHTML="The place search did not answer. Try again."},r.send()}}function G(){var t=I("t2-root");return!t||t.getAttribute("data-ready")?!!t:(t.setAttribute("data-ready","1"),I("t2-af").onclick=function(){W("a")},I("t2-bf").onclick=function(){W("b")},I("t2-go").onclick=B,I("t2-clear").onclick=function(){var e,n=t.querySelectorAll("input");for(e=0;e<n.length;e++)n[e].value="";I("t2-out").innerHTML="",I("t2-msg").innerHTML="",I("t2-ar").innerHTML="",I("t2-br").innerHTML=""},!0)}if(!G()){document.addEventListener("DOMContentLoaded",G),window.addEventListener("mercury:load",G);var V=0,X=setInterval(function(){(G()||++V>60)&&clearInterval(X)},250)}}();
+  </script>
+</section>
+
+
+  <!-- ============ BASICS ============ -->
+  <section class="trc-sec" id="trc-basics">
+    <div class="trc-eyebrow">Beginner basics</div>
+    <h2>Transits in 60 seconds</h2>
+    <p class="trc-lead">Your birth chart is a snapshot of the sky when you were born. It never changes. But the planets kept moving. A <b>transit</b> is when a planet in today's sky makes an angle to a planet in your birth chart. Think of it as a visitor knocking on a door in your life.</p>
+    <div class="trc-four">
+      <div class="trc-panel" style="--c:var(--violet)"><h3>1 · The visitor</h3><p>The planet in today's sky. It brings its own job. Saturn brings structure. Jupiter brings growth.</p></div>
+      <div class="trc-panel" style="--c:var(--terra)"><h3>2 · The door</h3><p>The planet in your birth chart being visited. It tells you what part of you is involved.</p></div>
+      <div class="trc-panel" style="--c:var(--turq)"><h3>3 · The knock</h3><p>The angle between them (the aspect). Some visitors move in, some open doors, some put up detour signs.</p></div>
+      <div class="trc-panel" style="--c:var(--gold)"><h3>4 · The room</h3><p>The house. Where in your life it shows up: home, work, love, money, health.</p></div>
+    </div>
+    <div class="trc-panel trc-speed">
+      <h3>How long does a visit last?</h3>
+      <p class="trc-tip" style="margin-top:0">Slow planets stay longer, so their transits feel like whole chapters. Fast ones are a day or a week.</p>
+      <div id="trc-speed"></div>
+    </div>
+  </section>
+
+  <!-- ============ DECODER ============ -->
+  <section class="trc-sec" id="trc-decoder">
+    <div class="trc-eyebrow">Transit Decoder</div>
+    <h2>Explain a transit in plain words</h2>
+    <p class="trc-lead">Saw something like "transiting Saturn square natal Venus"? Pick the three pieces.</p>
+    <div class="trc-dec">
+      <label><span class="trc-sr">Visiting planet</span><select id="trc-dt"></select></label>
+      <label><span class="trc-sr">Aspect</span><select id="trc-da"></select></label>
+      <label><span class="trc-sr">Your birth planet</span><select id="trc-dn"></select></label>
+    </div>
+    <div class="trc-out" id="trc-dout" aria-live="polite"></div>
+  </section>
+
+  <!-- ============ ALL TOOLS ============ -->
+  <section class="trc-sec" id="trc-tools">
+    <div class="trc-eyebrow">The whole library</div>
+    <h2>Every transit tool on the site</h2>
+    <p class="trc-lead">Everything about transits and timing, gathered in one place. Pick a shelf.</p>
+    <div class="trc-tabs" role="tablist" id="trc-tabs"></div>
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center">
+      <p class="trc-tabnote" id="trc-tabnote"></p>
+      <label class="trc-filter"><input type="checkbox" id="trc-beg"> Beginner-friendly only</label>
+    </div>
+    <div class="trc-cards" id="trc-cards" role="tabpanel"></div>
+  </section>
+
+  <!-- ============ HISTORY ============ -->
+  <section class="trc-sec" id="trc-history">
+    <div class="trc-hist">
+      <div class="trc-eyebrow" style="color:var(--terra)">Transits through history</div>
+      <h2>The sky behind the big moments</h2>
+      <p class="trc-lead">The same transits that touch one person also move whole societies. The outer planets take years to cross a sign, so they mark eras. Try the time-travel buttons at the top of this page, then explore.</p>
+      <div class="trc-cards" id="trc-histcards" style="margin-top:14px"></div>
+    </div>
+  </section>
+
+  <!-- ============ STUDY PATH ============ -->
+  <section class="trc-sec" id="trc-path">
+    <div class="trc-eyebrow">Study path</div>
+    <h2>Learn transits in this order</h2>
+    <ol class="trc-path">
+      <li><div><b>Get your birth chart.</b><span><a href="/chart-calculation-station">Chart Calculation Station</a></span></div></li>
+      <li><div><b>Meet the visitors.</b><span>Read the planets as characters in <a href="/archetypes-center">Planetary Archetypes</a>.</span></div></li>
+      <li><div><b>Learn the knocks.</b><span>Watch <a href="/aspects-in-everyday-life">Who's Knocking?</a> for what each aspect feels like.</span></div></li>
+      <li><div><b>Watch the sky.</b><span>Check the top of this page for a week. Notice the Moon change signs every two or three days.</span></div></li>
+      <li><div><b>Find your own transits.</b><span>Use <a href="#trc-mine">My transits</a> above, then the <a href="/aspects-center">Adventures in Aspects</a> for houses.</span></div></li>
+      <li><div><b>Find your year.</b><span>Get your free <a href="#trc-year">Annual Profections report</a> to see which planet runs your year.</span></div></li>
+      <li><div><b>Start with the slow planets.</b><span>Saturn, Uranus, Neptune and Pluto. Run one through the <a href="#trc-decoder">Decoder</a>, then the <a href="/transit-advanced-study#learn">Transit Library</a>.</span></div></li>
+      <li><div><b>Test it on your past.</b><span>Log three big life events in <a href="/transit-advanced-study#lab">Life Events Lab</a>.</span></div></li>
+      <li><div><b>Go deeper.</b><span>Take the full <a href="/intro-to-transits-course">Introduction to Transits</a> course.</span></div></li>
+    </ol>
+  </section>
+
+  <!-- ============ MEMBERS ============ -->
+  <section class="trc-sec" id="trc-members">
+    <div class="trc-member">
+      <div style="max-width:620px">
+        <div class="trc-eyebrow">Member Zone · free to join</div>
+        <h2>Go deeper with the full transits course</h2>
+        <p style="margin:0">Members get the complete Introduction to Transits course, Annual Profections, the Time Traveling Timelord class, and slides from past transit classes.</p>
+      </div>
+      <div class="trc-ctas">
+        <a class="trc-btn trc-primary" href="/aia-meetup-member-portal">Enter the Member Zone</a>
+        <a class="trc-btn" href="/class">Class Hub</a>
+      </div>
+    </div>
+  </section>
+
+  <p class="trc-foot">Planet positions are calculated live in your browser (tropical zodiac, geocentric, mean North Node) with Astronomy Engine. Times are shown in your own time zone.</p>
+</div>
+<script>
+(function(){
+  var root = document.getElementById('trc-root');
+  if (!root || root.getAttribute('data-ready')) return;
+  root.setAttribute('data-ready','1');
+
+  // Let the block fill its section on the live Squarespace page.
+  try{
+    var fb=root.closest('.fe-block'); if(fb){fb.style.cssText+=';grid-area:auto;width:100%;height:auto;position:relative;';}
+    var fe=root.closest('.fluid-engine'); if(fe){fe.style.cssText+=';display:block;height:auto;min-height:0;';}
+    var bc=root.closest('.sqs-block-code'); if(bc){bc.style.cssText+=';height:auto;overflow:visible;';}
+  }catch(e){}
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  var VS='︎';
+
+  /* ---------------- data ---------------- */
+  var SIGNS=[
+    {n:'Aries',g:'♈',el:'fire',k:'bold, fast, first'},
+    {n:'Taurus',g:'♉',el:'earth',k:'steady, sensual, slow'},
+    {n:'Gemini',g:'♊',el:'air',k:'curious, chatty, quick'},
+    {n:'Cancer',g:'♋',el:'water',k:'caring, protective, homey'},
+    {n:'Leo',g:'♌',el:'fire',k:'proud, warm, creative'},
+    {n:'Virgo',g:'♍',el:'earth',k:'careful, helpful, fixing'},
+    {n:'Libra',g:'♎',el:'air',k:'fair, social, balancing'},
+    {n:'Scorpio',g:'♏',el:'water',k:'deep, intense, private'},
+    {n:'Sagittarius',g:'♐',el:'fire',k:'adventurous, honest, big-picture'},
+    {n:'Capricorn',g:'♑',el:'earth',k:'serious, ambitious, building'},
+    {n:'Aquarius',g:'♒',el:'air',k:'original, independent, group-minded'},
+    {n:'Pisces',g:'♓',el:'water',k:'dreamy, gentle, intuitive'}
+  ];
+  var ELCOL={fire:'var(--terra)',earth:'var(--green)',air:'var(--gold)',water:'var(--blue)'};
+
+  // who = archetype names used on /archetypes-astrology-1 and the old Adventures in Transits
+  var P={
+    Sun:    {g:'☉',who:'the Sovereign',area:'who you are and your life force',brings:'attention, energy and a spotlight',dur:'2 to 3 days',stay:'about 1 month',days:2.5},
+    Moon:   {g:'☽',who:'the Keeper of the Hearth',area:'your feelings and needs',brings:'a mood or an emotional need',dur:'a few hours',stay:'about 2½ days',days:0.2},
+    Mercury:{g:'☿',who:'the Trickster at the Threshold',area:'how you think, talk and learn',brings:'news, messages and conversations',dur:'1 to 3 days (weeks if retrograde)',stay:'3 to 8 weeks',days:2},
+    Venus:  {g:'♀',who:'the Lover and the Valuer',area:'love, beauty, money and what you value',brings:'pleasure, attraction and connection',dur:'2 to 4 days',stay:'about 4 weeks',days:3},
+    Mars:   {g:'♂',who:'the Warrior',area:'your drive, courage and anger',brings:'heat, action and a push',dur:'about a week',stay:'about 6 to 7 weeks',days:7},
+    Jupiter:{g:'♃',who:'the Meaning-Maker',area:'growth, faith and luck',brings:'opportunity, expansion and more of everything',dur:'1 to 3 weeks per pass',stay:'about 1 year',days:20},
+    Saturn: {g:'♄',who:'the Gatekeeper',area:'structure, duty and time',brings:'tests, limits and maturity',dur:'1 to 3 months',stay:'about 2½ years',days:60},
+    Chiron: {g:'⚷',who:'the Wounded Healer',area:'old wounds and healing gifts',brings:'tender spots and a chance to heal',dur:'several months',stay:'2 to 8 years',days:150},
+    Uranus: {g:'♅',who:'the Awakener',area:'freedom and the need to be yourself',brings:'surprise, sudden change and awakening',dur:'about a year',stay:'about 7 years',days:365},
+    Neptune:{g:'♆',who:'the Dissolver',area:'dreams, intuition and ideals',brings:'fog, inspiration and dissolving edges',dur:'1 to 2 years',stay:'about 14 years',days:550},
+    Pluto:  {g:'♇',who:'the Underworld Guide',area:'power and deep change',brings:'endings, rebirth and transformation',dur:'about 2 years',stay:'12 to 30 years',days:700},
+    Node:   {g:'☊',who:'the Compass',area:'your life direction',brings:'fated-feeling meetings and turning points',dur:'a few months',stay:'about 1½ years',days:90,label:'North Node'},
+    ASC:    {g:'AC',who:'the Mask and the Body',area:'your body and how you meet the world',label:'Rising (Ascendant)'},
+    MC:     {g:'MC',who:'the Public Summit',area:'career, reputation and life direction',label:'Midheaven (MC)'}
+  };
+  var SHORT={Sun:'identity, energy',Moon:'feelings, needs',Mercury:'thinking, talking',Venus:'love, money',Mars:'drive, action',Jupiter:'growth, luck',Saturn:'rules, time',Uranus:'change, freedom',Neptune:'dreams, intuition',Pluto:'power, rebirth',Node:'life direction'};
+  var SKY=['Sun','Moon','Mercury','Venus','Mars','Jupiter','Saturn','Uranus','Neptune','Pluto','Node'];
+  var SLOW={Jupiter:1,Saturn:1,Uranus:1,Neptune:1,Pluto:1};
+
+  var ASP=[
+    {k:'conj',a:0,n:'Conjunction',g:'☌',verb:'lands right on',arch:'moves in with',feel:'The two energies merge. Intense and hard to miss: a new beginning in that part of life.',cls:'',orb:8},
+    {k:'sext',a:60,n:'Sextile',g:'⚹',verb:'opens a door for',arch:'knocks gently on the door of',feel:'An opportunity. Easy and friendly, but you have to say yes and walk through it.',cls:'trc-tr',orb:4},
+    {k:'sq',a:90,n:'Square',g:'□',verb:'pushes on',arch:'puts up a detour sign in front of',feel:'Friction. A challenge that forces a choice and builds strength. Often the most productive transit.',cls:'trc-sq',orb:6},
+    {k:'tri',a:120,n:'Trine',g:'△',verb:'flows easily with',arch:'walks arm in arm with',feel:'Support and ease. Things come naturally. Use it, because it is easy to let it pass.',cls:'trc-tr',orb:6},
+    {k:'opp',a:180,n:'Opposition',g:'☍',verb:'faces off with',arch:'sits across the table from',feel:'A standoff. It often shows up through other people. The lesson is balance.',cls:'trc-sq',orb:8}
+  ];
+
+  /* ---------------- tool library (from the Nov 2026 site sweep) ---------------- */
+  var TB='/transit-advanced-study#';
+  var LV={1:'Beginner',2:'Intermediate',3:'Deep dive',4:'Course'};
+  var SHELVES=[
+    {id:'calc',t:'Calculate',note:'Tools that work out positions and transits for you.',items:[
+      ['/todays-sky','Today\'s Sky','The full chart of right now, with houses and the Rising sign.',1],
+      ['/aspects-center#chart','Adventures in Aspects','Every aspect in your birth chart, plus the aspects in today\'s sky.',1],
+      ['/chart-calculation-station','Chart Calculation Station','Get your birth chart first. Every transit starts here.',1],
+      ['/transit-advanced-study#lab','Life Events Lab: Visual + Predictive','See your life events and their transits on a timeline, with a forward look.',2], ['/advanced-study','Exact Hit Transit Lab','Members: compare natal and transit placements and find when a transit becomes exact.',3],
+      ['#trc-year','Annual Profections Calculator','Your year\'s Time Lord and a free printable report.',1],
+      [TB+'research','Transit Education + Research Tool','Live ephemeris plus an Astro-Seek paste reader for study.',2],
+      ['/draconic-charts','Draconic Transits Calculator','Your draconic (soul) chart plus the transits touching it.',2],
+      ['/eureka-uranus-transit-tool','Eureka! Uranus Transit Tool','When Uranus touches your chart, and what the wake-up call is about.',2],
+      ['/solar-return-study-hub','Solar Return + Solar Arc Calculator','Your birthday chart for the year ahead.',2],
+      ['/adventures-in-career-and-money#block-yui_3_17_2_1_1777670654493_1104','Financial Timing Engine','Transit timing for markets and money cycles.',3],
+      ['https://horoscopes.astro-seek.com/transit-progression-chart','Astro-Seek Transit Chart','Free outside tool, good for a second opinion.',2]
+    ]},
+    {id:'learn',t:'Learn',note:'Lessons, slideshows and plain-language guides.',items:[
+      [TB+'learn','Adventures in Transits (slideshow)','The class slideshow. Start here if you like to learn step by step.',1],
+      ['/archetypes-center','Planetary Archetypes','Meet the planets as characters: the Gatekeeper, the Awakener and more.',1],
+      ['/aspects-in-everyday-life','Who\'s Knocking?','What each aspect feels like, told as visitors at your door.',1],
+      ['/all-the-worlds-a-stage','The Cosmic Playhouse','Aspects and houses as a theater play. A fun way in.',1],
+      ['/transit-advanced-study#learn','Transit Library','Every planet passing every planet, explained.',2],
+      [TB+'learn','Transit Conversations','How two planets "talk" during a transit, with examples.',2],
+      ['/aspect-lab#block-yui_3_17_2_1_1786152562476_695','Aspects & Transits (Aspects Class 2)','Practice reading aspects, then apply them to transits.',2],
+      ['/virgo-season-and-mercury-transits','Virgo Season and Mercury Transits','What Mercury\'s moves mean for you, season by season.',1],
+      ['/research-tools#block-yui_3_17_2_1_1785443627565_3034','Mercury Retrograde Research','What Mercury retrograde really does, with study notes.',2]
+    ]},
+    {id:'track',t:'Track & Research',note:'Keep notes, test transits on real life, and research.',items:[
+      ['/transit-advanced-study#lab','Life Events Lab','Log your big life events and see which transits were active.',2],
+      ['/transit-advanced-study#research','Study + Client-Prep Worksheet','A worksheet for preparing a transit reading.',2],
+      ['/medical-astrology#block-yui_3_17_2_1_1773477395330_758','Transit Health + Astro-Psychology Hub','How transits show up in body and mind.',3],
+      ['/adventures-in-career-and-money','Financial Astrology Lab','Transits and the markets.',3],
+      ['/hd-lib-transit-lab','HD Relationship Transit Lab','Human Design transits for relationships.',3],
+      ['/zodiac-advanced-study#leo','Leo Transit Analyzer','What the Sun\'s trip through Leo touches in your chart.',2],
+      ['/lions-gate-astro-lab','Lion\'s Gate Lab','Sirius, Regulus and the Leo-season sky.',2]
+    ]},
+    {id:'time',t:'Other timing methods',note:'Transits are one clock. Astrologers use a few more.',items:[
+      ['#trc-year','Annual Profections Calculator','Free report: your Time Lord, month by month. Right here on this page.',1],
+      ['/time-traveling-timelord#block-yui_3_17_2_1_1777884927525_817','Annual Profections Learning Hub','The full lesson on profections, step by step.',1],
+      ['/progressions-center','Secondary Progressions','Your chart, slowly growing up: one day equals one year.',2],
+      ['/solar-return-study-hub','Solar Returns','Your birthday chart, read as a forecast for the year.',2],
+      ['/aspects-center','Solar Arc + Progressed Aspects','Inside Adventures in Aspects.',3],
+      ['/draconic-charts','Draconic Chart + Draconic Transits','Free calculator: your soul chart and what is touching it now.',2],
+      ['/vedic-classroom-hub','Dasha Timeline Lab','Vedic planetary time periods.',3]
+    ]},
+    {id:'courses',t:'Classes & courses',note:'Structured learning, live and self-paced.',items:[
+      ['/intro-to-transits-course','Introduction to Transits','The full self-paced transits course.',4],
+      ['/answering-the-sky-course','Answering the Sky','Chapters of a life, read through timing.',4],
+      ['/adventures-solar-return-course','Solar Return Course','Read your birthday chart for the year.',4],
+      ['/time-traveling-timelord','Time Lords, Transits + Timing','The Patterns of Time class slideshow.',4],
+      ['/adventures-events/adventures-in-transits-an-introduction-to-planetary-timing','Adventures in Transits (live class)','The Meetup class on planetary timing.',4],
+      ['/class','Class Hub','Every class and center in one place.',1]
+    ]}
+  ];
+  var HIST=[
+    [TB+'history','Transits in History','Scroll through world events and the sky above them.',1],
+    ['/time-traveling-timelord','Patterns of Time: Time Traveling Timelord','The Patterns of Time class: timing for one life and for the world.',2],
+    ['/uranus','Uranus: The Awakener','Revolutions, inventions and the Uranus in Gemini story.',1],
+    ['/neptune','Neptune: Sea of Dissolution','Dreams, faith and fog, era by era.',1],
+    ['/pluto','Pluto','Power and transformation across generations.',2],
+    ['/saturn','Saturn','The Gatekeeper and its 29-year cycle.',1],
+    ['/jupiter','Jupiter','The 12-year cycle of growth.',1],
+    ['/hidden-patterns','Pluto and the Anatomy of Power','From the Hidden Patterns series.',3],
+    ['/adventures-in-career-and-money','Astro-Economics','The pioneers who timed markets by the planets.',3],
+    ['/political-astrology-research','Political Astrology Research','Elections, leaders and nations through transits.',3],
+    ['/chinese-astrology-course','Chinese 60-Year Cycle Explorer','The Chinese calendar\'s great cycle of years.',2]
+  ];
+
+  /* ---------------- ephemeris ---------------- */
+  var A;
+  function norm(x){ x%=360; return x<0?x+360:x; }
+  function lonOf(b,d){
+    if(b==='Moon') return norm(A.EclipticGeoMoon(d).lon);
+    if(b==='Node'){ var T=(A.MakeTime(d).tt)/36525; return norm(125.04452-1934.136261*T+0.0020708*T*T); }
+    return norm(A.Ecliptic(A.GeoVector(b,d,true)).elon);
+  }
+  function addDays(d,n){ return new Date(d.getTime()+n*864e5); }
+  function diff(a,b){ var x=norm(a-b); return x>180?x-360:x; }
+  function speedOf(b,d){ return diff(lonOf(b,addDays(d,0.5)),lonOf(b,addDays(d,-0.5))); }
+  function signIdx(l){ return Math.floor(norm(l)/30); }
+  function dm(l){ var x=norm(l)%30, deg=Math.floor(x), min=Math.floor((x-deg)*60); return deg+'°'+(min<10?'0':'')+min+'′'; }
+  function sg(i){ return '<span class="trc-g">'+SIGNS[i].g+VS+'</span>'; }
+  function pg(b){ var x=P[b].g; return x.length<=2&&/[A-Z]/.test(x)?x:x+VS; }
+  function pname(b){ return P[b].label||b; }
+  function the(b){ return (b==='Sun'||b==='Moon'||b==='Node'?'the ':'')+pname(b); }
+
+  // find the next moment a discrete value changes (bisection to ~10 min)
+  function nextChange(fn,d0,step,maxDays){
+    var v0=fn(d0), t=d0, n=Math.ceil(maxDays/step);
+    for(var i=1;i<=n;i++){
+      var t2=addDays(d0,i*step), v=fn(t2);
+      if(v!==v0){
+        var lo=t, hi=t2;
+        for(var j=0;j<24 && (hi-lo)>6e5;j++){ var mid=new Date((lo.getTime()+hi.getTime())/2); if(fn(mid)===v0) lo=mid; else hi=mid; }
+        return {date:hi,from:v0,to:v};
+      }
+      t=t2;
+    }
+    return null;
+  }
+  var STEP={Sun:1,Moon:0.08,Mercury:0.5,Venus:1,Mars:1,Jupiter:2,Saturn:4,Uranus:6,Neptune:8,Pluto:10,Node:5};
+  function nextIngress(b,d,max){ return nextChange(function(t){return signIdx(lonOf(b,t));},d,STEP[b],max||(STEP[b]*2500)); }
+  function nextStation(b,d,max){ return nextChange(function(t){return speedOf(b,t)<0?'R':'D';},d,Math.min(STEP[b],2),max||400); }
+
+  function fmtDate(d,withTime){
+    var o={month:'short',day:'numeric'}; if(Math.abs(d-now())>300*864e5) o.year='numeric';
+    if(withTime){o.hour='numeric';o.minute='2-digit';}
+    return d.toLocaleString(undefined,o);
+  }
+  function now(){ return new Date(); }
+
+  /* ---------------- state + controls ---------------- */
+  var state={date:new Date(), live:true, mode:'plain', sel:null, shelf:'calc'};
+
+  function pressGroup(attr,val){
+    root.querySelectorAll('['+attr+']').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute(attr)===val)); });
+  }
+  root.querySelectorAll('[data-fs]').forEach(function(b){ b.addEventListener('click',function(){ root.style.setProperty('--fs',b.getAttribute('data-fs')); pressGroup('data-fs',b.getAttribute('data-fs')); }); });
+  root.querySelectorAll('[data-theme-set]').forEach(function(b){ b.addEventListener('click',function(){ var v=b.getAttribute('data-theme-set'); root.setAttribute('data-theme',v); pressGroup('data-theme-set',v); }); });
+  root.querySelectorAll('[data-mode-set]').forEach(function(b){ b.addEventListener('click',function(){ var v=b.getAttribute('data-mode-set'); state.mode=v; root.setAttribute('data-mode',v); pressGroup('data-mode-set',v); renderSky(true); renderNow(); renderDecoder(); if(lastMine) renderMine(); }); });
+
+  root.querySelectorAll('[data-step]').forEach(function(b){ b.addEventListener('click',function(){
+    var s=b.getAttribute('data-step');
+    if(s==='now'){ state.date=new Date(); state.live=true; }
+    else { state.date=addDays(state.date,+s); state.live=false; }
+    renderSky(); if(lastMine) renderMine();
+  }); });
+  root.querySelectorAll('[data-jump]').forEach(function(b){ b.addEventListener('click',function(){
+    state.date=new Date(b.getAttribute('data-jump')); state.live=false; renderSky(); if(lastMine) renderMine();
+    var h=$('trc-sky'); if(h&&h.scrollIntoView) h.scrollIntoView({behavior:'smooth',block:'start'});
+  }); });
+  $('trc-date').addEventListener('change',function(){
+    var v=this.value; if(!v) return; var p=v.split('-');
+    var d=new Date(state.date); d.setFullYear(+p[0],+p[1]-1,+p[2]);
+    if(isNaN(d)) return; state.date=d; state.live=false; renderSky(); if(lastMine) renderMine();
+  });
+
+  /* ---------------- sky (hero) ---------------- */
+  var cache={};
+  function moonSVG(phase){
+    var r=32,cx=37,cy=37,rx=Math.abs(Math.cos(phase*Math.PI/180))*r, wax=phase<180;
+    var p=phase%360, outer=wax?1:0, inner;
+    if(wax) inner=p<90?0:1; else inner=p>270?1:0;
+    var lit='M'+cx+' '+(cy-r)+' A'+r+' '+r+' 0 0 '+outer+' '+cx+' '+(cy+r)+' A'+rx.toFixed(2)+' '+r+' 0 0 '+inner+' '+cx+' '+(cy-r)+' Z';
+    return '<svg viewBox="0 0 74 74" width="74" height="74" aria-hidden="true"><circle cx="37" cy="37" r="32" fill="var(--bg2)" stroke="var(--ln)" stroke-width="2"/><path d="'+lit+'" fill="var(--gold)"/></svg>';
+  }
+  function phaseName(p){
+    var N=['New Moon','Waxing Crescent','First Quarter','Waxing Gibbous','Full Moon','Waning Gibbous','Last Quarter','Waning Crescent'];
+    return N[Math.floor(norm(p+22.5)/45)%8];
+  }
+  var PHASE_TIP={
+    'New Moon':'Plant seeds. A fresh start.','Waxing Crescent':'Take small first steps.','First Quarter':'Push through the first obstacle.','Waxing Gibbous':'Fine-tune and keep going.',
+    'Full Moon':'Things come to light. Feelings run high.','Waning Gibbous':'Share what you learned.','Last Quarter':'Let go of what isn\'t working.','Waning Crescent':'Rest and clear space.'
+  };
+
+  function skyData(d){
+    var key=d.getTime(); if(cache.key===key) return cache.data;
+    var pos={};
+    SKY.forEach(function(b){ var l=lonOf(b,d); pos[b]={lon:l,sign:signIdx(l),rx:(b!=='Sun'&&b!=='Moon'&&b!=='Node')&&speedOf(b,d)<0}; });
+    var data={pos:pos,phase:A.MoonPhase(d)};
+    cache={key:key,data:data}; return data;
+  }
+
+  function renderSky(soft){
+    var d=state.date, s=skyData(d);
+    // header
+    var live=$('trc-live'); live.className='trc-live'+(state.live?'':' trc-past');
+    live.querySelector('span').textContent=state.live?'Live sky':'Time-traveling';
+    $('trc-when').textContent=d.toLocaleString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric',hour:'numeric',minute:'2-digit'});
+    var di=$('trc-date'); try{ di.value=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); }catch(e){}
+    // moon
+    var ph=phaseName(s.phase), mo=s.pos.Moon, illum=Math.round((1-Math.cos(s.phase*Math.PI/180))/2*100);
+    $('trc-moon').innerHTML=moonSVG(s.phase)+'<div><small>The Moon tonight</small><b>'+ph+'</b><span>in '+SIGNS[mo.sign].n+' '+sg(mo.sign)+'</span><br><small>'+illum+'% lit · '+PHASE_TIP[ph]+'</small></div>';
+    // big 3
+    var rx=SKY.filter(function(b){return s.pos[b].rx;});
+    var su=s.pos.Sun;
+    var b3='<div class="trc-b3"><div class="trc-k">Sun season</div><div class="trc-v">'+sg(su.sign)+' '+SIGNS[su.sign].n+'</div><small>The mood of the month: '+SIGNS[su.sign].k+'.</small></div>';
+    b3+='<div class="trc-b3"><div class="trc-k">Moon sign</div><div class="trc-v">'+sg(mo.sign)+' '+SIGNS[mo.sign].n+'</div><small>Today\'s feelings: '+SIGNS[mo.sign].k+'.</small></div>';
+    b3+='<div class="trc-b3"><div class="trc-k">Retrograde</div><div class="trc-v">'+(rx.length?rx.length+' planet'+(rx.length>1?'s':''):'None')+'</div><small>'+(rx.length?rx.join(', ')+'. Time to review, not rush.':'Every planet is moving forward.')+'</small></div>';
+    $('trc-big3').innerHTML=b3;
+    // tiles
+    var h='';
+    SKY.forEach(function(b){
+      var p=s.pos[b], z=SIGNS[p.sign];
+      var sub=state.mode==='arch'?P[b].who:SHORT[b];
+      h+='<button type="button" class="trc-pt" role="listitem" data-b="'+b+'" aria-expanded="'+(state.sel===b)+'" style="--el:'+ELCOL[z.el]+'">'+
+        (p.rx?'<span class="trc-rx" title="Retrograde">Rx</span>':'')+
+        '<span class="trc-pg trc-g" aria-hidden="true">'+pg(b)+'</span><span class="trc-pn">'+pname(b)+'</span>'+
+        '<span class="trc-ps">'+sg(p.sign)+' '+dm(p.lon)+' '+z.n.slice(0,3)+'</span><span class="trc-pa">'+esc(sub)+'</span></button>';
+    });
+    $('trc-planets').innerHTML=h;
+    $('trc-planets').querySelectorAll('.trc-pt').forEach(function(t){ t.addEventListener('click',function(){
+      var b=t.getAttribute('data-b'); state.sel=(state.sel===b?null:b); renderSky(true);
+    }); });
+    renderDetail();
+    if(!soft){ renderNow(); renderNext(); }
+  }
+
+  function renderDetail(){
+    var el=$('trc-pdetail'), b=state.sel;
+    if(!b){ el.className='trc-pdetail'; el.innerHTML=''; return; }
+    var s=skyData(state.date), p=s.pos[b], z=SIGNS[p.sign], arch=state.mode==='arch';
+    var h='<h3><span class="trc-g">'+pg(b)+'</span> '+pname(b)+' in '+z.n+' '+sg(p.sign)+(p.rx?' · retrograde':'')+'</h3>';
+    if(arch) h+='<p><b>'+cap(P[b].who)+'</b> is wearing '+z.n+'\'s costume: '+z.k+'.</p>';
+    else h+='<p>'+cap(the(b))+' is about <b>'+P[b].area+'</b>. In '+z.n+' it acts <b>'+z.k+'</b>.</p>';
+    if(p.rx) h+='<p>Retrograde means it looks like it\'s moving backward from Earth. It\'s a time to review, redo and reconsider.</p>';
+    if(b==='Node') h+='<p>The North Node always moves backward through the zodiac. That is normal for it.</p>';
+    var facts=['Stays in a sign: '+P[b].stay];
+    try{
+      var ing=nextIngress(b,state.date);
+      if(ing) facts.push('Enters '+SIGNS[ing.to].n+' '+fmtDate(ing.date,b==='Moon'));
+      if(b!=='Sun'&&b!=='Moon'&&b!=='Node'){ var st=nextStation(b,state.date,500); if(st) facts.push((st.to==='R'?'Turns retrograde ':'Turns direct ')+fmtDate(st.date)); }
+    }catch(e){}
+    h+='<div class="trc-facts">'+facts.map(function(f){return '<span class="trc-chip">'+esc(f)+'</span>';}).join('')+'</div>';
+    el.innerHTML=h; el.className='trc-pdetail trc-on';
+  }
+  function cap(s){ return s.charAt(0).toUpperCase()+s.slice(1); }
+
+  function aspectBetween(l1,l2,maxOrb){
+    var sep=Math.abs(diff(l1,l2)), best=null;
+    ASP.forEach(function(a){ var o=Math.abs(sep-a.a); if(o<=(maxOrb==null?a.orb:maxOrb) && (!best||o<best.orb)) best={asp:a,orb:o}; });
+    return best;
+  }
+
+  function renderNow(){
+    var d=state.date, s=skyData(d), list=[];
+    var bodies=['Sun','Mercury','Venus','Mars','Jupiter','Saturn','Uranus','Neptune','Pluto'];
+    for(var i=0;i<bodies.length;i++) for(var j=i+1;j<bodies.length;j++){
+      var a=bodies[i], b=bodies[j];
+      var m=aspectBetween(s.pos[a].lon,s.pos[b].lon,3); if(!m) continue;
+      var later=aspectBetween(lonOf(a,addDays(d,1)),lonOf(b,addDays(d,1)),5);
+      m.a=a; m.b=b; m.app=later&&later.asp===m.asp&&later.orb<m.orb; list.push(m);
+    }
+    list.sort(function(x,y){ return x.orb-y.orb; });
+    list=list.slice(0,5);
+    if(!list.length){ $('trc-now').innerHTML='<li class="trc-empty">A quiet sky. No close planet-to-planet aspects right now.</li>'; return; }
+    $('trc-now').innerHTML=list.map(function(m){
+      var arch=state.mode==='arch';
+      var line=arch? cap(P[m.a].who)+' '+m.asp.arch+' '+P[m.b].who+'.' : cap(m.a)+' '+m.asp.verb+' '+m.b+'.';
+      return '<li><span class="trc-badge '+m.asp.cls+'"><span class="trc-g">'+P[m.a].g+VS+m.asp.g+VS+P[m.b].g+VS+'</span><br>'+m.orb.toFixed(1)+'°</span><div><b>'+m.a+' '+m.asp.n.toLowerCase()+' '+m.b+'</b><small>'+esc(line)+' '+(m.app?'Getting closer, building.':'Separating, fading.')+'</small></div></li>';
+    }).join('');
+  }
+
+  function renderNext(){
+    var d=state.date, ev=[], H=100;
+    ['Sun','Mercury','Venus','Mars','Jupiter','Saturn','Uranus','Neptune','Pluto'].forEach(function(b){
+      try{
+        var ing=nextIngress(b,d,H); if(ing) ev.push({t:ing.date,k:'ing',b:b,txt:b+' enters '+SIGNS[ing.to].n,sub:'New flavor for '+P[b].area+': '+SIGNS[ing.to].k+'.',badge:pg(b)+' '+SIGNS[ing.to].g+VS,cls:''});
+        if(b!=='Sun'){ var st=nextStation(b,d,H); if(st) ev.push({t:st.date,k:'st',b:b,txt:b+(st.to==='R'?' turns retrograde':' turns direct'),sub:st.to==='R'?'Slow down and review '+P[b].area+'.':'Forward motion returns for '+P[b].area+'.',badge:pg(b)+(st.to==='R'?' Rx':' D'),cls:'trc-sq'}); }
+      }catch(e){}
+    });
+    try{
+      var q=A.SearchMoonQuarter(d);
+      for(var i=0;i<8 && q && (q.time.date-d)<H*864e5;i++){
+        if(q.quarter===0||q.quarter===2){
+          var ml=lonOf('Moon',q.time.date), full=q.quarter===2;
+          ev.push({t:q.time.date,k:'moon',txt:(full?'Full Moon':'New Moon')+' in '+SIGNS[signIdx(ml)].n,sub:full?'A peak. Things come to light.':'A fresh start. Set an intention.',badge:(full?'Full':'New')+' '+SIGNS[signIdx(ml)].g+VS,cls:'trc-gd'});
+        }
+        q=A.NextMoonQuarter(q);
+      }
+    }catch(e){}
+    try{
+      var le=A.SearchLunarEclipse(d); if(le && (le.peak.date-d)<200*864e5) ev.push({t:le.peak.date,k:'ecl',txt:cap(le.kind)+' lunar eclipse in '+SIGNS[signIdx(lonOf('Moon',le.peak.date))].n,sub:'A super-charged Full Moon. Endings and revelations.',badge:'Eclipse',cls:'trc-gd'});
+      var se=A.SearchGlobalSolarEclipse(d); if(se && (se.peak.date-d)<200*864e5) ev.push({t:se.peak.date,k:'ecl',txt:cap(se.kind)+' solar eclipse in '+SIGNS[signIdx(lonOf('Sun',se.peak.date))].n,sub:'A super-charged New Moon. Sudden new chapters.',badge:'Eclipse',cls:'trc-gd'});
+    }catch(e){}
+    ev.sort(function(a,b){ return a.t-b.t; });
+    // keep it short: at most 7, and no more than 2 New/Full Moons
+    var out=[], moons=0;
+    for(var k=0;k<ev.length && out.length<7;k++){ if(ev[k].k==='moon'){ if(moons>=2) continue; moons++; } out.push(ev[k]); }
+    $('trc-next').innerHTML=out.length?out.map(function(e){
+      return '<li><span class="trc-badge '+e.cls+'"><span class="trc-g">'+e.badge+'</span><br>'+fmtDate(e.t)+'</span><div><b>'+esc(e.txt)+'</b><small>'+esc(e.sub)+'</small></div></li>';
+    }).join(''):'<li class="trc-empty">Nothing big in the next few months.</li>';
+  }
+
+  /* ---------------- speed bars ---------------- */
+  (function(){
+    var rows=['Moon','Sun','Mercury','Venus','Mars','Jupiter','Saturn','Uranus','Neptune','Pluto'], max=Math.log(700*1.4);
+    $('trc-speed').innerHTML=rows.map(function(b){
+      var w=Math.max(4,Math.round(Math.log(P[b].days*1.4+1)/max*100));
+      return '<div class="trc-bar"><span><span class="trc-g">'+pg(b)+'</span> '+b+'</span><i style="width:'+w+'%"></i><em>'+P[b].dur+'</em></div>';
+    }).join('');
+  })();
+
+  /* ---------------- decoder ---------------- */
+  var DT=['Sun','Mercury','Venus','Mars','Jupiter','Saturn','Chiron','Uranus','Neptune','Pluto'];
+  var DN=['Sun','Moon','Mercury','Venus','Mars','Jupiter','Saturn','Chiron','Uranus','Neptune','Pluto','ASC','MC'];
+  function fill(id,arr,lbl,def){ $(id).innerHTML=arr.map(function(b){ return '<option value="'+b+'"'+(b===def?' selected':'')+'>'+lbl(b)+'</option>'; }).join(''); }
+  fill('trc-dt',DT,function(b){return 'Transiting '+b;},'Saturn');
+  fill('trc-da',ASP.map(function(a){return a.k;}),function(k){ var a=ASP.filter(function(x){return x.k===k;})[0]; return a.n+' '+a.g+VS+' ('+a.a+'°)'; },'sq');
+  fill('trc-dn',DN,function(b){return 'your '+(P[b].label||b);},'Venus');
+  function sentence(t,a,n){
+    if(state.mode==='arch') return cap(P[t].who)+' '+a.arch+' '+P[n].who+'.';
+    return 'Transiting '+t+' '+a.verb+' your '+(P[n].label||n)+'. It brings '+P[t].brings+' to '+P[n].area+'.';
+  }
+  function renderDecoder(){
+    var t=$('trc-dt').value, ak=$('trc-da').value, n=$('trc-dn').value, a=ASP.filter(function(x){return x.k===ak;})[0];
+    var h='<h3><span class="trc-g">'+pg(t)+' '+a.g+VS+' '+pg(n)+'</span> &nbsp;'+t+' '+a.n.toLowerCase()+' '+(P[n].label||n)+'</h3>';
+    h+='<p><b>'+esc(sentence(t,a,n))+'</b></p><p>'+esc(a.feel)+'</p>';
+    if(t===n && a.k==='conj') h+='<p>This is a <b>'+t+' return</b>: the planet comes back to where it was when you were born. A new cycle begins.</p>';
+    h+='<div class="trc-meta"><span class="trc-chip">Lasts about '+P[t].dur+'</span>'+(SLOW[t]||t==='Chiron'?'<span class="trc-chip" style="background:var(--goldbg)">Slow planet: a life chapter</span>':'<span class="trc-chip" style="background:var(--bluebg)">Fast planet: a short visit</span>')+
+      '<a class="trc-chip" href="/transit-advanced-study#learn">Read more in the Transit Library</a></div>';
+    $('trc-dout').innerHTML=h;
+  }
+  ['trc-dt','trc-da','trc-dn'].forEach(function(id){ $(id).addEventListener('change',renderDecoder); });
+  renderDecoder();
+
+  /* ---------------- my transits ---------------- */
+  var lastMine=null;
+  function renderMine(){
+    var out=$('trc-mineout'); if(!lastMine){ out.innerHTML=''; return; }
+    if(!A){ out.innerHTML='<p class="trc-empty">Still loading the planets…</p>'; return; }
+    var birth=lastMine, sky=state.date;
+    var natal=['Sun','Mercury','Venus','Mars','Jupiter','Saturn','Uranus','Neptune','Pluto'];
+    var trans=['Sun','Mercury','Venus','Mars','Jupiter','Saturn','Uranus','Neptune','Pluto'];
+    var np={}; natal.forEach(function(b){ np[b]=lonOf(b,birth); });
+    var tp={}; trans.forEach(function(b){ tp[b]=lonOf(b,sky); });
+    var big=[], quick=[];
+    trans.forEach(function(t){ natal.forEach(function(n){
+      var orb=SLOW[t]?2:1.5, m=aspectBetween(tp[t],np[n],orb); if(!m) return;
+      var later=aspectBetween(lonOf(t,addDays(sky,SLOW[t]?7:1)),np[n],orb+3);
+      m.t=t; m.n=n; m.app=later&&later.asp===m.asp&&later.orb<m.orb;
+      (SLOW[t]?big:quick).push(m);
+    }); });
+    function sortf(x,y){ return x.orb-y.orb; } big.sort(sortf); quick.sort(sortf);
+    function li(m){
+      return '<li><span class="trc-badge '+m.asp.cls+'"><span class="trc-g">'+P[m.t].g+VS+m.asp.g+VS+P[m.n].g+VS+'</span><br>'+m.orb.toFixed(1)+'°</span><div><b>'+m.t+' '+m.asp.n.toLowerCase()+' your '+m.n+'</b><small>'+esc(sentence(m.t,m.asp,m.n))+' '+(m.app?'Building.':'Fading.')+' Lasts '+P[m.t].dur+'.</small></div></li>';
+    }
+    var h='<div class="trc-cols"><div class="trc-panel"><h3>Life chapters <small style="font-family:var(--sans);font-weight:400;color:var(--dim)">(Jupiter to Pluto)</small></h3><ul class="trc-list">'+
+      (big.length?big.map(li).join(''):'<li class="trc-empty">No slow planets touching your chart closely right now. A quieter stretch.</li>')+
+      '</ul></div><div class="trc-panel"><h3>Quick visits <small style="font-family:var(--sans);font-weight:400;color:var(--dim)">(Sun to Mars)</small></h3><ul class="trc-list">'+
+      (quick.length?quick.map(li).join(''):'<li class="trc-empty">No fast planets in close contact today. Try another day with the buttons up top.</li>')+'</ul></div></div>';
+    h+='<div class="trc-natal">Your birth planets (about): '+natal.map(function(b){ return '<span class="trc-g">'+P[b].g+VS+'</span> '+dm(np[b])+' '+sg(signIdx(np[b])); }).join(' · ')+'</div>';
+    h+='<p class="trc-tip">Compared with the sky on '+sky.toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'})+'. Change the date at the top to look ahead or back.</p>';
+    out.innerHTML=h;
+  }
+  $('trc-go').addEventListener('click',function(){
+    var v=$('trc-bday').value; if(!v){ $('trc-mineout').innerHTML='<p class="trc-empty">Pick your birthday first.</p>'; return; }
+    var p=v.split('-'); lastMine=new Date(Date.UTC(+p[0],+p[1]-1,+p[2],12,0,0)); renderMine();
+  });
+  $('trc-clear').addEventListener('click',function(){ lastMine=null; $('trc-bday').value=''; renderMine(); });
+
+  /* ---------------- tool library ---------------- */
+  var LOCK={'/intro-to-transits-course':1,'/answering-the-sky-course':1,'/solar-return-study-hub':1,'/eureka-uranus-transit-tool':1,'/adventures-solar-return-course':1};
+  function card(it){
+    var ext=/^https?:/.test(it[0]), lock=LOCK[it[0].split('#')[0]];
+    return '<a class="trc-card" data-lv="'+it[3]+'" href="'+it[0]+'"'+(ext?' target="_blank" rel="noopener"':'')+'><span class="trc-lvl l'+it[3]+'">'+LV[it[3]]+(lock?' · Members':'')+'</span><b>'+esc(it[1])+(ext?' (outside site)':'')+'</b><span>'+esc(it[2])+'</span></a>';
+  }
+  function renderTools(){
+    var beg=$('trc-beg').checked;
+    $('trc-tabs').innerHTML=SHELVES.map(function(s){ return '<button type="button" role="tab" data-shelf="'+s.id+'" aria-selected="'+(s.id===state.shelf)+'">'+s.t+' <span style="opacity:.7">('+s.items.length+')</span></button>'; }).join('');
+    $('trc-tabs').querySelectorAll('button').forEach(function(b){ b.addEventListener('click',function(){ state.shelf=b.getAttribute('data-shelf'); renderTools(); }); });
+    var s=SHELVES.filter(function(x){return x.id===state.shelf;})[0];
+    var items=s.items.filter(function(it){ return !beg||it[3]===1; });
+    $('trc-tabnote').textContent=s.note;
+    $('trc-cards').innerHTML=items.length?items.map(card).join(''):'<p class="trc-empty">Nothing beginner-level on this shelf. Untick the box to see everything.</p>';
+  }
+  $('trc-beg').addEventListener('change',renderTools);
+  renderTools();
+  $('trc-histcards').innerHTML=HIST.map(card).join('');
+
+  /* ---------------- boot ---------------- */
+  function boot(){
+    A=window.Astronomy;
+    try{ renderSky(); }catch(e){ $('trc-when').textContent='The sky could not load. Please refresh the page.'; if(window.console) console.error(e); }
+    if(lastMine) renderMine();
+    setInterval(function(){ if(state.live && !document.hidden){ state.date=new Date(); renderSky(); } },5*60*1000);
+  }
+  if(window.Astronomy && window.Astronomy.GeoVector) boot();
+  else {
+    var sc=document.createElement('script');
+    sc.src='https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js';
+    sc.onload=boot;
+    sc.onerror=function(){ $('trc-when').textContent='The sky could not load. Please refresh the page.'; };
+    document.head.appendChild(sc);
+  }
+})();
+</script>
+
+
+  
+  
+
+
+
+</div>
+
+<style class="transform-vars">
+    .fe-block-yui_3_17_2_1_1791266175093_430 {
+      --opacity: 100%;
+      --translate-x: 0px;
+      --translate-y: 0px;
+      --rotation: 0deg;
+      --scale-x: 100%;
+      --scale-y: 100%;
+      --skew-x: 0deg;
+      --skew-y: 0deg;
+      --origin-x: 50%;
+      --origin-y: 50%;
+      --block-transform: none;
+
+      opacity: var(--opacity, 1);
+      transform: var(--block-transform);
+      transform-origin: var(--origin-x) var(--origin-y);
+    }
+  </style><style class="transform-overrides-vars">
+  
+</style>
+
+</div></div></div></div></div>
+    </div>
+  
+  </div>
+  
+</section>
+
+    
+  
+</section>
+
+  
+</article>
+
+          
+
+          
+
+          
+            
+          
+        
+      
