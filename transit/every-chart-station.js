@@ -1107,18 +1107,25 @@
     for (i = 0; i < list.length; i++){ o = document.createElement('option'); o.value = String(i); o.textContent = list[i].name || ('Saved chart ' + (i + 1)); sel.appendChild(o); }
   }
   function ppPickCity(p){
-    var box = document.getElementById('ya-city-list'), want = String(p.place || '').toLowerCase().split(','), n = 0, k;
+    var box = document.getElementById('ya-city-list'), city = document.getElementById('ya-city'), picked = document.getElementById('ya-city-picked');
+    var want = String(p.place || '').toLowerCase().split(','), n = 0, k;
     for (k = 0; k < want.length; k++) want[k] = trim(want[k]);
+    if (!box || !city || want[0].length < 2) return;
     var timer = setInterval(function(){
       n++;
-      var bs = box ? box.getElementsByTagName('button') : [], i, j, t, ok;
-      if (!bs.length && box) bs = box.querySelectorAll('[role=option],li,a');
+      var bs = box.getElementsByTagName('button'), i, j, t, parts, score, best = -1, bestScore = -1, same = 0;
+      if (picked && picked.textContent){ clearInterval(timer); return; }
       for (i = 0; i < bs.length; i++){
-        t = bs[i].textContent.toLowerCase(); ok = want.length > 0 && want[0].length > 1;
-        for (j = 0; j < want.length && ok; j++) if (want[j] && t.indexOf(want[j]) < 0) ok = false;
-        if (ok){ clearInterval(timer); bs[i].click(); return; }
+        t = bs[i].textContent.toLowerCase(); parts = t.split(',');
+        if (trim(parts[0]) !== want[0]) continue;
+        score = 0;
+        for (j = 1; j < want.length; j++) if (want[j] && t.indexOf(want[j]) >= 0) score++;
+        if (score > bestScore){ bestScore = score; best = i; same = 1; } else if (score === bestScore) same++;
       }
-      if (n > 40) clearInterval(timer);
+      if (best >= 0 && (same === 1 || bestScore === want.length - 1)){ clearInterval(timer); bs[best].click(); return; }
+      if (bs.length){ if (n > 10){ clearInterval(timer); } return; }
+      if (n === 12 && !box.textContent) ppFire(city, 'input');
+      if (n > 75) clearInterval(timer);
     }, 200);
   }
   function passportPickers(){
