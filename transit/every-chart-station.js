@@ -1,6 +1,6 @@
-/* Adventures In Astrology | Every Chart Station | aia-ecs 1.1
+/* Adventures In Astrology | Every Chart Station | aia-ecs 1.2
    Loaded by the Transit Center (/transit-study-center). Put <div id="ecs-host"></div> where it should appear.
-   Also adds My Sky Passport pickers to the Transits for Two form.
+   Also adds My Sky Passport pickers to My Transits, the Transit chart, the three-month preview and Transits for Two.
    Everything is calculated in the visitor's browser. Nothing typed is saved or sent. */
 (function(){
   "use strict";
@@ -1066,52 +1066,124 @@
       }
     });
     $('ecs-hs').onchange = function(){ if (state.last) run(false); };
-    window.AIAEveryChart = {version:'1.1', transitText:transitText};
+    window.AIAEveryChart = {version:'1.2', transitText:transitText};
     return true;
   }
 
-  /* ================= My Sky Passport pickers for Transits for Two ================= */
-  function t2Passport(){
-    var root = document.getElementById('t2-root');
-    if (!root || !window.AIAPassport || !window.AIAPassport.list) return false;
-    var list = [], ws = ['a','b'], j;
-    try { list = window.AIAPassport.list() || []; } catch (e){ list = []; }
-    for (j = 0; j < 2; j++) (function(w){
-      var nameEl = document.getElementById('t2-' + w + 'n');
-      if (!nameEl) return;
-      var box = nameEl.parentNode.parentNode, wrap = document.getElementById('t2-' + w + '-sp'), sel, i, o;
-      if (!wrap){
-        wrap = document.createElement('label'); wrap.id = 't2-' + w + '-sp';
-        wrap.appendChild(document.createTextNode('Saved in My Sky Passport'));
-        sel = document.createElement('select'); sel.name = 'ecs-transit-station-pass';
-        sel.style.cssText = 'display:block;width:100%;min-height:44px;font-size:16px;padding:8px 10px;border:1px solid #9C947E;border-radius:8px;background:#FFFFFF;color:#16302A;margin-top:4px';
-        wrap.appendChild(sel);
-        box.insertBefore(wrap, nameEl.parentNode);
+  /* ================= My Sky Passport pickers for the older Transit Center forms ================= */
+  function ppFire(el, name){
+    var ev;
+    try { ev = new Event(name, {bubbles:true}); } catch (e){ ev = document.createEvent('HTMLEvents'); ev.initEvent(name, true, false); }
+    el.dispatchEvent(ev);
+  }
+  function ppPut(id, v){ var el = document.getElementById(id); if (el) el.value = (v === undefined || v === null) ? '' : v; return el; }
+  function ppZone(p){
+    var tz = p.tz || '', off = parseFloat(p.manualOffset);
+    if (!tz && !isNaN(off) && off === Math.round(off)) tz = off === 0 ? 'UTC' : 'Etc/GMT' + (off < 0 ? '+' : '-') + Math.abs(off);
+    return tz;
+  }
+  function ppHasPlace(p){ return !(p.lat === '' || p.lon === '' || p.lat === undefined || p.lon === undefined || p.lat === null || p.lon === null); }
+  function ppPicker(id, anchor, list, onPick){
+    var wrap = document.getElementById(id), sel, i, o;
+    if (!anchor || !anchor.parentNode) return;
+    if (!wrap){
+      wrap = document.createElement('label'); wrap.id = id;
+      wrap.style.cssText = 'display:block;margin:0 0 8px;font-size:.92em;text-align:left;flex:1 1 100%';
+      wrap.appendChild(document.createTextNode('Saved in My Sky Passport'));
+      sel = document.createElement('select'); sel.name = 'ecs-transit-station-pass';
+      sel.style.cssText = 'display:block;width:100%;max-width:420px;min-height:44px;font-size:16px;padding:8px 10px;border:1px solid #9C947E;border-radius:8px;background:#FFFFFF;color:#16302A;margin-top:4px';
+      wrap.appendChild(sel);
+      anchor.parentNode.insertBefore(wrap, anchor);
+    }
+    sel = wrap.getElementsByTagName('select')[0];
+    var sig = '';
+    for (i = 0; i < list.length; i++) sig += (list[i].id || i) + ':' + (list[i].name || '') + ':' + (list[i].date || '') + ';';
+    sel.onchange = function(){ var p = list[+sel.value]; if (sel.value !== '' && p) onPick(p); };
+    if (wrap.getAttribute('data-sig') === sig && sel.options.length === list.length + 1) return;
+    wrap.setAttribute('data-sig', sig);
+    wrap.style.display = list.length ? 'block' : 'none';
+    sel.innerHTML = '';
+    o = document.createElement('option'); o.value = ''; o.textContent = 'Choose a saved chart'; sel.appendChild(o);
+    for (i = 0; i < list.length; i++){ o = document.createElement('option'); o.value = String(i); o.textContent = list[i].name || ('Saved chart ' + (i + 1)); sel.appendChild(o); }
+  }
+  function ppPickCity(p){
+    var box = document.getElementById('ya-city-list'), want = String(p.place || '').toLowerCase().split(','), n = 0, k;
+    for (k = 0; k < want.length; k++) want[k] = trim(want[k]);
+    var timer = setInterval(function(){
+      n++;
+      var bs = box ? box.getElementsByTagName('button') : [], i, j, t, ok;
+      if (!bs.length && box) bs = box.querySelectorAll('[role=option],li,a');
+      for (i = 0; i < bs.length; i++){
+        t = bs[i].textContent.toLowerCase(); ok = want.length > 0 && want[0].length > 1;
+        for (j = 0; j < want.length && ok; j++) if (want[j] && t.indexOf(want[j]) < 0) ok = false;
+        if (ok){ clearInterval(timer); bs[i].click(); return; }
       }
-      sel = wrap.getElementsByTagName('select')[0];
-      wrap.style.display = list.length ? '' : 'none';
-      sel.innerHTML = '';
-      o = document.createElement('option'); o.value = ''; o.textContent = 'Choose a saved chart'; sel.appendChild(o);
-      for (i = 0; i < list.length; i++){ o = document.createElement('option'); o.value = String(i); o.textContent = list[i].name || ('Saved chart ' + (i + 1)); sel.appendChild(o); }
-      sel.onchange = function(){
-        var p = list[+sel.value], res = document.getElementById('t2-' + w + 'r');
-        if (sel.value === '' || !p) return;
-        function put(k, v){ var el = document.getElementById('t2-' + w + k); if (el) el.value = (v === undefined || v === null) ? '' : v; }
-        var tz = p.tz || '', off = parseFloat(p.manualOffset), hasPlace = !(p.lat === '' || p.lon === '' || p.lat === undefined || p.lon === undefined);
-        if (!tz && !isNaN(off) && off === Math.round(off)) tz = off === 0 ? 'UTC' : 'Etc/GMT' + (off < 0 ? '+' : '-') + Math.abs(off);
-        put('n', p.name || ''); put('d', p.date || ''); put('t', p.noTime ? '' : (p.time || '')); put('p', p.place || '');
-        put('la', hasPlace ? p.lat : ''); put('lo', hasPlace ? p.lon : ''); put('tz', hasPlace ? tz : '');
-        if (res) res.textContent = hasPlace ? ('Set: ' + (p.place || 'saved place') + (tz ? ' | ' + tz : '')) : 'This saved chart has no birth place. Use Find to add one.';
-      };
-    })(ws[j]);
-    return true;
+      if (n > 40) clearInterval(timer);
+    }, 200);
+  }
+  function passportPickers(){
+    if (!window.AIAPassport || !window.AIAPassport.list) return false;
+    var list = [], done = 0, el;
+    try { list = window.AIAPassport.list() || []; } catch (e){ list = []; }
+
+    /* Transits for Two */
+    if (document.getElementById('t2-root')){
+      done++;
+      var ws = ['a','b'], j;
+      for (j = 0; j < 2; j++) (function(w){
+        var nameEl = document.getElementById('t2-' + w + 'n');
+        if (!nameEl) return;
+        ppPicker('t2-' + w + '-sp', nameEl.parentNode, list, function(p){
+          var tz = ppZone(p), has = ppHasPlace(p), res = document.getElementById('t2-' + w + 'r');
+          ppPut('t2-' + w + 'n', p.name || ''); ppPut('t2-' + w + 'd', p.date || ''); ppPut('t2-' + w + 't', p.noTime ? '' : (p.time || '')); ppPut('t2-' + w + 'p', p.place || '');
+          ppPut('t2-' + w + 'la', has ? p.lat : ''); ppPut('t2-' + w + 'lo', has ? p.lon : ''); ppPut('t2-' + w + 'tz', has ? tz : '');
+          if (res) res.textContent = has ? ('Set: ' + (p.place || 'saved place') + (tz ? ' | ' + tz : '')) : 'This saved chart has no birth place. Use Find to add one.';
+        });
+      })(ws[j]);
+    }
+
+    /* My Transits (birthday only) */
+    el = document.getElementById('trc-bday');
+    if (el){
+      done++;
+      ppPicker('trc-mine-sp', el.parentNode, list, function(p){ ppPut('trc-bday', p.date || ''); });
+    }
+
+    /* Full transit chart */
+    el = document.getElementById('trc-tc-name');
+    if (el){
+      done++;
+      ppPicker('trc-tc-sp', el.parentNode, list, function(p){
+        var tz = ppZone(p), has = ppHasPlace(p), nt = document.getElementById('trc-tc-notime'), ok = document.getElementById('trc-tc-placeok'), pl = document.getElementById('trc-tc-places'), z;
+        ppPut('trc-tc-name', p.name || ''); ppPut('trc-tc-bdate', p.date || '');
+        if (nt){ nt.checked = !!p.noTime; if (typeof nt.onchange === 'function') nt.onchange(); }
+        ppPut('trc-tc-btime', p.noTime ? '12:00' : (p.time || '12:00'));
+        ppPut('trc-tc-place', p.place || ''); if (pl) pl.innerHTML = '';
+        ppPut('trc-tc-lat', has ? p.lat : ''); ppPut('trc-tc-lon', has ? p.lon : ''); z = ppPut('trc-tc-tz', has ? tz : '');
+        if (z) ppFire(z, 'change');
+        if (ok) ok.textContent = has && tz ? ('Using ' + (p.place || 'your saved place') + ' (' + (+p.lat).toFixed(2) + ', ' + (+p.lon).toFixed(2) + ', ' + tz + ')') : 'This saved chart has no birth place. Use Find place to add one.';
+      });
+    }
+
+    /* Your next three months preview (My Year) */
+    el = document.getElementById('ya-name');
+    if (el){
+      done++;
+      ppPicker('ya-sp', el.parentNode, list, function(p){
+        var city;
+        ppPut('ya-name', p.name || ''); ppPut('ya-date', p.date || ''); ppPut('ya-time', p.noTime ? '' : (p.time || ''));
+        city = ppPut('ya-city', String(p.place || '').split(',')[0]);
+        if (city && p.place){ ppFire(city, 'input'); ppPickCity(p); }
+      });
+    }
+    return done >= 4;
   }
   function t2Boot(){
     var n = 0, timer;
-    if (t2Passport()) return;
-    timer = setInterval(function(){ n++; if (t2Passport() || n > 120) clearInterval(timer); }, 250);
+    if (passportPickers()) return;
+    timer = setInterval(function(){ n++; if (passportPickers() || n > 120) clearInterval(timer); }, 250);
   }
-  window.addEventListener('aia-passport-change', function(){ t2Passport(); });
+  window.addEventListener('aia-passport-change', function(){ passportPickers(); });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', t2Boot); else t2Boot();
   window.addEventListener('mercury:load', t2Boot);
 
