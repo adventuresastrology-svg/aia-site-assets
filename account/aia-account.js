@@ -1,7 +1,9 @@
-/* Adventures In Astrology | My Charts accounts (aiamc 1.0, 2026-12-04)
+/* Adventures In Astrology | My Charts accounts (aiamc 1.1, 2026-12-11)
    Free visitor accounts that keep My Sky Passport charts on every device.
    - Adds a "Sign Up Free" / "My Charts" button to the site header on every page.
    - When a visitor is signed in, their Passport charts, main chart and stamps sync to their account.
+   - Keeps Rectification Station saved cases and work in progress in the account too (table aia_saves).
+   - Labels every sign-in spot so it is clear what is saved on this device and what is saved to the account.
    - Renders the My Charts dashboard wherever <div id="aia-mycharts"></div> is on the page (the /my-charts page).
    Uses the same Supabase project and sign-in as the Practitioner Center (one login for both).
    ES5 only. Loaded site-wide from Settings > Advanced > Code Injection > Header. */
@@ -264,7 +266,9 @@
   function watch() {
     if (watchTimer || onPC) { return; }
     lastRaw = getLS(PKEY); lastStampRaw = getLS(SKEY); lastActive = loadP().active;
-    watchTimer = setInterval(tick, 2500);
+    watchTimer = setInterval(function () { tick(); svTick(); }, 2500);
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') { svFlush(); } });
+    window.addEventListener('pagehide', svFlush);
     window.addEventListener('aia-passport-change', function () { setTimeout(tick, 60); });
     window.addEventListener('storage', function (e) { if (e.key === PKEY || e.key === SKEY) { setTimeout(tick, 60); } });
   }
@@ -322,6 +326,134 @@
     }
   }
 
+  /* ---------- saved work: Rectification Station cases and work in progress ---------- */
+  var RKEY = 'rtsCases', RDKEY = 'rtsDraft', SVKEY = 'rts-cases', SVMAX = 1200000;
+  var svBusy = false, svAgain = false, svState = '', svLast = null, svCases = null, svTimer = null, svIncoming = false;
+  function isObj(x) { return !!x && typeof x === 'object' && !(x instanceof Array); }
+  function loadCases() { var c = parse(getLS(RKEY), null); return isObj(c) ? c : {}; }
+  function loadDraft() { var d = parse(getLS(RDKEY), null); return isObj(d) ? d : null; }
+  function stampOf(x) { var n = x ? +x.savedAt : 0; return isNaN(n) ? 0 : n; }
+  function mergeCases(local, cloud) {
+    var out = {}, k;
+    for (k in cloud) { if (cloud.hasOwnProperty(k) && isObj(cloud[k])) { out[k] = cloud[k]; } }
+    for (k in local) { if (local.hasOwnProperty(k) && isObj(local[k]) && (!out[k] || stampOf(local[k]) >= stampOf(out[k]))) { out[k] = local[k]; } }
+    return out;
+  }
+  function svPrint() {
+    var d = loadDraft(), dd = '';
+    if (d) { delete d.savedAt; dd = JSON.stringify(d); }
+    return (getLS(RKEY) || '') + '|' + dd;
+  }
+  function stationEmpty() { var f = document.getElementById('rts-date'); return !f || !f.value; }
+  function refreshCaseList() {
+    var sel = document.getElementById('rts-cases');
+    if (!sel) { return; }
+    var keep = sel.value, c = loadCases(), k, o;
+    while (sel.firstChild) { sel.removeChild(sel.firstChild); }
+    o = document.createElement('option'); o.value = ''; o.textContent = 'Saved cases...'; sel.appendChild(o);
+    for (k in c) { if (c.hasOwnProperty(k)) { o = document.createElement('option'); o.value = k; o.textContent = k; sel.appendChild(o); } }
+    sel.value = c[keep] ? keep : '';
+  }
+  function savesSync(done) {
+    var me = who();
+    if (!me || onPC) { rtsNote(); if (done) { done(); } return; }
+    if (svBusy) { if (done) { setTimeout(function () { savesSync(done); }, 700); } else { svAgain = true; } return; }
+    svBusy = true; svState = 'syncing'; rtsNote();
+    withClient(function (sb) {
+      if (!sb) { svBusy = false; svState = 'offline'; rtsNote(); if (done) { done(); } return; }
+      var big = false;
+      sb.from('aia_saves').select('data').eq('user_id', me.id).eq('skey', SVKEY).maybeSingle().then(function (res) {
+        if (res.error) { throw res.error; }
+        var cloud = (res.data && isObj(res.data.data)) ? res.data.data : {};
+        var cc = isObj(cloud.cases) ? cloud.cases : {};
+        var cd = isObj(cloud.draft) ? cloud.draft : null;
+        var local = loadCases();
+        var merged = mergeCases(local, cc);
+        var k, grew = false, push = false;
+        for (k in merged) {
+          if (!merged.hasOwnProperty(k)) { continue; }
+          if (!local[k] || stampOf(merged[k]) > stampOf(local[k])) { grew = true; }
+          if (!cc[k] || stampOf(merged[k]) > stampOf(cc[k])) { push = true; }
+        }
+        if (grew) { setLS(RKEY, JSON.stringify(merged)); refreshCaseList(); }
+        var ld = loadDraft(), draft = ld;
+        if (cd && stampOf(cd) > stampOf(ld)) {
+          if (stationEmpty()) { setLS(RDKEY, JSON.stringify(cd)); draft = cd; svIncoming = !!document.getElementById('rts-date'); }
+          else { draft = ld || cd; }
+        }
+        if (draft && stampOf(draft) > stampOf(cd)) { push = true; }
+        if (!push) { return null; }
+        var payload = { cases: merged, draft: draft || null };
+        if (JSON.stringify(payload).length > SVMAX) { big = true; return null; }
+        return sb.from('aia_saves').upsert({ user_id: me.id, skey: SVKEY, data: payload, updated_at: new Date().toISOString() }, { onConflict: 'user_id,skey' }).then(function (r) { if (r.error) { throw r.error; } });
+      }).then(function () {
+        svBusy = false; svState = big ? 'big' : 'saved'; svLast = svPrint(); svCases = getLS(RKEY); rtsNote();
+        if (svAgain) { svAgain = false; savesSync(); }
+        if (done) { done(); }
+      }, function (err) {
+        svBusy = false; svState = 'error'; rtsNote();
+        if (window.console) { console.log('[aiamc] saves', err && err.message); }
+        if (done) { done(err); }
+      });
+    });
+  }
+  function svTick() {
+    if (!who() || onPC || svBusy) { return; }
+    var fp = svPrint();
+    if (svLast === null) { svLast = fp; svCases = getLS(RKEY); return; }
+    if (fp === svLast) { return; }
+    svLast = fp;
+    var quick = getLS(RKEY) !== svCases;
+    svCases = getLS(RKEY);
+    clearTimeout(svTimer);
+    svTimer = setTimeout(function () { svTimer = null; savesSync(); }, quick ? 1200 : 15000);
+  }
+  function svFlush() { if (svTimer) { clearTimeout(svTimer); svTimer = null; savesSync(); } }
+  /* the line under Save case on the Rectification Station: where the work is kept */
+  function rtsNote() {
+    var anchor = document.getElementById('rts-caseMsg');
+    if (!anchor || !anchor.parentNode) { return; }
+    var n = document.getElementById('aiamc-rts-note');
+    if (!n) {
+      n = document.createElement('p');
+      n.id = 'aiamc-rts-note'; n.className = 'rts-note'; n.setAttribute('aria-live', 'polite');
+      n.style.cssText = 'margin-top:8px;padding:8px 10px;border:1px solid rgba(14,96,88,.35);border-radius:8px;background:rgba(14,96,88,.06)';
+      anchor.parentNode.insertBefore(n, anchor.nextSibling);
+      n.addEventListener('click', function (e) {
+        if (e.target && e.target.getAttribute && e.target.getAttribute('data-aiamc-reload')) { e.preventDefault(); location.reload(); }
+      });
+    }
+    var me = who(), h;
+    if (!me) {
+      h = '<b>Saved on this device only.</b> Saved cases and work in progress stay in this browser. <a href="' + PAGE + '" style="color:inherit;font-weight:700">Sign in to My Charts (free)</a> to keep them in your account and open them on any device.';
+    } else if (svState === 'error' || svState === 'offline') {
+      h = '<b>Signed in as ' + esc(me.email) + '.</b> Could not reach your account just now. Your cases are safe on this device and will save to your account when the connection is back.';
+    } else if (svState === 'big') {
+      h = '<b>Signed in as ' + esc(me.email) + '.</b> Your saved cases have grown too large for the account. They are safe on this device; use Download case file to back them up.';
+    } else if (svState === 'syncing') {
+      h = '<b>Signed in as ' + esc(me.email) + '.</b> Saving your cases to your account...';
+    } else {
+      h = '<b>Signed in as ' + esc(me.email) + '.</b> Saved cases and work in progress are kept in your My Charts account and open on any device you sign in on.';
+    }
+    if (me && svIncoming && stationEmpty()) {
+      h += ' <b>Work in progress from another device is ready.</b> <button type="button" data-aiamc-reload="1">Open it</button>';
+    }
+    if (n.__h !== h) { n.__h = h; n.innerHTML = h; }
+  }
+  /* the floating Member Zone button: say plainly which login it is */
+  function patchPill() {
+    var pill = document.getElementById('aimp-pill');
+    if (pill && !pill.__aiamc) { pill.__aiamc = 1; pill.textContent = 'Member Login'; pill.setAttribute('aria-label', 'Member Login for classes'); }
+    var pop = document.getElementById('aimp-pop');
+    if (pop && !pop.querySelector('[data-aiamc-two]')) {
+      var p = document.createElement('p');
+      p.setAttribute('data-aiamc-two', '1');
+      p.style.cssText = 'margin:10px 0 0;font-size:14px;line-height:1.35';
+      p.innerHTML = 'The Member Login opens classes and the Member Zone. Saved charts and saved work use a separate free account, <a href="' + PAGE + '" style="color:inherit;font-weight:700;text-decoration:underline">My Charts</a>.';
+      pop.appendChild(p);
+    }
+  }
+
   /* ---------- header button (every page) ---------- */
   function hdrCss() {
     if (document.getElementById('aiamc-hcss')) { return; }
@@ -342,8 +474,8 @@
   }
   function hdrHTML(cls) {
     var me = who();
-    return me ? '<a class="aiamc-hb ' + cls + '" href="' + PAGE + '" data-aiamc-h="in">My Charts</a>'
-      : '<a class="aiamc-hb ' + cls + '" href="' + PAGE + '" data-aiamc-h="out">Sign Up Free <small>| Save your charts</small></a>';
+    return me ? '<a class="aiamc-hb ' + cls + '" href="' + PAGE + '" data-aiamc-h="in">My Charts <small>| Signed in</small></a>'
+      : '<a class="aiamc-hb ' + cls + '" href="' + PAGE + '" data-aiamc-h="out">My Charts <small>| Sign in to save your work</small></a>';
   }
   function placeHeader() {
     hdrCss();
@@ -376,7 +508,7 @@
     }
     return placed;
   }
-  function refreshHeader() { try { placeHeader(); } catch (e) {} try { patchPassport(); } catch (e2) {} renderPage(); }
+  function refreshHeader() { try { placeHeader(); } catch (e) {} try { patchPassport(); } catch (e2) {} try { rtsNote(); patchPill(); } catch (e3) {} renderPage(); }
 
   /* ---------- Passport window and tool chips ---------- */
   function patchShadow(root) {
@@ -386,11 +518,11 @@
     if (note && !note.getAttribute('data-aiamc')) {
       note.setAttribute('data-aiamc', '1');
       if (me) {
-        note.innerHTML = 'Your charts are saved to your free account (' + esc(me.email) + ') and ready on every device you sign in on. <a href="' + PAGE + '" style="color:inherit;font-weight:600">Open My Charts</a>';
+        note.innerHTML = 'Signed in. Your charts are saved to your My Charts account (' + esc(me.email) + ') and ready on every device you sign in on. <a href="' + PAGE + '" style="color:inherit;font-weight:600">Open My Charts</a>';
         var wipe = root.querySelector('[data-act="wipe"]');
         if (wipe) { wipe.style.display = 'none'; }
       } else {
-        note.innerHTML = 'Right now these charts live only in this browser. <a href="' + PAGE + '" style="color:inherit;font-weight:700">Sign up free</a> to keep them on every device and never lose them.';
+        note.innerHTML = 'Saved on this device only. Right now these charts live in this browser. <a href="' + PAGE + '" style="color:inherit;font-weight:700">Sign in to My Charts (free)</a> to keep them on every device and never lose them.';
       }
     }
     var chip = root.querySelector('.c');
@@ -399,7 +531,7 @@
       a.setAttribute('data-aiamc-chip', '1');
       a.href = PAGE;
       a.style.cssText = 'color:inherit;font-size:14.5px;margin-left:auto';
-      a.textContent = me ? 'My Charts' : 'Save charts to a free account';
+      a.textContent = me ? 'Signed in | My Charts' : 'On this device only | Sign in to save';
       chip.appendChild(a);
     }
   }
@@ -587,6 +719,7 @@
       '<li><b>One tap to fill in any tool</b> | no more retyping birth dates, times and cities</li>' +
       '<li><b>Your Big Three at a glance</b> | Sun, Moon and Rising for every saved chart</li>' +
       '<li><b>Your Adventure Passport stamps</b> | kept safe in your account as you explore</li>' +
+      '<li><b>Your Rectification Station cases</b> | saved cases and work in progress, ready on any device</li>' +
       '<li><b>The same login</b> works for the Practitioner Center</li>' +
       '</ul>' +
       (local ? '<p class="aiamc-small">You have ' + local + ' chart' + (local === 1 ? '' : 's') + ' saved in this browser. Sign up or log in and ' + (local === 1 ? 'it moves' : 'they move') + ' into your account automatically.</p>' : '') +
@@ -616,6 +749,7 @@
         '<button class="aiamc-btn big" data-mc="forgot"' + (view.busy ? ' disabled' : '') + '>Email me a reset link</button>' +
         '<p class="aiamc-small" style="margin-top:10px"><button class="aiamc-link" data-mc="tab-in">Back to log in</button></p>';
     }
+    h += '<p class="aiamc-small" style="margin-top:12px"><b>Two logins, two jobs.</b> My Charts keeps your saved charts and saved work. The Member Login opens classes and the Member Zone. They are separate accounts; you can use the same email for both.</p>';
     h += '<p class="aiamc-small" style="margin-top:12px">Only you can see your saved charts. The one chart you mark as your own (Me) is visible to Adventures In Astrology so Rev. Marisa can help you with readings. We never sell or share your details.</p>';
     return h + '</div></div>';
   }
@@ -624,7 +758,8 @@
     var d = loadP(), m = loadM(me.id), act = activeOf(d);
     var st = syncState === 'syncing' ? 'Saving to your account...' : syncState === 'error' ? 'Could not reach your account just now. Your charts are safe in this browser and will save when the connection is back.' : syncState === 'offline' ? 'Offline. Changes will save when you are back online.' : 'All charts saved to your account.';
     var h = '<div class="aiamc-top"><div><p class="aiamc-kick">My Charts</p><h1>Welcome, ' + esc(me.name) + '</h1>' +
-      '<p class="aiamc-sync" aria-live="polite">' + esc(st) + '</p></div>' +
+      '<p class="aiamc-sync" aria-live="polite">' + esc(st) + '</p>' +
+      '<p class="aiamc-small">Signed in as ' + esc(me.email) + '. Your Rectification Station cases are kept here too. Classes use the separate <a href="/aia-meetup-member-portal" style="color:inherit">Member Login</a>.</p></div>' +
       '<div class="aiamc-bar" style="margin:0"><button class="aiamc-btn" data-mc="add">Add a chart</button><button class="aiamc-btn q" data-mc="stamps">My Stamps</button><button class="aiamc-btn q" data-mc="signout">Log out</button></div></div>' + msgHTML();
     var counts = { all: d.people.length };
     var i, p, c;
@@ -728,6 +863,7 @@
     view.busy = false; view.msg = null; recovery = false;
     refreshHeader();
     fullSync(function () { renderPage(); refreshHeader(); });
+    savesSync();
     watch();
   }
   function clickPage(e) {
@@ -795,14 +931,17 @@
     }
     if (act === 'signout') {
       withClient(function (sb) {
+        var casesSafe = false;
         var finish = function () {
           delLS(PKEY); delLS(SKEY); delLS(MKEY); delLS(AUTH_KEY);
-          lastRaw = null; lastStampRaw = null; cloudRows = {};
+          /* saved cases leave this browser only when the account copy is confirmed */
+          if (casesSafe) { delLS(RKEY); delLS(RDKEY); refreshCaseList(); }
+          lastRaw = null; lastStampRaw = null; cloudRows = {}; svLast = null; svCases = null; svState = ''; svIncoming = false;
           fire('aia-passport-change', { person: null });
-          view.tab = 'in'; view.msg = { ok: 'You are logged out. Your charts are safe in your account and were cleared from this browser.' };
+          view.tab = 'in'; view.msg = { ok: 'You are logged out. Your charts' + (casesSafe ? ' and saved cases' : '') + ' are safe in your account and were cleared from this browser.' };
           refreshHeader();
         };
-        if (sb) { sb.auth.signOut().then(finish, finish); } else { finish(); }
+        if (sb) { savesSync(function (err) { casesSafe = !err && svState === 'saved'; sb.auth.signOut().then(finish, finish); }); } else { finish(); }
       });
       return;
     }
@@ -932,13 +1071,14 @@
       try { placeHeader(); } catch (e) {}
       try { patchPassport(); } catch (e2) {}
       try { mountPage(); } catch (e3) {}
+      try { rtsNote(); patchPill(); } catch (e4) {}
       if (n > 24) { clearInterval(t); }
     }, 500);
     document.addEventListener('click', function () { setTimeout(function () { try { patchPassport(); } catch (e) {} }, 150); }, true);
     window.addEventListener('aia-passport-change', function () { setTimeout(function () { try { patchPassport(); } catch (e) {} }, 200); });
-    if (who() && !onPC) { fullSync(function () { renderPage(); }); watch(); }
+    if (who() && !onPC) { fullSync(function () { renderPage(); }); savesSync(); watch(); }
     if (path === TOOL) { arriveOpen(); }
   }
   if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', start); } else { start(); }
-  window.addEventListener('mercury:load', function () { try { placeHeader(); patchPassport(); mountPage(); } catch (e) {} });
+  window.addEventListener('mercury:load', function () { try { placeHeader(); patchPassport(); mountPage(); rtsNote(); patchPill(); } catch (e) {} });
 })();

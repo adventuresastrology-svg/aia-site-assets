@@ -55,3 +55,31 @@ revoke all on function public.aia_delete_me() from public, anon;
 grant execute on function public.aia_delete_me() to authenticated;
 
 select 'ok' as result;
+
+-- Saved work (added 2026-12-11)
+-- One row per visitor per tool: Rectification Station saved cases and work in progress.
+create table if not exists public.aia_saves (
+  user_id    uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  skey       text not null,
+  data       jsonb not null,
+  updated_at timestamptz not null default now(),
+  primary key (user_id, skey)
+);
+alter table public.aia_saves enable row level security;
+revoke all on public.aia_saves from anon;
+grant select, insert, update, delete on public.aia_saves to authenticated;
+alter table public.aia_saves drop constraint if exists aia_saves_key;
+alter table public.aia_saves add constraint aia_saves_key check (skey in ('rts-cases'));
+alter table public.aia_saves drop constraint if exists aia_saves_size;
+alter table public.aia_saves add constraint aia_saves_size check (pg_column_size(data) < 1500000);
+
+drop policy if exists aia_saves_own_select on public.aia_saves;
+drop policy if exists aia_saves_own_insert on public.aia_saves;
+drop policy if exists aia_saves_own_update on public.aia_saves;
+drop policy if exists aia_saves_own_delete on public.aia_saves;
+create policy aia_saves_own_select on public.aia_saves for select to authenticated using (user_id = auth.uid());
+create policy aia_saves_own_insert on public.aia_saves for insert to authenticated with check (user_id = auth.uid());
+create policy aia_saves_own_update on public.aia_saves for update to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid());
+create policy aia_saves_own_delete on public.aia_saves for delete to authenticated using (user_id = auth.uid());
+
+select 'ok' as result;
