@@ -1,4 +1,4 @@
-/* Adventures In Astrology | My Charts accounts (aiamc 1.1, 2026-12-11)
+/* Adventures In Astrology | My Charts accounts (aiamc 1.2, 2026-12-11)
    Free visitor accounts that keep My Sky Passport charts on every device.
    - Adds a "Sign Up Free" / "My Charts" button to the site header on every page.
    - When a visitor is signed in, their Passport charts, main chart and stamps sync to their account.
@@ -469,20 +469,36 @@
       '.header-display-mobile .aiamc-hb{font-size:11.5px !important;padding:7px 11px !important}' +
       '.header-display-mobile .aiamc-hb small{display:none}' +
       '.aiamc-mwrap{display:flex;justify-content:center;margin:0 0 14px}' +
+      /* beside the Adventures Shop button, which is the header layout shown on every screen size */
+      '.header-display-mobile .aiashop-wrap{gap:8px;position:absolute;right:0;top:50%;transform:translateY(-50%);margin:0}' +
+      '.aiamc-swrap{display:flex;align-items:center}' +
+      '.header-display-mobile .aiamc-swrap .aiamc-hb{font-size:12px !important;padding:7px 14px !important;box-shadow:none}' +
+      '.header-display-mobile .aiamc-swrap .aiamc-hb small{display:inline;font-size:12.5px}' +
+      '@media (max-width:1100px){.header-display-mobile .aiamc-swrap .aiamc-hb .aiamc-x{display:none}}' +
+      /* tablets and phones: the two buttons stack at the right */
+      '@media (max-width:900px){.header-display-mobile .aiashop-wrap{flex-direction:column;align-items:flex-end;gap:4px}' +
+      '.header-display-mobile .aiamc-swrap .aiamc-hb{font-size:10.5px !important;letter-spacing:.04em;padding:4px 9px !important;border-width:1px !important}' +
+      '.header-display-mobile .aiamc-swrap .aiamc-hb small{font-size:11px}' +
+      '.header-display-mobile .aiashop-wrap .aiashop-hb{font-size:10.5px !important;padding:4px 9px !important;letter-spacing:.04em}}' +
+      /* phones: the logo sits beside the menu button and shrinks a little so nothing overlaps */
+      '@media (max-width:480px){html body .header .header-display-mobile .header-title-logo{text-align:left !important;padding-right:0 !important}}' +
+      '@media (max-width:400px){html body .header .header-display-mobile .header-title-logo a{transform:scale(.8);transform-origin:left center}}' +
+      '@media (max-width:345px){html body .header .header-display-mobile .header-title-logo a{transform:scale(.6)}}' +
       '.aiamc-mwrap .aiamc-hb{font-size:15px !important;padding:12px 22px !important}';
     document.head.appendChild(st);
   }
   function hdrHTML(cls) {
     var me = who();
     return me ? '<a class="aiamc-hb ' + cls + '" href="' + PAGE + '" data-aiamc-h="in">My Charts <small>| Signed in</small></a>'
-      : '<a class="aiamc-hb ' + cls + '" href="' + PAGE + '" data-aiamc-h="out">My Charts <small>| Sign in to save your work</small></a>';
+      : '<a class="aiamc-hb ' + cls + '" href="' + PAGE + '" data-aiamc-h="out">My Charts <small>| Sign in<span class="aiamc-x"> to save your work</span></small></a>';
   }
   function placeHeader() {
     hdrCss();
     var want = who() ? 'in' : 'out';
     var spots = [
       { sel: '.header-display-desktop .header-actions--right', before: '.header-actions-action--cta', cls: 'aiamc-hwrap' },
-      { sel: '.header-display-mobile', before: null, cls: 'aiamc-hwrap' },
+      { sel: '.header-display-mobile .aiashop-wrap', before: '.aiashop-hb', cls: 'aiamc-swrap' },
+      { sel: '.header-display-mobile', before: null, cls: 'aiamc-hwrap', unless: '.aiashop-wrap' },
       { sel: '.header-menu .header-menu-cta', before: null, cls: 'aiamc-mwrap', prepend: true }
     ];
     var placed = 0;
@@ -490,7 +506,8 @@
       var hosts = document.querySelectorAll(spots[i].sel);
       for (var j = 0; j < hosts.length; j++) {
         var h = hosts[j];
-        var ex = h.querySelector(':scope > .aiamc-hwrap, :scope > .aiamc-mwrap');
+        if (spots[i].unless && h.querySelector(spots[i].unless)) { continue; }
+        var ex = h.querySelector(':scope > .aiamc-hwrap, :scope > .aiamc-mwrap, :scope > .aiamc-swrap');
         if (ex) {
           var a = ex.querySelector('[data-aiamc-h]');
           if (a && a.getAttribute('data-aiamc-h') === want) { placed++; continue; }
