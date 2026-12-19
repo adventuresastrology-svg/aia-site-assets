@@ -1,4 +1,4 @@
-/* AIA sky core | skycore 1.0 | Shared calculations for Eclipse Station and Activation Station: positions, angles, houses, lunations, eclipses with Saros numbers, stations, conjunctions and impact bands. ES5. Requires Astronomy Engine (window.Astronomy). Exposes AIASKYCORE(A) -> api */
+/* AIA sky core | skycore 1.1 | Shared calculations for Eclipse Station and Activation Station: positions, angles, houses, lunations, eclipses with Saros numbers, stations, conjunctions and impact bands. ES5. Requires Astronomy Engine (window.Astronomy). Exposes AIASKYCORE(A) -> api */
 if (!window.AIASKYCORE) {
   window.AIASKYCORE = function (A) {
     var D2R = Math.PI / 180, R2D = 180 / Math.PI, DAY = 86400000, SYN = 29.530588853;
@@ -246,6 +246,29 @@ if (!window.AIASKYCORE) {
       return out;
     }
 
+    /* ---------- retrograde shadow and exact passes ---------- */
+    function crossTime(body, target, ta, tb) {
+      var fa = diff(lon(body, ta), target), fb = diff(lon(body, tb), target), i, m, fm;
+      if ((fa < 0) === (fb < 0)) { return null; }
+      for (i = 0; i < 26; i++) { m = (ta + tb) / 2; fm = diff(lon(body, m), target); if ((fm < 0) === (fa < 0)) { ta = m; } else { tb = m; } }
+      return (ta + tb) / 2;
+    }
+    function shadow(p) {
+      /* tPre: the planet first reaches the degree of its coming direct station. tPost: it returns to the degree of its retrograde station. */
+      if (p.tPre) { return p; }
+      var t = p.tR, n = 0;
+      while (n < 600 && diff(lon(p.body, t), p.lonD) > 0) { t -= DAY; n++; }
+      p.tPre = crossTime(p.body, p.lonD, t, t + DAY) || t;
+      t = p.tD; n = 0;
+      while (n < 600 && diff(lon(p.body, t), p.lonR) < 0) { t += DAY; n++; }
+      p.tPost = crossTime(p.body, p.lonR, t - DAY, t) || t;
+      return p;
+    }
+    function passes(p, target) {
+      shadow(p);
+      return [crossTime(p.body, target, p.tPre, p.tR), crossTime(p.body, target, p.tR, p.tD), crossTime(p.body, target, p.tD, p.tPost)];
+    }
+
     /* ---------- conjunctions between planets ---------- */
     var CJ = ['Sun', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Pluto'];
     var CCACHE = {};
@@ -311,7 +334,7 @@ if (!window.AIASKYCORE) {
       norm: norm, diff: diff, pad: pad, lon: lon, speed: speed, meanNode: meanNode, signOf: signOf, degIn: degIn, dms: dms, pos: pos, ymd: ymd,
       tzOffsetMin: tzOffsetMin, toUTC: toUTC, angles: angles, houses: houses, houseOf: houseOf, natal: natal, yearStart: yearStart,
       eclipsesInYear: eclipsesInYear, eclipsesBetween: eclipsesBetween, eclipseNear: eclipseNear, eclipseById: eclipseById, sarosFamily: sarosFamily, metonic: metonic, prenatal: prenatal,
-      lunations: lunations, retrogrades: retrogrades, conjunctions: conjunctions, bands: bands, hits: hits
+      lunations: lunations, retrogrades: retrogrades, shadow: shadow, passes: passes, conjunctions: conjunctions, bands: bands, hits: hits
     };
   };
 }
