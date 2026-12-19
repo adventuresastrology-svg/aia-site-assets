@@ -1,0 +1,160 @@
+/* AIA Activation Station | aas 1.0 | Impact charts: choose a New Moon, Full Moon, eclipse, retrograde, planetary conjunction or any degree and see every sign and degree it activates, or the natal points it touches in a birth chart. Mount with <div id="aia-activation-station"></div>. ES5. Uses AIASKYCORE, AIASKYUI and Astronomy Engine. */
+(function () {
+  if (window.__aiaActivationStation) { return; }
+  window.__aiaActivationStation = true;
+  var AE = 'https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js';
+  var ROOT = null, C = null, U = null, BF = null, NAT = null, KIND = 'moons', YEAR = new Date().getFullYear(), EVENTS = [], EV = null, MODE = 'signs', ECLIPSE_URL = '/eclipse-station';
+  var MINY = 1800, MAXY = 2200;
+  function $(id) { return document.getElementById(id); }
+  function loadAE() {
+    if (window.Astronomy || $('aia-ae-lib')) { return; }
+    var s = document.createElement('script'); s.id = 'aia-ae-lib'; s.src = AE; s.async = true; document.head.appendChild(s);
+  }
+  function aspCls(a) { return a === 0 || a === 180 ? 0 : (a === 90 ? 1 : (a === 30 || a === 150 ? 3 : 2)); }
+  function aspTag(a) { return '<span class="asx-tag asx-s' + aspCls(a) + '">' + C.ASPECT_NAME[a] + '</span>'; }
+  function orbNow() { return +$('aas-orb').value; }
+
+  /* ---------- step 1: events ---------- */
+  function loadEvents() {
+    var l = [];
+    if (KIND === 'moons') { l = C.lunations(YEAR); }
+    else if (KIND === 'eclipses') { l = C.eclipsesInYear(YEAR); }
+    else if (KIND === 'retro') { l = C.retrogrades(YEAR); }
+    else if (KIND === 'conj') { l = C.conjunctions(YEAR); }
+    EVENTS = l;
+  }
+  function drawEvents() {
+    var h = '', i, e, now = Date.now(), chips = ROOT.querySelectorAll('[data-kind]');
+    for (i = 0; i < chips.length; i++) { chips[i].setAttribute('aria-pressed', chips[i].getAttribute('data-kind') === KIND ? 'true' : 'false'); }
+    $('aas-yearbox').hidden = KIND === 'custom'; $('aas-custom').hidden = KIND !== 'custom'; $('aas-listwrap').hidden = KIND === 'custom';
+    $('aas-year').value = YEAR;
+    if (KIND === 'custom') { return; }
+    for (i = 0; i < EVENTS.length; i++) {
+      e = EVENTS[i];
+      h += '<tr' + (EV && EV.id === e.id ? ' class="asx-sel"' : '') + '><td><b>' + (e.kind === 'R' ? U.fmtDay(e.tR) + ' to ' + U.fmtDay(e.tD) : U.fmtDay(e.t)) + '</b>' + (e.kind === 'R' ? '' : '<small>' + U.fmtUT(e.t) + ' | ' + U.fmtLocal(e.t) + '</small>') + '</td><td>' + U.esc(U.evTitle(e)) + '</td><td>' + (e.kind === 'R' ? C.pos(e.lonR) + '<small>back to ' + C.pos(e.lonD) + '</small>' : U.posHTML(e.lon)) + '</td><td><button type="button" class="asx-mini" data-ev="' + i + '">Impact chart</button></td></tr>';
+    }
+    $('aas-rows').innerHTML = h || '<tr><td colspan="4">No events of this kind in ' + YEAR + '.</td></tr>';
+    $('aas-listnote').innerHTML = KIND === 'eclipses' ? 'For 400 years of eclipses, Saros families and prenatal eclipses, visit the <a href="' + ECLIPSE_URL + '">Eclipse Station</a>.' : (KIND === 'retro' ? 'Retrogrades are listed when any part of the retrograde period falls in ' + YEAR + '.' : (KIND === 'conj' ? 'Conjunctions between the Sun and the planets, Mercury through Pluto.' : 'New Moons and Full Moons that are also eclipses are marked.'));
+  }
+  function pickDefault() {
+    var i, now = Date.now();
+    EV = null;
+    for (i = 0; i < EVENTS.length; i++) { if ((EVENTS[i].kind === 'R' ? EVENTS[i].tD : EVENTS[i].t) >= now) { EV = EVENTS[i]; break; } }
+    if (!EV && EVENTS.length) { EV = EVENTS[0]; }
+  }
+  function setKind(k) { KIND = k; if (k !== 'custom') { loadEvents(); pickDefault(); } else { customEvent(); } drawEvents(); render(); }
+  function setYear(y) { y = parseInt(y, 10); if (isNaN(y)) { y = new Date().getFullYear(); } YEAR = Math.max(MINY, Math.min(MAXY, y)); loadEvents(); pickDefault(); drawEvents(); render(); }
+  function customEvent() {
+    var d = parseFloat($('aas-cdeg').value), m = parseFloat($('aas-cmin').value), s = +$('aas-csign').value;
+    if (isNaN(d)) { d = 0; } if (isNaN(m)) { m = 0; }
+    d = Math.max(0, Math.min(29, Math.floor(d))); m = Math.max(0, Math.min(59, Math.floor(m)));
+    $('aas-cdeg').value = d; $('aas-cmin').value = m;
+    EV = { kind: 'X', lon: s * 30 + d + m / 60, id: 'X', title: 'Chosen degree' };
+  }
+
+  /* ---------- step 3: output ---------- */
+  function bandRange(b) {
+    var a = C.signOf(b.lo), z = C.signOf(b.hi);
+    if (a === z) { return C.dms(C.degIn(b.lo)) + ' to ' + C.dms(C.degIn(b.hi)) + ' ' + C.SIGNS[a]; }
+    return C.dms(C.degIn(b.lo)) + ' ' + C.SIGNS[a] + ' to ' + C.dms(C.degIn(b.hi)) + ' ' + C.SIGNS[z];
+  }
+  function head() {
+    var e = EV, h = '<h3>' + U.esc(U.evTitle(e)) + '</h3><p><b>' + U.evWhere(e) + '</b>' + (U.evWhen(e) ? ' | ' + U.evWhen(e) : '') + '</p><p>' + U.evMeaning(e) + '</p>';
+    return h;
+  }
+  function marksFor(e) { return e.kind === 'R' ? [{ lon: e.lonR }, { lon: e.lonD }] : (e.kind === 'F' || e.kind === 'L' ? [{ lon: e.lon }, { lon: e.lon + 180 }] : [{ lon: e.lon }]); }
+  function renderSigns() {
+    var e = EV, orb = orbNow(), bs = C.bands(e, orb), rows = '', i, b, order, es = C.signOf(e.lon), mid, rs, hs;
+    order = bs.slice(0).sort(function (x, y) { return C.norm(x.lo + x.width / 2) - C.norm(y.lo + y.width / 2); });
+    for (i = 0; i < order.length; i++) {
+      b = order[i]; mid = C.norm(b.lo + b.width / 2); rs = C.signOf(mid); hs = ((es - rs) % 12 + 12) % 12 + 1;
+      rows += '<tr><td><span class="asx-g" aria-hidden="true">' + U.signGlyph(rs) + '</span> <b>' + C.SIGNS[rs] + '</b></td><td>' + bandRange(b) + '</td><td>' + aspTag(b.aspect) + '<small>' + U.ASPECT_GROUP[b.aspect] + '</small></td><td>' + U.ordinal(hs) + ' house<small>' + U.HOUSE[hs] + '</small></td></tr>';
+    }
+    var left = U.wheel({ rot: 0, bands: bs, marks: marksFor(e), center: [U.evTitle(e), U.evWhere(e).split(' back to ')[0], e.kind === 'X' ? '' : U.fmtDay(e.t)], label: 'Impact chart for ' + U.evTitle(e) });
+    var right = head() + '<h4>Signs and degrees activated</h4><p>Find the signs where the chart has planets or angles. Anything between the listed degrees is activated by this event' + (e.kind === 'R' ? ' (the whole retrograde range is used).' : ', within ' + orb + (orb === 1 ? ' degree' : ' degrees') + ' either side.') + ' No chart to hand? Use the last column: it shows the house the event falls in for each Rising sign, using whole sign houses.</p>' +
+      '<div class="asx-scroll"><table class="asx-table"><thead><tr><th>Sign</th><th>Degrees activated</th><th>Aspect</th><th>If this is the Rising sign</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+    $('aas-out').innerHTML = '<div class="asx-two"><div>' + left + '</div><div>' + right + '</div></div>';
+  }
+  function renderChart() {
+    var e = EV, orb = orbNow(), ch = NAT.chart, hs = C.hits(e, ch.points, orb, false), byKey = {}, i, p, pts = [], reads = '', rows = '', house = C.houseOf(e.lon, ch.cusps), h, n = 0;
+    for (i = 0; i < hs.length; i++) { if (!byKey[hs[i].point.key]) { byKey[hs[i].point.key] = hs[i]; n++; } }
+    for (i = 0; i < ch.points.length; i++) { p = ch.points[i]; pts.push({ key: p.key, lon: p.lon, hit: byKey[p.key] ? byKey[p.key].aspect : null }); }
+    for (i = 0; i < hs.length; i++) { if (byKey[hs[i].point.key] !== hs[i]) { continue; } reads += '<div class="asx-read asx-k' + aspCls(hs[i].aspect) + '">' + U.hitReading(e, hs[i]) + ' <i>Orb ' + C.dms(hs[i].orb) + ' (' + U.strength(hs[i].orb) + ').</i></div>'; }
+    for (i = 0; i < ch.points.length; i++) {
+      p = ch.points[i]; h = byKey[p.key];
+      rows += '<tr><td><span class="asx-g" aria-hidden="true">' + U.glyph(p.key) + '</span> ' + U.esc(p.key) + (p.retro ? ' <small style="display:inline">R</small>' : '') + '</td><td>' + C.pos(p.lon) + (p.approx ? '<small>approximate</small>' : '') + '</td><td>' + (p.house ? U.ordinal(p.house) : 'n/a') + '</td><td>' + (h ? aspTag(h.aspect) + ' ' + C.dms(h.orb) + '<small>' + U.strength(h.orb) + '</small>' : 'Not activated') + '</td></tr>';
+    }
+    var left = U.wheel({ rot: ch.asc !== null ? ch.asc : 0, bands: C.bands(e, orb), marks: marksFor(e), points: pts, cusps: ch.cusps, center: ch.cusps ? null : ['', '', ''], label: 'Impact chart for ' + U.evTitle(e) + ' on the birth chart' });
+    var right = head();
+    if (e.kind === 'R') { right += '<p>' + (house ? 'The retrograde begins in the <b>' + U.ordinal(house) + ' house</b> of this chart: ' + U.HOUSE[house] + '.' : '') + '</p>'; }
+    else if (house) { right += '<p>In this chart it falls in the <b>' + U.ordinal(house) + ' house</b>: ' + U.HOUSE[house] + '. That is the area of life where its themes are most likely to show.</p>'; }
+    right += '<h4>Natal points activated: ' + n + ' of ' + ch.points.length + '</h4>' + (reads || '<p>Nothing in this chart sits within ' + (e.kind === 'R' ? 'the retrograde range' : orb + (orb === 1 ? ' degree' : ' degrees')) + ' of an aspect to this event.' + (house ? ' The house it falls in is the way to read it.' : '') + '</p>');
+    $('aas-out').innerHTML = U.whoLine(NAT) + '<div class="asx-two"><div>' + left + '</div><div>' + right + '</div></div>' +
+      '<h4>Every natal point</h4><div class="asx-scroll"><table class="asx-table"><thead><tr><th>Natal point</th><th>Position</th><th>House</th><th>Contact from this event</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+      '<p class="asx-note">Strength: Exact is within 1 degree, Close within 3, Wide beyond that. Conjunctions and oppositions are the strongest contacts, squares ask for action, trines and sextiles support, and semisextiles and quincunxes are minor.</p>';
+  }
+  function render() {
+    var m = ROOT.querySelectorAll('[data-mode]'), i;
+    for (i = 0; i < m.length; i++) { m[i].setAttribute('aria-pressed', m[i].getAttribute('data-mode') === MODE ? 'true' : 'false'); }
+    $('aas-birth').hidden = MODE !== 'chart';
+    if (MODE === 'chart' && BF.hasPassport()) { $('aas-pass').hidden = false; }
+    if (!EV) { $('aas-out').innerHTML = '<p class="asx-note">Choose an event above to draw its impact chart.</p>'; return; }
+    if (MODE === 'chart') {
+      if (!NAT) { $('aas-out').innerHTML = '<div class="asx-card">' + head() + '<p class="asx-note">Enter birth details above and choose Draw on my chart to see what this event touches.</p></div>'; return; }
+      renderChart();
+    } else { renderSigns(); }
+  }
+
+  /* ---------- build ---------- */
+  function build() {
+    ROOT = $('aia-activation-station');
+    if (!ROOT) { return false; }
+    if (ROOT.getAttribute('data-ready')) { return true; }
+    loadAE();
+    if (!window.Astronomy || !window.AIASKYCORE || !window.AIASKYUI) { if (!ROOT.innerHTML) { ROOT.innerHTML = '<p style="font-family:Georgia,serif;padding:20px">Loading Activation Station...</p>'; } return false; }
+    C = window.AIASKYCORE(window.Astronomy); U = window.AIASKYUI(C);
+    ROOT.setAttribute('data-ready', '1');
+    if (ROOT.getAttribute('data-eclipse-url')) { ECLIPSE_URL = ROOT.getAttribute('data-eclipse-url'); }
+    U.addStyle('#aia-activation-station', 'aas-style');
+    var s = '', i;
+    for (i = 0; i < 12; i++) { s += '<option value="' + i + '">' + C.SIGNS[i] + '</option>'; }
+    ROOT.innerHTML = '<h2 class="asx-title">Activation Station</h2><p class="asx-sub">Impact charts for the events of the year. Choose a New Moon, Full Moon, eclipse, retrograde or conjunction and see every sign and degree it activates, or exactly what it touches in a birth chart.</p>' +
+      '<div class="asx-card"><h3>1. Choose an event</h3><div class="asx-row"><button type="button" class="asx-ghost" data-kind="moons">New and Full Moons</button><button type="button" class="asx-ghost" data-kind="eclipses">Eclipses</button><button type="button" class="asx-ghost" data-kind="retro">Retrogrades</button><button type="button" class="asx-ghost" data-kind="conj">Conjunctions</button><button type="button" class="asx-ghost" data-kind="custom">Any degree</button></div>' +
+      '<div class="asx-row" id="aas-yearbox"><button type="button" class="asx-mini" id="aas-prev" aria-label="Previous year">Earlier</button><label for="aas-year" style="margin:0">Year</label><input id="aas-year" type="number" min="' + MINY + '" max="' + MAXY + '" style="width:110px"><button type="button" class="asx-mini" id="aas-nexty" aria-label="Next year">Later</button></div>' +
+      '<div class="asx-form" id="aas-custom" hidden><div><label for="aas-cdeg">Degree (0 to 29)</label><input id="aas-cdeg" type="number" min="0" max="29" value="15"></div><div><label for="aas-cmin">Minutes (0 to 59)</label><input id="aas-cmin" type="number" min="0" max="59" value="0"></div><div><label for="aas-csign">Sign</label><select id="aas-csign">' + s + '</select></div></div>' +
+      '<div id="aas-listwrap"><div class="asx-scroll asx-tall" style="max-height:300px"><table class="asx-table"><thead><tr><th>Date</th><th>Event</th><th>Position</th><th></th></tr></thead><tbody id="aas-rows"></tbody></table></div><p class="asx-note" id="aas-listnote"></p></div></div>' +
+      '<div class="asx-card"><h3>2. Choose a view</h3><div class="asx-row"><button type="button" class="asx-ghost" data-mode="signs">Signs and degrees</button><button type="button" class="asx-ghost" data-mode="chart">On a birth chart</button><label for="aas-orb" style="margin:0 0 0 8px">Orb</label><select id="aas-orb" style="width:130px"><option value="1">1 degree</option><option value="2">2 degrees</option><option value="3">3 degrees</option><option value="5" selected>5 degrees</option></select></div>' +
+      '<div id="aas-birth" hidden>' + U.birthFormHTML('aasb') + '<div class="asx-row"><button type="button" class="asx-btn" id="aas-go">Draw on my chart</button><button type="button" class="asx-ghost" id="aas-pass" hidden>Use my Passport</button></div></div></div>' +
+      '<div id="aas-out" aria-live="polite"></div>' +
+      '<details style="margin-top:14px"><summary>How an impact chart works</summary><p>An event in the sky happens at one degree of the zodiac. Every other degree that sits a multiple of 30 degrees away forms an aspect to it: the conjunction (0), semisextile (30), sextile (60), square (90), trine (120), quincunx (150) and opposition (180). An impact chart colors those degrees in all twelve signs, so it is easy to see whether a planet in a birth chart is touched and by which aspect.</p><p>For New Moons, Full Moons, eclipses and conjunctions the chart uses the exact degree of the event with the orb chosen above. For a retrograde it uses the whole stretch of the zodiac the planet travels back over, from the degree where it stations retrograde to the degree where it stations direct.</p><p>Everything is calculated in the browser with Astronomy Engine. The node is the mean node and houses are Placidus, with whole sign houses at very high latitudes. Birth details are not sent anywhere except the city search.</p></details>';
+    BF = U.birthForm('aasb');
+    $('aas-go').onclick = function () { BF.get(function (r) { if (r.err) { return; } NAT = r; render(); }); };
+    $('aas-pass').onclick = function () { BF.usePassport(function () { BF.get(function (r) { if (r.err) { return; } NAT = r; render(); }); }); };
+    $('aas-prev').onclick = function () { setYear(YEAR - 1); };
+    $('aas-nexty').onclick = function () { setYear(YEAR + 1); };
+    $('aas-year').onchange = function () { setYear(this.value); };
+    $('aas-orb').onchange = render;
+    $('aas-cdeg').onchange = function () { customEvent(); render(); };
+    $('aas-cmin').onchange = function () { customEvent(); render(); };
+    $('aas-csign').onchange = function () { customEvent(); render(); };
+    ROOT.addEventListener('click', function (ev) {
+      var t = ev.target && ev.target.closest ? ev.target.closest('[data-kind],[data-mode],[data-ev]') : null;
+      if (!t) { return; }
+      if (t.getAttribute('data-kind')) { setKind(t.getAttribute('data-kind')); return; }
+      if (t.getAttribute('data-mode')) { MODE = t.getAttribute('data-mode'); render(); return; }
+      if (t.getAttribute('data-ev')) { EV = EVENTS[+t.getAttribute('data-ev')]; drawEvents(); render(); var o = $('aas-out'); if (o && o.scrollIntoView) { o.scrollIntoView({ block: 'start' }); } }
+    });
+    var m = (location.hash || '').match(/event=([SLNF])(\d{4})-(\d{2})-(\d{2})/), found = null, j;
+    if (m && +m[2] >= MINY && +m[2] <= MAXY) {
+      KIND = (m[1] === 'S' || m[1] === 'L') ? 'eclipses' : 'moons'; YEAR = +m[2]; loadEvents();
+      for (j = 0; j < EVENTS.length; j++) { if (EVENTS[j].id === m[0].replace('event=', '')) { found = EVENTS[j]; } }
+    }
+    if (found) { EV = found; } else { KIND = 'moons'; YEAR = new Date().getFullYear(); loadEvents(); pickDefault(); }
+    drawEvents(); render();
+    return true;
+  }
+  var tries = 0;
+  function boot() { tries++; var ok = false; try { ok = build(); } catch (e) { if (window.console) { console.log('Activation Station: ' + e.message); } } if (ok) { return; } if (tries < 160) { setTimeout(boot, 250); } }
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', boot); } else { boot(); }
+  window.addEventListener('mercury:load', function () { tries = 0; boot(); });
+})();
