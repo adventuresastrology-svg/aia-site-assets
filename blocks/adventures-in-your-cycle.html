@@ -976,7 +976,7 @@
   }
   function wheel(nc, rows, one) {
     var S = 560, c = S / 2, R0 = 262, R1 = 228, R2 = 200, R3 = 70, asc = nc.asc, h = '';
-    function ang(lon) { return (180 - (lon - asc)) * Math.PI / 180; }
+    function ang(lon) { return (180 + (lon - asc)) * Math.PI / 180; }
     function px(lon, r) { return (c + r * Math.cos(ang(lon))).toFixed(1); }
     function py(lon, r) { return (c - r * Math.sin(ang(lon))).toFixed(1); }
     h += '<svg class="ayc-wheel" viewBox="0 0 ' + S + ' ' + S + '" role="img" aria-label="Your birth chart with the Moon positions of these days">';
