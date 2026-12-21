@@ -880,7 +880,7 @@ if (!window.AIASKYUI) {
       '<div class="asx-row" role="group" aria-label="Show on the calendar">' + h + '</div>' +
       '<p class="asx-note" id="pms-calnote"></p>' +
       '<div class="pms-cal" id="pms-cal"></div>' +
-      '<div class="pms-key"><span><i class="pms-b pms-ret"></i>Lunar return</span><span><i class="pms-b pms-pret"></i>Phase return</span><span><i class="pms-b pms-conj"></i>Moon over a planet</span><span><i class="pms-b pms-house"></i>House change</span><span><i class="pms-b pms-per"></i>Period</span><span><i class="pms-b pms-ld"></i>Your birth lunar day</span></div>' +
+      '<div class="pms-key"><span><i class="pms-b pms-ret"></i>Lunar return</span><span><i class="pms-b pms-pret"></i>Phase return</span><span><i class="pms-b pms-conj"></i>Moon over a planet</span><span><i class="pms-b pms-house"></i>House change</span><span><i class="pms-b pms-per"></i>Period</span><span><i class="pms-b pms-perx"></i>Expected period</span><span><i class="pms-b pms-ld"></i>Your birth lunar day</span></div>' +
       '<div id="pms-day" class="asx-card" aria-live="polite"></div>' +
       '<p class="asx-note">Days and times follow the time zone of this device. The Moon sign, house and lunar day in each square are for noon.</p>';
   }
@@ -888,7 +888,17 @@ if (!window.AIASKYUI) {
     var t = noonOf(k), m = moonLon(t), e = C.norm(m - C.lon('Sun', t));
     return { t: t, m: m, e: e, ld: lunarDay(e), house: (NAT && NAT.chart.cusps) ? C.houseOf(m, NAT.chart.cusps) : null };
   }
+  var CYC = null, CYPH = { menstrual: 'Menstrual', follicular: 'Follicular', ovulation: 'Ovulation', luteal: 'Luteal', pms: 'Premenstrual' };
+  function readCyc() { try { var c = JSON.parse(window.localStorage.getItem('aia-cycle-cal-v1') || 'null'); CYC = (c && c.days) ? c : null; } catch (e) { CYC = null; } }
+  function cycTxt(c) {
+    var out = [];
+    if (c.s) { out.push('period started'); } else if (c.f && c.f !== 'spot') { out.push(c.f + ' flow'); } else if (c.f === 'spot') { out.push('spotting'); }
+    if (c.p && !c.f) { out.push('expected period'); }
+    if (c.cd) { out.push((c.e ? 'about ' : '') + 'cycle day ' + c.cd + (CYPH[c.ph] ? ', ' + CYPH[c.ph].toLowerCase() + ' phase' : '')); }
+    return out.join(', ');
+  }
   function renderCal() {
+    readCyc();
     var y = VIEW.y, m = VIEW.m, first = new Date(y, m, 1), days = new Date(y, m + 1, 0).getDate(), ev = scanMonth(y, m), byDay = {}, i, k, d, info, h = '', cls, list, today = keyOf(new Date()), badges, v, shown;
     $('pms-mtitle').textContent = MONTHS_LONG[m] + ' ' + y;
     $('pms-calnote').textContent = NAT ? 'Personal Moon calendar for ' + (NAT.name || 'your chart') + '. Tap a day for details and to log period dates or notes.' : 'Showing the Moon for everyone. Add birth details above to see your returns, houses and the Moon over your planets.';
@@ -907,8 +917,13 @@ if (!window.AIASKYUI) {
         if ((v.kind === 'lday' && (v.n === 1 || v.n === 16)) || v.kind === 'q') { shown.push(evLabel(v)); }
       }
       if (LAYERS.period && (LOG.starts[k] || LOG.days[k])) { badges += '<span class="pms-b pms-per" title="' + (LOG.starts[k] ? 'Period started' : 'Period day') + '"></span>'; shown.push(LOG.starts[k] ? 'period started' : 'period day'); }
+      var cy = (CYC && CYC.days[k]) || null;
+      if (LAYERS.period && cy && !(LOG.starts[k] || LOG.days[k])) {
+        if (cy.f && cy.f !== 'spot') { badges += '<span class="pms-b pms-per" title="' + (cy.s ? 'Period started' : 'Period day') + ' (Adventures in Your Cycle)"></span>'; shown.push(cy.s ? 'period started' : 'period day'); }
+        else if (cy.p) { badges += '<span class="pms-b pms-perx" title="Expected period (Adventures in Your Cycle)"></span>'; shown.push('expected period'); }
+      }
       if (LOG.notes[k]) { shown.push('note'); }
-      cls = 'pms-cell' + (k === today ? ' pms-today' : '') + (k === SELDAY ? ' pms-sel' : '') + (NAT && info.ld === NAT.bm.ld ? ' pms-myld' : '') + (LOG.starts[k] ? ' pms-start' : '');
+      cls = 'pms-cell' + (k === today ? ' pms-today' : '') + (k === SELDAY ? ' pms-sel' : '') + (NAT && info.ld === NAT.bm.ld ? ' pms-myld' : '') + ((LOG.starts[k] || (LAYERS.period && cy && cy.s)) ? ' pms-start' : '');
       h += '<button type="button" class="' + cls + '" data-day="' + k + '" aria-label="' + U.esc(niceDay(k) + ', Moon in ' + signName(info.m) + (info.house ? ', ' + U.ordinal(info.house) + ' house' : '') + ', lunar day ' + info.ld + (shown.length ? ', ' + shown.join(', ') : '')) + '">' +
         '<span class="pms-dn">' + d + '</span>' + moonSVG(info.e, 22) +
         '<span class="pms-sg"><span class="asx-g">' + U.signGlyph(C.signOf(info.m)) + '</span> <span class="pms-sn">' + signName(info.m).slice(0, 3) + '</span></span>' +
@@ -936,6 +951,9 @@ if (!window.AIASKYUI) {
       if (v.kind === 'pret') { h += '<div class="asx-read"><b>Lunar phase return:</b> the Sun and Moon are the same distance apart as when you were born, ' + Math.round(NAT.bm.e) + '\u00B0. This is your personal point in the monthly cycle of light.</div>'; }
       if (v.kind === 'conj' && U.P[v.key]) { h += '<div class="asx-read asx-k3"><b>Moon over natal ' + U.esc(v.key) + ':</b> a brief emotional emphasis on ' + U.P[v.key].theme + '.</div>'; }
     }
+    var cy = CYC && CYC.days[k];
+    if (cy) { h += '<div class="asx-read asx-k3"><b>Your cycle:</b> ' + U.esc(cycTxt(cy)) + '. <a href="/adventures-in-your-cycle">Open Adventures in Your Cycle</a> to log symptoms and see your patterns on your chart.</div>'; }
+    else if (!CYC) { h += '<p class="asx-note">Tracking your cycle? Days you log in <a href="/adventures-in-your-cycle">Adventures in Your Cycle</a> show on this calendar too.</p>'; }
     h += '<h4>Your research log</h4><div class="asx-row">' +
       '<button type="button" class="asx-ghost" data-log="start" aria-pressed="' + (LOG.starts[k] ? 'true' : 'false') + '">Period started</button>' +
       '<button type="button" class="asx-ghost" data-log="day" aria-pressed="' + (LOG.days[k] ? 'true' : 'false') + '">Period day</button></div>' +
@@ -1074,7 +1092,7 @@ if (!window.AIASKYUI) {
     '%R .pms-nt{font-size:11.5px;color:#4E3F7A !important;font-style:italic}',
     '%R .pms-bs{display:flex;flex-wrap:wrap;justify-content:center;gap:3px;margin-top:2px}',
     '%R .pms-b{display:inline-block;width:10px;height:10px;border-radius:50%}',
-    '%R .pms-ret{background:#0E6058}%R .pms-pret{background:#4E3F7A}%R .pms-conj{background:#7A5B1E}%R .pms-house{background:#A99C80;border-radius:2px}%R .pms-per{background:#8A3B4A}%R .pms-ld{background:#ECE7F3;border:1px solid #4E3F7A;border-radius:2px}',
+    '%R .pms-ret{background:#0E6058}%R .pms-pret{background:#4E3F7A}%R .pms-conj{background:#7A5B1E}%R .pms-house{background:#A99C80;border-radius:2px}%R .pms-per{background:#8A3B4A}%R .pms-perx{background:transparent;border:2px solid #8A3B4A;box-sizing:border-box}%R .pms-ld{background:#ECE7F3;border:1px solid #4E3F7A;border-radius:2px}',
     '%R .pms-key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14.5px;color:#33473F !important;margin:6px 0 14px}',
     '%R .pms-key i{margin-right:5px;vertical-align:-1px}',
     '%R .pms-dayhead{display:flex;gap:12px;align-items:center;margin:0 0 6px}',
