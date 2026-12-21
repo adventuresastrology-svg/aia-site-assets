@@ -861,7 +861,7 @@
     return 1;
   }
   function aspectOf(t, n, orb) {
-    var d = Math.abs(((t - n) % 360 + 540) % 360 - 180), sep = 180 - d, i;
+    var sep = Math.abs(((t - n) % 360 + 540) % 360 - 180), i;
     for (i = 0; i < ASP.length; i++) { var o = Math.abs(sep - ASP[i][0]); if (o <= orb) { return { a: ASP[i], orb: o }; } }
     return null;
   }
