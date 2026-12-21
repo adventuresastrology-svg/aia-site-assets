@@ -954,11 +954,17 @@
     if (n < 2) { h += '<p>Log a few more of these days to see repeating contacts.</p>'; }
     else if (!list.length) { h += '<p>No single transit to your chart repeats on 40% or more of these days yet.</p>'; }
     else {
-      h += '<ul>';
-      each(list.slice(0, 12), function (x) {
-        h += '<li><b>' + x.t + ' ' + x.a.toLowerCase() + ' your natal ' + x.n + '</b> on ' + x.c + ' of ' + n + (SLOW[x.t] ? ' (a slow transit, so it stays in place for months and shows up on most days)' : '') + '. ' + x.n + ' in your chart speaks to ' + (PLW[x.n] || '') + '.</li>';
-      });
-      h += '</ul>';
+      var fast = [], slow = [];
+      each(list, function (x) { (SLOW[x.t] ? slow : fast).push(x); });
+      if (fast.length) {
+        h += '<ul>';
+        each(fast.slice(0, 10), function (x) { h += '<li><b>' + x.t + ' ' + x.a.toLowerCase() + ' your natal ' + x.n + '</b> on ' + x.c + ' of ' + n + '. ' + x.n + ' in your chart speaks to ' + (PLW[x.n] || '') + '.</li>'; });
+        h += '</ul>';
+      } else { h += '<p>No fast-moving contact (Moon, Sun, Mercury, Venus or Mars) repeats on 40% or more of these days yet. The Moon\'s houses and signs above are the place to look for now.</p>'; }
+      if (slow.length) {
+        var sl = []; each(slow.slice(0, 8), function (x) { sl.push(x.t + ' ' + x.a.toLowerCase() + ' natal ' + x.n + ' (' + x.c + ' of ' + n + ')'); });
+        h += '<p class="ayc-muted"><b>Background transits:</b> ' + sl.join('; ') + '. These slow planets stay near the same degree for months, so they appear on most days whether or not your period falls then. Read them as the setting for this season of cycles.</p>';
+      }
     }
     h += '<h3>Impact chart</h3><p class="ayc-muted">Each column is one of these days (most recent 12). A cell shows which transiting planets aspect that natal point, with the aspect glyph. Shaded cells are within 2 degrees.</p><div class="ayc-ig"><table><tr><th>Natal</th>';
     each(cols, function (r) { h += '<th>' + esc(short(r.k)) + '<br><span class="ayc-muted">Moon ' + ORD[r.mh - 1] + '</span></th>'; });
