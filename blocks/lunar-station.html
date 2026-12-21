@@ -1,0 +1,623 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+#amc-root .amc-hsel td{font-weight:600 !important;background:#C9E1DD !important;}
+#amc-root{background:#F4EFE4 !important;color:#16302A !important;font-family:'EB Garamond',Georgia,serif !important;font-size:18px;line-height:1.5;border:1px solid #C9BFA8;border-radius:10px;max-width:1180px;margin:0 auto;box-sizing:border-box;padding:18px 18px 14px}
+#amc-root *{box-sizing:border-box}
+#amc-root h2,#amc-root h3,#amc-root h4,#amc-root summary{font-family:'Cinzel',Georgia,serif !important;color:#16302A !important;letter-spacing:.02em;margin:.6em 0 .35em;line-height:1.25}
+#amc-root h3{font-size:1.08em}
+#amc-root h4{font-size:.95em}
+#amc-root p,#amc-root li,#amc-root td,#amc-root th,#amc-root label,#amc-root span{color:#16302A}
+#amc-root p{margin:.35em 0 .6em}
+#amc-root ul{margin:.3em 0 .7em 1.2em;padding:0}
+#amc-root a{color:#0E6058 !important;text-decoration:underline}
+#amc-root .amc-title{font-size:1.6em;margin:0;text-align:center}
+#amc-root .amc-sub{text-align:center;margin:.2em 0 .7em;font-style:italic;color:#4E3F7A !important}
+#amc-root .amc-tabs,#amc-root .amc-sw{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:10px}
+#amc-root .amc-tabs button,#amc-root .amc-sw button,#amc-root .amc-btn{font-family:'Cinzel',Georgia,serif !important;font-size:.8em;background:#FFFFFF !important;color:#16302A !important;border:1px solid #0E6058;border-radius:999px;padding:7px 14px;cursor:pointer;line-height:1.2}
+#amc-root .amc-sw button{font-size:.74em;padding:5px 12px;border-color:#4E3F7A}
+#amc-root .amc-tabs button[aria-selected="true"],#amc-root .amc-btn.amc-pri{background:#0E6058 !important;color:#FFFFFF !important}
+#amc-root .amc-sw button[aria-selected="true"]{background:#4E3F7A !important;color:#FFFFFF !important}
+#amc-root .amc-panel{height:min(72vh,700px);overflow:auto;background:#FBF8F1;border:1px solid #DCD3BF;border-radius:8px;padding:14px 16px}
+#amc-root .amc-hide{display:none !important}
+#amc-root .amc-grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px}
+#amc-root .amc-grid4{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+#amc-root .amc-row{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin:.3em 0 .6em}
+#amc-root .amc-row>div{flex:1;min-width:130px}
+#amc-root input[type="text"],#amc-root input[type="search"],#amc-root input[type="date"],#amc-root input[type="time"],#amc-root select,#amc-root textarea{font-family:'EB Garamond',Georgia,serif !important;font-size:16px;color:#16302A !important;background:#FFFFFF !important;border:1px solid #C9BFA8;border-radius:6px;padding:6px 9px;width:100%}
+#amc-root textarea{min-height:60px;resize:vertical}
+#amc-root label{display:block;font-weight:600;font-size:.88em;margin:.4em 0 .15em}
+#amc-root table{border-collapse:collapse;width:100%;margin:.4em 0 .8em;font-size:.95em}
+#amc-root th,#amc-root td{border:1px solid #DCD3BF;padding:5px 7px;text-align:left;vertical-align:top}
+#amc-root th{background:#C9E1DD !important;font-family:'Cinzel',Georgia,serif !important;font-size:.8em}
+#amc-root .amc-card{background:#FFFFFF;border:1px solid #DCD3BF;border-left:4px solid #0E6058;border-radius:8px;padding:10px 12px;margin:0 0 10px}
+#amc-root .amc-card.amc-v{border-left-color:#4E3F7A}
+#amc-root .amc-card h3,#amc-root .amc-card h4{margin-top:0}
+#amc-root .amc-tag{display:inline-block;color:#4E3F7A;font-size:.78em;margin-right:6px}
+#amc-root .amc-pill{display:inline-block;background:#C9E1DD;border-radius:999px;padding:1px 10px;margin:2px 4px 2px 0;font-size:.85em}
+#amc-root .amc-muted{color:#4E3F7A !important;font-style:italic}
+#amc-root .amc-places{display:flex;flex-wrap:wrap;gap:6px;margin:.3em 0}
+#amc-root .amc-place{font-family:'EB Garamond',Georgia,serif;font-size:15px;background:#FFFFFF;border:1px solid #C9BFA8;border-radius:6px;padding:4px 8px;cursor:pointer;color:#16302A;text-align:left}
+#amc-root .amc-place span{display:block;font-size:12px;color:#4E3F7A}
+#amc-root .amc-place[aria-pressed="true"]{background:#C9E1DD}
+#amc-root .amc-moon{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+#amc-root .amc-disc{width:110px;height:110px;flex:none}
+#amc-root .amc-big{font-family:'Cinzel',Georgia,serif;font-size:1.3em}
+#amc-root .amc-slide{background:#FFFFFF;border:1px solid #DCD3BF;border-radius:10px;padding:22px 24px;min-height:200px}
+#amc-root .amc-q{margin:0 0 10px}
+#amc-root .amc-q label{display:flex;gap:6px;font-weight:400;margin:2px 0}
+#amc-root .amc-ok{color:#0E6058 !important;font-weight:600}
+#amc-root .amc-no{color:#8A3B2E !important;font-weight:600}
+#amc-root .amc-foot{text-align:center;font-size:.8em;color:#4E3F7A !important;margin-top:8px}
+@media (max-width:820px){#amc-root .amc-grid2{grid-template-columns:1fr}#amc-root .amc-panel{height:auto}}
+</style>
+<div id="amc-root">
+  <h2 class="amc-title">Lunar Station</h2>
+  <p class="amc-sub">Today's Moon, your natal Moon, the phases, and everything the Moon teaches in astrology</p>
+  <div class="amc-tabs" role="tablist">
+    <button type="button" data-tab="today" aria-selected="true">Today's Moon</button>
+    <button type="button" data-tab="yours" aria-selected="false">Your Moon</button>
+    <button type="button" data-tab="phases" aria-selected="false">Phases and Practice</button>
+    <button type="button" data-tab="learn" aria-selected="false">Learn</button>
+    <button type="button" data-tab="journal" aria-selected="false">Moonday Journal</button>
+  </div>
+
+  <div class="amc-panel" id="amc-p-today">
+    <div class="amc-grid2">
+      <div>
+        <div class="amc-card"><div class="amc-moon"><svg class="amc-disc" id="amc-disc" viewBox="0 0 100 100" aria-hidden="true"></svg><div id="amc-now"><p class="amc-muted">Reading the sky...</p></div></div></div>
+        <div class="amc-card amc-v" id="amc-voc"></div>
+        <div class="amc-card" id="amc-mansion"></div>
+      </div>
+      <div>
+        <h3>Upcoming lunations</h3><div id="amc-next"></div>
+        <h3>Moonrise and moonset today</h3><div id="amc-rise"></div>
+        <div class="amc-card" id="amc-phase-today"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="amc-panel amc-hide" id="amc-p-yours">
+    <div class="amc-grid2">
+      <div>
+        <h3>Your birth data</h3>
+        <div class="amc-row"><div><label for="amc-date">Birth date</label><input type="date" id="amc-date"></div><div><label for="amc-time">Birth time</label><input type="time" id="amc-time"></div></div>
+        <label for="amc-place">Birth place</label>
+        <input type="search" id="amc-place" placeholder="Start typing a city" autocomplete="off">
+        <div class="amc-places" id="amc-places"></div>
+        <label for="amc-tz">Time zone</label><select id="amc-tz"></select>
+        <p class="amc-muted" id="amc-placemsg">Choose a city so the Moon's house is accurate.</p>
+        <label for="amc-lens">Reading focus</label>
+        <select id="amc-lens"><option value="core">Core emotional nature</option><option value="relationships">Relationships and bonding</option><option value="growth">Growth and self-awareness</option><option value="healing">Healing and regulation</option></select>
+        <label for="amc-hsys">House system for your reading</label>
+        <select id="amc-hsys"></select>
+        <div class="amc-row"><button type="button" class="amc-btn amc-pri" id="amc-go">Read my Moon</button><button type="button" class="amc-btn" id="amc-print">Print report</button><button type="button" class="amc-btn" id="amc-forget">Forget my data</button></div>
+        <p class="amc-muted">Your birth data stays in this browser and is shared with the planet pages, so you only enter it once.</p>
+      </div>
+      <div><div id="amc-out"><p class="amc-muted">Enter your birth data to see your Moon sign, its house in 22 house systems, your natal Moon phase, aspects and a full reading.</p></div></div>
+    </div>
+  </div>
+
+  <div class="amc-panel amc-hide" id="amc-p-phases">
+    <div class="amc-sw" id="amc-phase-btns"></div>
+    <div class="amc-grid2">
+      <div id="amc-phase-card"></div>
+      <div>
+        <h3>Lunar practice planner</h3>
+        <label for="amc-plan">What do you want to work on?</label>
+        <select id="amc-plan"></select>
+        <div class="amc-card amc-v" id="amc-plan-out"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="amc-panel amc-hide" id="amc-p-learn">
+    <div class="amc-sw" data-group="learn">
+      <button type="button" data-sub="course" aria-selected="true">One Hour Moon Course</button>
+      <button type="button" data-sub="houses" aria-selected="false">Moon Through the Houses</button>
+      <button type="button" data-sub="systems" aria-selected="false">House Systems</button>
+      <button type="button" data-sub="mansions" aria-selected="false">28 Lunar Mansions</button>
+      <button type="button" data-sub="gloss" aria-selected="false">Glossary</button>
+      <button type="button" data-sub="quiz" aria-selected="false">Quiz</button>
+      <button type="button" data-sub="res" aria-selected="false">Resources</button>
+    </div>
+    <div id="amc-l-course"><div class="amc-slide" id="amc-slide"></div><div class="amc-row" style="justify-content:center;align-items:center"><button type="button" class="amc-btn" id="amc-prev">Previous</button><span id="amc-count"></span><button type="button" class="amc-btn" id="amc-next-s">Next</button></div></div>
+    <div id="amc-l-houses" class="amc-hide"></div>
+    <div id="amc-l-systems" class="amc-hide"></div>
+    <div id="amc-l-mansions" class="amc-hide"></div>
+    <div id="amc-l-gloss" class="amc-hide"></div>
+    <div id="amc-l-quiz" class="amc-hide"><div id="amc-quiz"></div><div class="amc-row"><button type="button" class="amc-btn amc-pri" id="amc-qgo">Check answers</button><span id="amc-qscore"></span></div></div>
+    <div id="amc-l-res" class="amc-hide"></div>
+  </div>
+
+  <div class="amc-panel amc-hide" id="amc-p-journal">
+    <div class="amc-grid2">
+      <div>
+        <h3>Today's entry</h3>
+        <p class="amc-muted" id="amc-j-sky"></p>
+        <label for="amc-j-feel">How I feel</label><textarea id="amc-j-feel"></textarea>
+        <label for="amc-j-int">What I am growing or intending</label><textarea id="amc-j-int"></textarea>
+        <label for="amc-j-rel">What I am releasing</label><textarea id="amc-j-rel"></textarea>
+        <label for="amc-j-grat">Gratitude</label><textarea id="amc-j-grat"></textarea>
+        <div class="amc-row"><button type="button" class="amc-btn amc-pri" id="amc-j-save">Save entry</button><span class="amc-muted" id="amc-j-msg"></span></div>
+      </div>
+      <div><h3>Past entries</h3><div id="amc-j-list"></div></div>
+    </div>
+  </div>
+  <p class="amc-foot">Adventures in Astrology LLC. Calculated in your browser with the Astronomy Engine library.</p>
+</div>
+<script>
+(function () {
+  var D = {"phases": [{"id": "new", "name": "New Moon", "essence": "private beginnings, instinct, inner seeding", "short": "Begins quietly, trusts inner timing, starts before others can fully see it", "focus": {"core": "You begin from instinct and inner feeling. Emotional life often starts quietly and builds from within.", "relationships": "You may need room to feel what is real before naming it in relationship.", "growth": "Growth comes from trusting beginnings instead of demanding proof too early.", "creativity": "Creativity grows from seed stage and often needs privacy before it is ready to emerge.", "healing": "Healing begins when you let yourself reset without shame."}, "prompt": "What is quietly beginning inside me right now", "degree": "0° to 45° ahead of the Sun", "illum": "0% to a very slim beginning", "riseSet": "Rises around sunrise and sets around sunset", "astro": "Quiet reset, fresh intention, invisible seed stage", "practical": "Best for setting intentions, clearing distractions, and beginning softly", "garden": "Often treated as the opening of the waxing half. Many Moon-gardening traditions place above-ground growth work in the waxing half.", "journal": "What is ready to begin even if it is not visible yet", "personality": "Natal New Moon people often feel instinctive, self-starting, private, and driven by an inner pull before outer proof appears.", "activities": ["Set written intentions", "Meditate in low light", "Begin a new journal", "Plant seeds (literal or metaphor)", "Avoid major launches, incubate"], "effect": "a dark, seed-planting silence. Set intentions, rest, begin internally."}, {"id": "waxing-crescent", "name": "Waxing Crescent", "essence": "curiosity, early momentum, belief building", "short": "Gathers courage, grows ideas, supports new emotional movement", "focus": {"core": "You build emotional confidence step by step and often grow through experimentation.", "relationships": "You bond through curiosity, momentum, and a sense that something is developing.", "growth": "Growth comes through staying with a feeling or idea long enough to strengthen it.", "creativity": "Strong for drafting, exploring, and giving fragile ideas more life.", "healing": "Healing comes through gentle momentum rather than dramatic pressure."}, "prompt": "What feeling or intention needs more encouragement instead of more doubt", "degree": "45° to 90° ahead of the Sun", "illum": "Growing crescent light", "riseSet": "Rises in the morning and sets in the afternoon", "astro": "Momentum gathering, curiosity, first commitment", "practical": "Good for planning, brainstorming, reaching out, and building courage", "garden": "Part of the waxing half that is traditionally linked with many above-ground planting activities.", "journal": "What idea needs support, patience, and a little more confidence", "personality": "Natal Waxing Crescent people often feel curious, exploratory, and motivated to shape new possibilities into something usable.", "activities": ["Take one small visible action", "Send the email you've drafted", "Light a candle for momentum", "Begin learning something new"], "effect": "first sparks of momentum. Take small visible steps."}, {"id": "first-quarter", "name": "First Quarter", "essence": "action, tension, breakthrough, decision", "short": "Pushes forward, faces resistance, learns through action", "focus": {"core": "Your emotional life may move through pressure points that force clarity and action.", "relationships": "You often discover what matters through friction, honesty, and visible effort.", "growth": "Growth comes by meeting resistance directly and shaping it into strength.", "creativity": "You create by doing, building, correcting, and moving energy into form.", "healing": "Healing asks you to act on what you know instead of circling it forever."}, "prompt": "Where do I need action instead of another round of hesitation", "degree": "90° to 135° ahead of the Sun", "illum": "About half lit", "riseSet": "Rises around midday and sets around midnight", "astro": "Action, tension, breakthrough, decision point", "practical": "Strong for taking action, pushing through resistance, and making a real move", "garden": "Also part of the waxing half and traditionally aligned with active growth and forward motion.", "journal": "Where do I need courage instead of hesitation", "personality": "Natal First Quarter people often move through life by action, trial, pressure, and a need to make something real.", "activities": ["Push through resistance", "Make the hard decision", "Have the difficult conversation", "Strength training, decisive walks"], "effect": "resistance and decision points. Push through friction."}, {"id": "waxing-gibbous", "name": "Waxing Gibbous", "essence": "refinement, preparation, improvement", "short": "Improves what is underway and senses what still needs strengthening", "focus": {"core": "Emotionally, you often feel what still needs work and what wants to become stronger.", "relationships": "You may seek maturity, refinement, and growth in connection.", "growth": "Growth comes through discernment and gentle refinement instead of perfectionism.", "creativity": "Gifted at revising, polishing, and strengthening what already exists.", "healing": "Healing asks you to refine gently rather than criticize yourself into depletion."}, "prompt": "What wants to be strengthened before I share it with the world", "degree": "135° to 180° ahead of the Sun", "illum": "More than half lit and still growing", "riseSet": "Rises in the afternoon and sets in the early morning", "astro": "Refinement, improvement, preparation, adjustment", "practical": "Good for editing, strengthening, preparing, and improving what is already underway", "garden": "Still in the waxing half, often associated with feeding growth and preparing for fullness.", "journal": "What needs refining before it can be shared at full strength", "personality": "Natal Waxing Gibbous people often feel compelled to improve, refine, and bring more awareness to what is developing.", "activities": ["Refine drafts", "Edit, polish, adjust", "Practice patience", "Check in on the seeded intention"], "effect": "refining, adjusting, polishing what's growing."}, {"id": "full", "name": "Full Moon", "essence": "culmination, visibility, awareness, emotional fullness", "short": "Sees clearly, feels deeply, integrates opposites through awareness", "focus": {"core": "Your emotional nature may be vivid, reflective, and highly aware of contrast.", "relationships": "Relationships can act like mirrors that bring strong emotional awareness.", "growth": "Growth comes from integration instead of swinging between extremes.", "creativity": "Creative life can be magnetic, emotional, and highly revealing.", "healing": "Healing begins when you hold complexity without splitting yourself in two."}, "prompt": "What truth is now fully visible and asking to be integrated", "degree": "180° to 225° ahead of the Sun", "illum": "100% illuminated appearance", "riseSet": "Rises around sunset and sets around sunrise", "astro": "Culmination, visibility, awareness, emotion at full volume", "practical": "Best for celebration, release through awareness, public sharing, and seeing what has come to fullness", "garden": "Often treated as the peak of visible growth in many lunar traditions.", "journal": "What is fully visible now that was hidden before", "personality": "Natal Full Moon people often live with strong awareness, contrast, emotional intensity, and a need to integrate opposites.", "activities": ["Release ceremony", "Charge crystals or water", "Celebrate progress", "Notice what's overflowing", "Avoid surgery and signing if traditional"], "effect": "culmination, illumination, emotional peak. What's hidden surfaces."}, {"id": "waning-gibbous", "name": "Waning Gibbous", "essence": "sharing, teaching, distributing meaning", "short": "Turns experience into guidance and wants to pass insight onward", "focus": {"core": "Your emotional life may naturally convert experience into wisdom or guidance.", "relationships": "You often build connection through insight, interpretation, and meaningful exchange.", "growth": "Growth comes from knowing what is yours to share and what is yours to keep.", "creativity": "Strong for teaching, explaining, writing, and meaning-making.", "healing": "Healing comes when experience becomes wisdom instead of only memory."}, "prompt": "What have I learned that is mature enough to share", "degree": "225° to 270° ahead of the Sun", "illum": "Still bright but beginning to decline", "riseSet": "Rises in the evening and sets in the morning", "astro": "Sharing, teaching, distributing, passing wisdom onward", "practical": "Good for teaching, posting, discussing, mentoring, and making meaning from what has culminated", "garden": "Moves into the waning half, often associated with shifting from building toward processing and distribution.", "journal": "What am I now ready to share, teach, or hand off", "personality": "Natal Waning Gibbous people often feel called to communicate, interpret, or pass something meaningful to others.", "activities": ["Teach what you've learned", "Share gratitude", "Cook for others", "Integrate Full Moon insights"], "effect": "sharing, teaching, gratitude, integrating the Full Moon's light."}, {"id": "third-quarter", "name": "Third Quarter", "essence": "release, reorientation, truth through shedding", "short": "Questions what no longer fits and cuts away excess", "focus": {"core": "Your emotional life may be shaped by honesty, evaluation, and the need to clear old patterns.", "relationships": "You often value clarity and may challenge what has gone stale.", "growth": "Growth comes through release, reassessment, and the courage to outgrow old forms.", "creativity": "Excellent for editing, reforming, and simplifying what needs a better structure.", "healing": "Healing comes from letting something end instead of dragging it beyond its season."}, "prompt": "What is finished and ready to be released without guilt", "degree": "270° to 315° ahead of the Sun", "illum": "About half lit and decreasing", "riseSet": "Rises around midnight and sets around midday", "astro": "Release, simplification, reorientation, truth through letting go", "practical": "Strong for pruning, decluttering, breaking patterns, and making room for something different", "garden": "Part of the waning half that many lunar traditions associate with below-ground work and reduction.", "journal": "What has finished its work and can now be released", "personality": "Natal Third Quarter people often grow through revision, truth-telling, and the courage to leave old forms behind.", "activities": [], "effect": ""}, {"id": "waning-crescent", "name": "Waning Crescent or Balsamic", "essence": "closure, retreat, dreaming, surrender", "short": "Softens, releases, restores, and prepares for renewal", "focus": {"core": "Your emotional nature may be reflective, intuitive, and deeply aware of endings and transitions.", "relationships": "You often need emotional spaciousness, gentleness, and room to process quietly.", "growth": "Growth comes through closure, trust, and honoring liminal space.", "creativity": "Creativity may thrive in solitude, dreamwork, symbolism, and subtle feeling states.", "healing": "Healing comes through rest, forgiveness, spiritual processing, and graceful closure."}, "prompt": "What needs blessing, quiet, or forgiveness before the next cycle begins", "degree": "315° to 360° ahead of the Sun", "illum": "A final slim crescent before renewal", "riseSet": "Rises in the early morning and sets in the afternoon", "astro": "Closure, retreat, surrender, dreamtime, gestation for the next cycle", "practical": "Best for rest, dreamwork, solitude, soft closure, and spiritual reflection", "garden": "Also in the waning half and traditionally aligned with winding down, clearing, and inward preparation.", "journal": "What needs blessing, rest, forgiveness, or quiet closure before the next beginning", "personality": "Natal Waning Crescent people often feel reflective, inward, symbolic, and deeply tuned to endings, healing, and subtle timing.", "activities": [], "effect": ""}], "signs": [{"sign": "Aries", "element": "Fire", "modality": "Cardinal", "ruler": "Mars", "style": "Emotionally direct, fast-moving, instinctive, and energized by action", "needs": "Needs movement, honesty, challenge, and freedom to respond immediately", "bonds": "Shows care through initiative, passion, and trying to get things moving", "growth": "Can rush reactions or outpace slower feelings that need patience", "body": "Head, face, heat, and inflammatory expression", "focus": {"core": "Moon in Aries often feels first and thinks later. The emotional body wants immediacy and honest response.", "relationships": "In connection, this Moon can be passionate and loyal but may need room to cool down and self-correct.", "growth": "Growth comes from learning that not every emotion needs an instant battle plan.", "creativity": "Creatively, this Moon thrives when it can act, initiate, and trust bold instinct.", "healing": "Healing comes through movement, direct truth, and learning to pause without shutting down."}, "prompts": ["Where am I ready to respond with courage instead of avoidance", "What emotion wants motion but also deserves a moment of awareness before action"]}, {"sign": "Taurus", "element": "Earth", "modality": "Fixed", "ruler": "Venus", "style": "Emotionally steady, sensory, grounded, and comfort-seeking", "needs": "Needs safety, consistency, physical ease, and emotional reliability", "bonds": "Shows care through loyalty, steadiness, touch, and practical support", "growth": "Can stay in familiar patterns too long or resist necessary emotional change", "body": "Throat, neck, voice, and physical soothing", "focus": {"core": "Moon in Taurus tends to regulate through steadiness, beauty, routine, and sensory reassurance.", "relationships": "In relationships, this Moon wants consistency and can be deeply devoted when trust is established.", "growth": "Growth comes from knowing the difference between stability and stagnation.", "creativity": "Creatively, this Moon thrives in tactile, beautiful, and embodied forms of expression.", "healing": "Healing comes through slowness, grounded presence, and re-establishing safety in the body."}, "prompts": ["What helps me feel safe in a real and embodied way", "Where am I clinging to comfort when life is asking for healthy change"]}, {"sign": "Gemini", "element": "Air", "modality": "Mutable", "ruler": "Mercury", "style": "Emotionally curious, verbal, adaptable, and mentally quick", "needs": "Needs variety, conversation, stimulation, and room to process through words", "bonds": "Shows care through talking, humor, sharing ideas, and mental engagement", "growth": "Can rationalize feelings, scatter attention, or stay in the head instead of the body", "body": "Lungs, arms, hands, nervous tone, and communication pathways", "focus": {"core": "Moon in Gemini processes through naming, comparing, asking, and talking things through.", "relationships": "In relationships, this Moon needs mental connection and emotional room to think out loud.", "growth": "Growth comes from letting feelings be felt and not only explained.", "creativity": "Creatively, this Moon thrives in language, storytelling, teaching, and playful exchange.", "healing": "Healing comes through breath, conversation, nervous system support, and honest mental sorting."}, "prompts": ["What emotion am I explaining instead of fully feeling", "What conversation would actually help my heart settle"]}, {"sign": "Cancer", "element": "Water", "modality": "Cardinal", "ruler": "Moon", "style": "Emotionally protective, sensitive, nurturing, and deeply responsive", "needs": "Needs safety, belonging, emotional recognition, and secure attachment", "bonds": "Shows care through nurturing, remembering, protecting, and creating emotional shelter", "growth": "Can become overly guarded, indirect, or pulled too strongly by old emotional tides", "body": "Chest, breasts, stomach, nourishment, and emotional tides", "focus": {"core": "Moon in Cancer feels deeply and often carries a strong memory field around emotion and family patterning.", "relationships": "In connection, this Moon bonds through care, emotional availability, and protective devotion.", "growth": "Growth comes from learning that safety does not always require retreat or defensiveness.", "creativity": "Creatively, this Moon flourishes through emotional storytelling, memory, care, and atmosphere.", "healing": "Healing comes through secure attachment, emotional honesty, nourishment, and allowing softness."}, "prompts": ["What helps me feel truly emotionally held instead of just protected", "What old feeling am I carrying that needs a gentler home"]}, {"sign": "Leo", "element": "Fire", "modality": "Fixed", "ruler": "Sun", "style": "Emotionally warm, expressive, proud, generous, and heart-led", "needs": "Needs recognition, heartfelt exchange, creative expression, and emotional loyalty", "bonds": "Shows care through warmth, celebration, play, devotion, and visible affection", "growth": "Can become dramatic, hurt by lack of acknowledgment, or identified with pride", "body": "Heart, spine, circulation, vitality, and radiant expression", "focus": {"core": "Moon in Leo wants to feel alive, seen, and emotionally engaged from the heart outward.", "relationships": "In relationships, this Moon bonds through warmth, loyalty, and meaningful appreciation.", "growth": "Growth comes from discovering self-worth that does not depend on applause.", "creativity": "Creatively, this Moon shines in performance, play, art, and bold self-expression.", "healing": "Healing comes through heart-centered truth, joy, and remembering that sensitivity is not weakness."}, "prompts": ["Where do I need to honor my heart without performing for validation", "What makes me feel warmly seen in a way that is genuine"]}, {"sign": "Virgo", "element": "Earth", "modality": "Mutable", "ruler": "Mercury", "style": "Emotionally observant, thoughtful, service-oriented, and discerning", "needs": "Needs order, usefulness, clarity, clean rhythms, and practical emotional repair", "bonds": "Shows care through helping, noticing details, improving things, and offering support", "growth": "Can become anxious, over-analytical, self-critical, or too focused on fixing", "body": "Digestion, intestines, daily rhythms, and nervous sensitivity", "focus": {"core": "Moon in Virgo often processes feelings through analysis, discernment, and practical observation.", "relationships": "In connection, this Moon may show love by helping, improving, or quietly attending to details.", "growth": "Growth comes from learning that not every emotion is a problem to solve.", "creativity": "Creatively, this Moon excels in craft, editing, refinement, and meaningful systems.", "healing": "Healing comes through gentleness, daily regulation, nervous system support, and reducing self-criticism."}, "prompts": ["What feeling am I trying to fix when it may simply need care", "Where would softness help more than more analysis"]}, {"sign": "Libra", "element": "Air", "modality": "Cardinal", "ruler": "Venus", "style": "Emotionally relational, balancing, thoughtful, and attuned to harmony", "needs": "Needs beauty, fairness, mutuality, and emotionally respectful exchange", "bonds": "Shows care through diplomacy, listening, cooperation, and creating peace", "growth": "Can delay direct feeling to preserve harmony or over-focus on the other side", "body": "Kidneys, lower back, balance, and relational equilibrium", "focus": {"core": "Moon in Libra often processes feelings by comparing, weighing, and seeking balance.", "relationships": "In relationships, this Moon is highly attuned to mutuality and emotional fairness.", "growth": "Growth comes from naming what is true even when it briefly disrupts harmony.", "creativity": "Creatively, this Moon thrives in beauty, design, aesthetics, and relational storytelling.", "healing": "Healing comes through restored balance, respectful dialogue, and beauty that calms the system."}, "prompts": ["Where am I keeping peace at the expense of emotional truth", "What would balance actually feel like in my body and relationships"]}, {"sign": "Scorpio", "element": "Water", "modality": "Fixed", "ruler": "Mars and Pluto", "style": "Emotionally intense, private, magnetic, perceptive, and all-or-nothing", "needs": "Needs trust, depth, emotional honesty, privacy, and transformative truth", "bonds": "Shows care through devotion, depth, protectiveness, and penetrating emotional presence", "growth": "Can become guarded, suspicious, controlling, or overwhelmed by intensity", "body": "Reproductive systems, elimination, deep reserves, and psychological undercurrents", "focus": {"core": "Moon in Scorpio feels deeply, privately, and often beneath the visible surface.", "relationships": "In relationships, this Moon seeks depth and can be fiercely loyal once trust is real.", "growth": "Growth comes from allowing vulnerability without making control the price of safety.", "creativity": "Creatively, this Moon thrives in depth, taboo, psychology, transformation, and layered symbolism.", "healing": "Healing comes through trust, honest release, emotional depth work, and learning to soften the grip."}, "prompts": ["What truth am I protecting so fiercely that I cannot breathe around it", "What would emotional honesty look like without total control"]}, {"sign": "Sagittarius", "element": "Fire", "modality": "Mutable", "ruler": "Jupiter", "style": "Emotionally wide-ranging, freedom-loving, future-oriented, and meaning-seeking", "needs": "Needs room, truth, growth, perspective, and emotional movement toward possibility", "bonds": "Shows care through encouragement, openness, humor, and shared horizons", "growth": "Can outrun deeper feeling, over-intellectualize meaning, or resist emotional confinement", "body": "Hips, thighs, movement, and expansion tendencies", "focus": {"core": "Moon in Sagittarius often feels through meaning, motion, and the search for a wider view.", "relationships": "In connection, this Moon needs honesty, freedom, and a sense that life is still opening.", "growth": "Growth comes from staying present with emotion instead of leaping too quickly to the lesson.", "creativity": "Creatively, this Moon thrives through teaching, storytelling, philosophy, humor, and exploration.", "healing": "Healing comes through movement, truth, perspective, and reconnecting with hope."}, "prompts": ["What feeling am I trying to outrun by jumping to the bigger picture too fast", "What truth would set me free without helping me avoid myself"]}, {"sign": "Capricorn", "element": "Earth", "modality": "Cardinal", "ruler": "Saturn", "style": "Emotionally contained, responsible, strategic, and deeply structured", "needs": "Needs competence, respect, steadiness, trust, and emotional maturity", "bonds": "Shows care through commitment, reliability, provision, and showing up over time", "growth": "Can become overly self-controlled, burdened, guarded, or hesitant to show need", "body": "Bones, knees, structure, depletion patterns, and endurance", "focus": {"core": "Moon in Capricorn often manages feeling through structure, restraint, responsibility, and timing.", "relationships": "In relationships, this Moon bonds through consistency, loyalty, and long-term proof.", "growth": "Growth comes from allowing tenderness and need without viewing them as weakness.", "creativity": "Creatively, this Moon thrives when there is form, discipline, craftsmanship, and purpose.", "healing": "Healing comes through rest, permission, emotional thawing, and releasing impossible self-demand."}, "prompts": ["What do I feel but rarely allow myself to openly need", "Where would softness make me stronger instead of less capable"]}, {"sign": "Aquarius", "element": "Air", "modality": "Fixed", "ruler": "Saturn and Uranus", "style": "Emotionally observant, independent, conceptual, and future-aware", "needs": "Needs freedom, perspective, authenticity, community, and room to be different", "bonds": "Shows care through insight, loyalty to ideals, friendship, and respecting individuality", "growth": "Can detach from feeling, intellectualize emotion, or over-protect independence", "body": "Circulation, ankles, electrical sensitivity, and system-level awareness", "focus": {"core": "Moon in Aquarius often processes feeling through observation, pattern recognition, and distance.", "relationships": "In relationships, this Moon values mutual freedom, truth, and authentic difference.", "growth": "Growth comes from allowing emotion to be embodied and not only understood.", "creativity": "Creatively, this Moon thrives through originality, vision, community ideas, and unconventional perspective.", "healing": "Healing comes through honest belonging, nervous system spaciousness, and reconnecting mind with feeling."}, "prompts": ["Where am I staying above the feeling instead of inside it", "What would emotional authenticity look like without losing my freedom"]}, {"sign": "Pisces", "element": "Water", "modality": "Mutable", "ruler": "Jupiter and Neptune", "style": "Emotionally porous, imaginative, intuitive, compassionate, and receptive", "needs": "Needs softness, spiritual connection, emotional safety, rest, and meaningful sensitivity", "bonds": "Shows care through empathy, imagination, tenderness, and subtle emotional attunement", "growth": "Can blur boundaries, absorb too much, drift, or become overwhelmed by feeling", "body": "Feet, lymphatic softness, sleep, dreams, and energetic permeability", "focus": {"core": "Moon in Pisces feels in a highly porous, symbolic, and intuitive way.", "relationships": "In relationships, this Moon bonds through empathy, sensitivity, and quiet emotional attunement.", "growth": "Growth comes from boundaries that protect sensitivity without hardening it.", "creativity": "Creatively, this Moon thrives in music, art, dreams, imagination, spirituality, and atmosphere.", "healing": "Healing comes through rest, spiritual practice, emotional boundaries, and safe softness."}, "prompts": ["What am I absorbing that is not fully mine", "What boundary would protect my sensitivity without shutting down my compassion"]}], "houses": [{"id": "1", "name": "1st house", "keywords": "identity body first impressions visible emotions selfhood presence", "focus": {"core": "The Moon in the 1st house shows feeling through the body, face, and immediate presence. Emotion becomes part of identity.", "relationships": "Others often feel your mood quickly. Relationship dynamics can mirror your emotional visibility.", "growth": "Growth comes from distinguishing identity from temporary mood states.", "healing": "Healing comes through embodiment, self-awareness, and honoring the body as emotional messenger."}, "extra": "This placement often makes feeling immediate and readable.", "prompt": "How does my body tell the truth before my mind explains it"}, {"id": "2", "name": "2nd house", "keywords": "security values resources money comfort stability embodiment", "focus": {"core": "The Moon in the 2nd house seeks safety through stability, values, comfort, and dependable rhythms.", "relationships": "Bonding often deepens through reliability, practical care, and shared values.", "growth": "Growth comes from separating true security from attachment to control or sameness.", "healing": "Healing comes through grounding, resource stewardship, and gentle embodiment."}, "extra": "This placement often links feelings with worth, comfort, and material steadiness.", "prompt": "What truly makes me feel emotionally resourced"}, {"id": "3", "name": "3rd house", "keywords": "communication thinking siblings local movement learning writing", "focus": {"core": "The Moon in the 3rd house processes through words, thought, conversation, and the immediate environment.", "relationships": "Bonding grows through talking, shared curiosity, and everyday connection.", "growth": "Growth comes from feeling without reducing everything to explanation.", "healing": "Healing comes through journaling, naming, listening, and nervous-system clarity."}, "extra": "This placement often makes the emotional life highly verbal or mentally active.", "prompt": "What do I need to say plainly so my feelings can move"}, {"id": "4", "name": "4th house", "keywords": "home roots family ancestry foundations private inner life", "focus": {"core": "The Moon in the 4th house is strongly tied to home, emotional roots, private life, and ancestral memory.", "relationships": "Bonding deepens through emotional shelter, trust, and private belonging.", "growth": "Growth comes from creating inner safety that is not only dependent on the past.", "healing": "Healing comes through home, rest, family pattern work, and emotional grounding."}, "extra": "This placement can make the inner world rich, deep, and foundational.", "prompt": "What helps me feel at home inside myself"}, {"id": "5", "name": "5th house", "keywords": "creativity play romance children joy pleasure self-expression", "focus": {"core": "The Moon in the 5th house expresses emotionally through creativity, pleasure, play, romance, and heartfelt expression.", "relationships": "Bonding grows through joy, affection, celebration, and emotional playfulness.", "growth": "Growth comes from creating from the heart without demanding constant validation.", "healing": "Healing comes through joy, expression, and permission to feel alive."}, "extra": "This placement often links feeling with creative and romantic expression.", "prompt": "What helps my feelings become more playful, expressive, and alive"}, {"id": "6", "name": "6th house", "keywords": "routine work service health duty habits regulation daily life", "focus": {"core": "The Moon in the 6th house ties emotion to routine, work rhythms, service, health, and daily regulation.", "relationships": "Bonding may show up through helping, service, usefulness, and daily presence.", "growth": "Growth comes from noticing when care becomes overfunctioning or emotional overwork.", "healing": "Healing comes through rhythm, practical support, health awareness, and nervous-system care."}, "extra": "This placement often makes daily life and emotional balance tightly connected.", "prompt": "Which daily rhythm most strongly affects my emotional state"}, {"id": "7", "name": "7th house", "keywords": "partnership relationships mirrors one-to-one union contracts", "focus": {"core": "The Moon in the 7th house learns about itself through close bonds, mirrors, and one-to-one exchanges.", "relationships": "Relationship life becomes a major emotional classroom. Partnership can strongly affect mood and regulation.", "growth": "Growth comes from balancing real connection with emotional self-definition.", "healing": "Healing comes through mutuality, honest relating, and clearer relational boundaries."}, "extra": "This placement can make the emotional life highly relational and reflective.", "prompt": "What do my close bonds reveal about my own emotional needs"}, {"id": "8", "name": "8th house", "keywords": "depth trust vulnerability shared resources transformation intimacy", "focus": {"core": "The Moon in the 8th house processes feeling through depth, trust, vulnerability, and transformation.", "relationships": "Bonding tends to run deep and can activate issues of power, loyalty, privacy, and emotional merging.", "growth": "Growth comes from allowing depth without making intensity the only path to truth.", "healing": "Healing comes through trust-building, release work, depth psychology, and honest vulnerability."}, "extra": "This placement often intensifies emotional undercurrents and privacy.", "prompt": "Where do I crave depth, and where do I fear being emotionally seen"}, {"id": "9", "name": "9th house", "keywords": "meaning philosophy travel belief teaching higher education wisdom", "focus": {"core": "The Moon in the 9th house seeks meaning through belief, perspective, teaching, exploration, and higher understanding.", "relationships": "Bonding grows through shared values, wide horizons, and honest philosophical exchange.", "growth": "Growth comes from staying present with feeling instead of escaping only into meaning.", "healing": "Healing comes through perspective, spiritual study, movement, and truth-seeking."}, "extra": "This placement often connects emotion with worldview and wider horizons.", "prompt": "What belief is shaping my emotional experience right now"}, {"id": "10", "name": "10th house", "keywords": "public life reputation career vocation visibility leadership", "focus": {"core": "The Moon in the 10th house becomes visible in vocation, public life, reputation, and emotional leadership.", "relationships": "Relationship themes can overlap with responsibility, visibility, and public role.", "growth": "Growth comes from separating emotional worth from status, output, or external recognition.", "healing": "Healing comes through sustainable ambition, emotional authority, and public authenticity."}, "extra": "This placement often makes the emotional life more visible to the world.", "prompt": "How is my emotional life shaping the role I play in public"}, {"id": "11", "name": "11th house", "keywords": "friends community groups future networks causes hopes", "focus": {"core": "The Moon in the 11th house connects emotionally through friendship, community, shared causes, and future-oriented belonging.", "relationships": "Bonding often happens through networks, ideals, collaboration, and emotional camaraderie.", "growth": "Growth comes from balancing group belonging with personal emotional specificity.", "healing": "Healing comes through chosen community, shared vision, and meaningful collective spaces."}, "extra": "This placement often links feeling to community and future-minded connection.", "prompt": "What kind of community actually supports my emotional truth"}, {"id": "12", "name": "12th house", "keywords": "privacy dreams solitude retreat spirituality hidden layers unconscious", "focus": {"core": "The Moon in the 12th house processes feeling through privacy, dreams, spirituality, solitude, and hidden layers.", "relationships": "Bonding may require more space, subtlety, gentleness, and psychic quiet.", "growth": "Growth comes from making the inner world conscious rather than only drifting in it.", "healing": "Healing comes through retreat, dreamwork, rest, spiritual care, and compassionate boundaries."}, "extra": "This placement often makes feeling subtle, deep, and inwardly processed.", "prompt": "What needs quiet, sleep, or spiritual space before it can be understood"}], "planner": {"reset": {"title": "Best fit for a reset", "ids": ["new", "waning-crescent"], "general": "Lead with the New Moon for fresh intention and use the Waning Crescent for closure, rest, and clearing emotional space.", "astrology": "This pairing supports endings before beginnings. Use Waning Crescent for surrender and New Moon for the first true seed.", "journaling": "Write what is ending, then write what wants to begin quietly.", "gardening": "Use this for clearing beds, planning, and preparing the next cycle."}, "brainstorm": {"title": "Best fit for brainstorming and gathering momentum", "ids": ["waxing-crescent", "new"], "general": "Waxing Crescent is ideal for building courage around a fresh idea. New Moon supports the first inward commitment.", "astrology": "This is the early-cycle zone where instinct becomes intention and intention begins to gather shape.", "journaling": "Brain-dump the ideas first, then circle the one that keeps returning.", "gardening": "Great for planning what you want to encourage into growth."}, "act": {"title": "Best fit for action and breakthrough", "ids": ["first-quarter", "waxing-crescent"], "general": "First Quarter is your push-through phase. Waxing Crescent helps you gather enough confidence to move.", "astrology": "Use First Quarter when the question is not whether, but how you are going to make it real.", "journaling": "Name the exact action you are avoiding and do the first piece of it.", "gardening": "Useful for active growth work and keeping momentum moving."}, "refine": {"title": "Best fit for refining and strengthening", "ids": ["waxing-gibbous", "first-quarter"], "general": "Waxing Gibbous helps you improve what is already underway. First Quarter gives the energy to act on your edits.", "astrology": "This is the phase family of strengthening, shaping, and preparing for visibility.", "journaling": "Ask what would make this clearer, stronger, cleaner, or more useful.", "gardening": "Think care, support, and strengthening rather than first planting."}, "celebrate": {"title": "Best fit for culmination and visibility", "ids": ["full", "waxing-gibbous"], "general": "Full Moon is peak visibility. Waxing Gibbous helps you prepare what you want others to see.", "astrology": "This is the point at which what has been building becomes emotionally and visibly undeniable.", "journaling": "What has reached fullness and what truth can no longer stay hidden.", "gardening": "Use this as a reflection point for what is visibly thriving."}, "teach": {"title": "Best fit for teaching, publishing, and sharing", "ids": ["waning-gibbous", "full"], "general": "Waning Gibbous supports distribution, interpretation, and teaching. Full Moon gives visibility and emotional presence.", "astrology": "This is the part of the cycle where meaning is harvested and passed onward.", "journaling": "What have you learned that is ready to be shared without overexplaining.", "gardening": "Think harvest, reflection, and what can be passed on."}, "release": {"title": "Best fit for release, pruning, and simplifying", "ids": ["third-quarter", "waning-crescent"], "general": "Third Quarter is strong for cutting away what is done. Waning Crescent supports softer closure and forgiveness.", "astrology": "This zone helps you loosen identity from what no longer fits.", "journaling": "What am I keeping only because I am used to it.", "gardening": "This is the half of the cycle often linked with reduction and below-ground emphasis."}, "rest": {"title": "Best fit for rest, dreamwork, and retreat", "ids": ["waning-crescent", "new"], "general": "Waning Crescent is the deepest closure and dream phase. New Moon supports quiet inward reset.", "astrology": "These phases are less about proving and more about listening.", "journaling": "What does my body know that my schedule has ignored.", "gardening": "Excellent for planning, clearing, and preparing rather than forcing visible action."}, "garden-above": {"title": "Best fit for above-ground planting themes", "ids": ["waxing-crescent", "first-quarter", "waxing-gibbous"], "general": "Use the waxing half when working with traditions that favor above-ground growth timing.", "astrology": "The waxing half symbolizes build-up, increase, and visible growth.", "journaling": "What in my life wants stronger upward growth and better support.", "gardening": "This is the classic waxing-half lane for many above-ground crops."}, "garden-below": {"title": "Best fit for below-ground planting themes", "ids": ["waning-gibbous", "third-quarter", "waning-crescent"], "general": "Use the waning half when working with traditions that favor below-ground or reduction-based timing.", "astrology": "The waning half symbolizes drawing inward, release, and rootward attention.", "journaling": "What in my life needs to deepen, root, or simplify.", "gardening": "This is the classic waning-half lane for many below-ground crops and reduction work."}}, "quiz": [{"q": "Which half of the cycle is waxing", "options": ["From Full Moon back to New Moon", "From New Moon toward Full Moon", "Only the two crescent phases", "Only the Full Moon night"], "answer": 1}, {"q": "Which phase is most associated with culmination and visibility", "options": ["New Moon", "Waxing Crescent", "Full Moon", "Waning Crescent"], "answer": 2}, {"q": "Which phase is strongest for pruning, decluttering, and release in this tool", "options": ["First Quarter", "Third Quarter", "Waxing Gibbous", "New Moon"], "answer": 1}, {"q": "What is a lunation", "options": ["A Moon sign only", "A Moonrise chart", "A full Moon cycle", "A lunar eclipse"], "answer": 2}, {"q": "Which tradition is commonly linked with many above-ground crops", "options": ["The waxing half of the Moon cycle", "Only the exact Full Moon moment", "Only the waning crescent", "No lunar phase at all"], "answer": 0}, {"q": "What is the balsamic Moon", "options": ["Another name for Full Moon", "Another name for First Quarter", "Another name for Waning Crescent", "Another name for Waxing Gibbous"], "answer": 2}, {"q": "About how long does the Moon spend in each zodiac sign", "options": ["About 12 hours", "About 2.5 days", "About one week", "About one month"], "answer": 1}, {"q": "What does it mean when the Moon is void of course", "options": ["It is eclipsed", "It makes no more major aspects before changing signs", "It is retrograde", "It is at its closest point to Earth"], "answer": 1}], "gloss": {"Lunation": "One full Moon cycle from New Moon to New Moon, about 29.5 days.", "Waxing": "The part of the cycle in which visible light is increasing from New Moon toward Full Moon.", "Waning": "The part of the cycle in which visible light is decreasing from Full Moon back toward New Moon.", "Crescent": "A slim curved Moon seen after the New Moon or before the next New Moon.", "Gibbous": "A Moon that is more than half lit but not yet full.", "First Quarter": "The Moon is about half illuminated and the cycle is in its action-building phase.", "Third Quarter": "The Moon is about half illuminated again, but this time the light is decreasing.", "Illumination": "The visible amount of the Moon that appears lit from Earth.", "Moonrise": "The time the Moon rises above the horizon. Different phases tend to rise at different parts of the day.", "Moonset": "The time the Moon sets below the horizon.", "Earthshine": "A soft glow on the darker part of a crescent Moon caused by sunlight reflected from Earth.", "Balsamic Moon": "Another name for the waning crescent phase, often linked with closure, retreat, and preparation for renewal.", "Syzygy": "A straight-line alignment of the Sun, Earth, and Moon, especially relevant around New and Full Moons.", "Progressed Moon": "A secondary progression technique astrologers use to track emotional development over time.", "Moon gardening": "A traditional timing approach that links planting rhythms with lunar phases and sometimes zodiac signs.", "Natal Moon phase": "The Moon phase active at the moment of birth, often used as a personality and life-rhythm teaching tool.", "Whole Sign houses": "A house system where each entire zodiac sign becomes one house. It is often favored for clean house topics and teaching clarity.", "Placidus houses": "A quadrant-based house system that can emphasize timing, location, and uneven house sizes. Many astrologers use it for psychological nuance.", "Equal houses": "A system that starts from the Ascendant degree and gives each house an equal 30 degrees.", "Cusp": "A house boundary. When a planet is near a cusp, some astrologers give attention to both adjacent houses.", "Intercepted sign": "A sign fully enclosed within a house so it does not appear on a house cusp in some systems.", "Quadrant house system": "A type of house system that divides space based on the angles and time structure of the chart, often producing unequal house sizes.", "Stable themes": "Interpretive factors that do not change when you switch house systems, such as Moon sign and Moon phase.", "House-system shift": "A change in a planet's house placement when different house systems are applied."}, "course": [{"title": "Welcome to the Moon", "body": "Over the next hour you'll move through twelve slides covering what the Moon is, how she moves, what she means in astrology, and how to work with her practically. Each slide ends with a short activity. Take your time. There's no quiz.", "activity": "<strong>Activity (2 min):<\/strong> Step outside or to a window. Look up. If you can see the Moon, note her shape. If you can't, note the time and feeling of the sky. Come back."}, {"title": "What the Moon Represents", "body": "In astrology, the Moon governs emotion, instinct, memory, the body, the mother principle, and the inner child. Where the Sun is who you're becoming, the Moon is who you already are underneath. She's your nervous system in symbolic form.", "activity": "<strong>Activity (3 min):<\/strong> Write one sentence finishing 'When I feel safe, I...' and one finishing 'When I feel unsafe, I...'. Those are Moon answers."}, {"title": "The 29.5-Day Cycle", "body": "The Moon completes a full cycle through her phases in about 29.5 days, from New Moon (dark, conjunct the Sun) to Full Moon (opposite the Sun) and back. She also moves through all twelve zodiac signs in that same window, spending roughly 2.5 days in each.", "activity": "<strong>Activity (4 min):<\/strong> Find today's Moon phase using the widget at the top of this page. Note it. Now think back, where were you two weeks ago? That was the opposite phase."}, {"title": "The Eight Phases, Closer Look", "body": "New, Waxing Crescent, First Quarter, Waxing Gibbous, Full, Waning Gibbous, Last Quarter, Waning Crescent. Each phase has its own emotional flavor: seeding, building, deciding, refining, peaking, sharing, releasing, resting. Living with the cycle teaches you to stop fighting your own rhythm.", "activity": "<strong>Activity (5 min):<\/strong> Scroll up to the eight-phase grid. Pick the phase that matches your current emotional state, not what the sky shows, but what you feel. Sit with the mismatch or the match."}, {"title": "Your Natal Moon Sign", "body": "Your Moon sign is the zodiac sign the Moon was passing through at the moment of your birth. It describes your emotional baseline, what calms you, what overwhelms you, how you bond, how you grieve. A Cancer Moon comforts through nurture. An Aquarius Moon comforts through space. Neither is better.", "activity": "<strong>Activity (5 min):<\/strong> If you know your Moon sign, look it up in the interpretation generator above. If you don't, use a free birth chart calculator with your birth date, time, and place."}, {"title": "Moon Through the Houses", "body": "Beyond the sign, the Moon also lives in a house, one of twelve life areas. The house tells you where your emotional life pours itself: home, work, love, friendship, the hidden. A Cancer Moon in the 10th is publicly nurturing. A Cancer Moon in the 12th is privately, almost secretly, nurturing.", "activity": "<strong>Activity (4 min):<\/strong> Scroll to the Moon-through-the-houses section. Read your house if you know it. Or read all twelve and notice which one feels most like you."}, {"title": "House Systems Matter", "body": "Different astrologers use different house systems. Placidus is most common in modern Western. Whole Sign is the oldest. Equal House is the cleanest. Koch is location-sensitive. The Moon's sign stays the same across systems, but her house can shift. Try your chart in two systems and see what feels true.", "activity": "<strong>Activity (4 min):<\/strong> Look at the house systems tabs above. Pick two. Read both descriptions. Which one's logic appeals to you more? That's a clue to how you think."}, {"title": "Aspects to the Moon", "body": "The Moon doesn't act alone. She's in conversation with every other planet through aspects, angles like conjunction, square, trine, opposition. Moon trine Venus feels like ease in love. Moon square Saturn feels like emotional weight. Aspects are the texture of the Moon's experience.", "activity": "<strong>Activity (4 min):<\/strong> Look at your chart (or imagine one). Pick any aspect to your Moon. Ask: does this feel like a friend or a teacher? Both are valid."}, {"title": "Lunar Returns and Progressions", "body": "Once a month, the transiting Moon returns to your natal Moon position, your Lunar Return. It's a small monthly emotional reset. Progressed Moon is slower: she moves through one sign about every 2.5 years, marking longer emotional chapters of your life.", "activity": "<strong>Activity (3 min):<\/strong> Think back 2-3 years. What was the emotional theme? That was likely your last progressed Moon sign change. Notice the shift."}, {"title": "Working with the Phases", "body": "Practical Moon work means matching action to phase. Plant intentions at the New Moon. Take first steps in the Waxing Crescent. Push through resistance at the First Quarter. Refine in Waxing Gibbous. Release at the Full Moon. Edit at the Last Quarter. Rest in the Waning Crescent. Repeat.", "activity": "<strong>Activity (5 min):<\/strong> Pick one intention. Write what you'd do for it at each of the eight phases. You now have a 29-day plan."}, {"title": "Moon Activities and Rituals", "body": "Rituals don't need to be elaborate. A bath, a journal entry, a tea, a walk. The point is presence, meeting the Moon where she is, and meeting yourself where you are. Scroll to the Moonday Activities section above for six small rituals you can try this cycle.", "activity": "<strong>Activity (5 min):<\/strong> Pick one ritual. Schedule it. Actually put it on your calendar. The Moon honors small kept promises."}, {"title": "Closing, Your Next Cycle", "body": "You've now covered what the Moon is, how she moves, what her phases mean, what your natal Moon shows, how houses and house systems shape her, and how to work with her in real life. The next New Moon is your next page. You don't need to be perfect with this, you just need to start noticing.", "activity": "<strong>Activity (5 min):<\/strong> Open the journal at the bottom of this page. Write one paragraph about what surprised you, what you want to track, and what you're letting go of. Save it. Come back next New Moon."}], "mansions": [["Al Sharatain", "Beginnings, journeys, planting seeds, bold first moves."], ["Al Butain", "Finding lost things, building foundations, harvest."], ["Al Thurayya (Pleiades)", "Alchemy, sailing, hunting, favorable for love and creation."], ["Al Dabaran", "Endings, destruction of enemies, separation. Use carefully."], ["Al Haq'ah", "Favors students, partnerships, building goodwill."], ["Al Han'ah", "Hunting, sieges, favors revenge and aggressive action."], ["Al Dhira", "Friendship, gain, traveling for profit, peaceful trade."], ["Al Nathrah", "Love, friendship, escape from imprisonment. Tender."], ["Al Tarf", "Discord, separation. Useful for retreating, not advancing."], ["Al Jabhah", "Strengthens buildings, love, alliances, royal favor."], ["Al Zubrah", "Profit through merchants and travel; freedom from captives."], ["Al Sarfah", "Harvests and plantings, sailing, healing the sick."], ["Al Awwa", "Benevolence, gain, traveling, marital harmony."], ["Al Simak", "Divorce, separation, destruction of houses, endings."], ["Al Ghafr", "Digging for what is hidden, research, friendship and reconciliation."], ["Al Zubana", "Trade and negotiation, freeing what is bound, fair agreements."], ["Al Iklil", "Improving fortune, building, strengthening love and loyalty."], ["Al Qalb", "Strengthening foundations; a guarded mansion where conflict needs care."], ["Al Shaulah", "Pursuit, focus and decisive action; hunting down a goal."], ["Al Na'aim", "Taming, training and discipline; good for steady journeys."], ["Al Baldah", "Harvest, construction and long journeys undertaken with care."], ["Sa'd al Dhabih", "Escape from what confines, healing and recovery."], ["Sa'd Bula", "Healing, marriage and mending relationships."], ["Sa'd al Su'ud", "Good fortune, union, celebration and successful efforts."], ["Sa'd al Akhbiyah", "Protection, sending messages and settling old scores fairly."], ["Al Fargh al Mukdim", "Love and union, the safety of travelers, mutual goodwill."], ["Al Fargh al Thani", "Growth in harvest and trade, healing the sick."], ["Batn al Hut", "Abundance, marriage, safe travel by water and gathering resources."]], "systems": {"placidus": "Placidus, The most common Western system. Time-based, divides the Moon's diurnal arc into unequal sections. Best in mid-latitudes; distorts near the poles. Emphasizes psychological timing of emotional events.", "whole": "Whole Sign, Hellenistic and Vedic origin. Each sign = one full house. Clear, ancient, and reads the Moon's house as 'where the whole sign of its placement lives.' Excellent for traditional and predictive work.", "equal": "Equal House, All houses are 30° wide, measured from the Ascendant. Stable across latitudes. The Moon's house here speaks to a cleaner, geometric view of life areas.", "koch": "Koch, A 20th-century time-based system focused on the birthplace's latitude. Popular for psychological astrology. The Moon in Koch often sharpens themes of personal becoming.", "porphyry": "Porphyry, Trisects the quadrants between angles. Simple, ancient, and one of the oldest quadrant systems. The Moon here reads with poetic, balanced clarity.", "regiomontanus": "Regiomontanus, Medieval, used heavily in horary astrology. Space-based via the celestial equator. The Moon in Regiomontanus is favored for question-asking and event timing.", "campanus": "Campanus, Space-based using the prime vertical. Geometric and visual. The Moon here speaks to embodied, spatial emotional experience.", "topocentric": "Topocentric (Polich-Page), Modern (1960s), nearly identical to Placidus but corrected for observer location. Loved by predictive astrologers for transit accuracy.", "alcabitius": "Alcabitius, A medieval quadrant system that trisects the diurnal and nocturnal semi-arcs of the Ascendant degree along the celestial equator. Standard in Arabic and later medieval astrology and still used by many traditional astrologers.", "apc": "APC (Ascendant Parallel Circle), Developed by Leopold Knappich. Trisects the semi-arcs of the circle parallel to the equator that passes through the Ascendant, so the quadrant houses are anchored to the Ascendant's own daily path.", "sunshine": "Sunshine (Makransky), Devised by Bob Makransky. Trisects the Sun's own diurnal and nocturnal arcs on the birth day, so the houses follow the Sun's path above and below the horizon. Opposite cusps are not always exactly 180° apart.", "horizontal": "Horizontal (Azimuthal), Uses the horizon as its base circle. The house circles run through the zenith and nadir at every 30° of azimuth, with the 1st cusp on the prime vertical (due east) and the 10th on the meridian. A direct picture of the sky around the birthplace.", "krusinski": "Krusinski-Pisa-Goelzer, Divides the great circle through the Ascendant and the zenith into twelve 30° sections, then carries each point to the ecliptic along hour circles. The 1st cusp is the Ascendant and the 10th is the Midheaven.", "meridian": "Meridian (Axial Rotation), Divides the celestial equator into twelve 30° sections measured from the RAMC and projects each to the ecliptic along hour circles. The 10th cusp is the Midheaven, but the 1st cusp is the equatorial Ascendant rather than the true Ascendant.", "morinus": "Morinus, Devised by Jean-Baptiste Morin. Divides the celestial equator into twelve 30° sections from the east point and projects them to the ecliptic at right angles to it. Neither the Ascendant nor the Midheaven is a cusp, so the angles fall inside houses.", "carter": "Carter Poli-Equatorial, From Charles Carter. Begins at the right ascension of the Ascendant and adds 30° steps along the celestial equator, projecting each to the ecliptic. The 1st cusp is the Ascendant, but the 10th cusp is usually not the Midheaven.", "sripati": "Sripati, A traditional Indian system built on Porphyry. The Porphyry cusps become house midpoints (bhava madhya) and each house begins halfway between two of them (bhava sandhi), so the Ascendant sits in the middle of the 1st house.", "pullensd": "Pullen Sinusoidal Delta, From Walter Pullen. A refinement of Porphyry: within each quadrant the middle house grows or shrinks twice as much as the two outer houses, so house sizes change smoothly around the chart.", "pullensr": "Pullen Sinusoidal Ratio, Also from Walter Pullen. House sizes change by a constant ratio from one house to the next, so the smallest house sits in the middle of the compressed quadrant and the largest in the middle of the expanded one.", "equalmc": "Equal from the Midheaven, Twelve 30° houses counted from the Midheaven as the 10th cusp. The Midheaven stays exact, and the Ascendant usually falls inside the 12th or 1st house.", "vehlow": "Vehlow Equal, Equal 30° houses with the Ascendant in the middle of the 1st house rather than on its cusp, as taught by Johannes Vehlow. Each cusp begins 15° before the matching Equal house cusp.", "natural": "Equal from 0° Aries (Natural Houses), Each sign is a house, starting with Aries as the 1st. It does not depend on birth time or place, so it is used to study the natural zodiac, where each sign pairs with its matching house."}, "resources": [{"title": "Time and Date Moon phases explainer", "type": "astronomy", "url": "https://www.timeanddate.com/astronomy/moon/phases.html", "desc": "Clear overview of the eight phases, illumination, and phase order."}, {"title": "Time and Date Moon phases calendar", "type": "astronomy", "url": "https://www.timeanddate.com/moon/phases/", "desc": "Calendar view of Moon phases by year."}, {"title": "Old Farmer's Almanac planting by the Moon", "type": "gardening", "url": "https://www.almanac.com/planting-by-the-moon", "desc": "Traditional planting-by-the-Moon overview."}, {"title": "Old Farmer's Almanac farming by the Moon", "type": "gardening", "url": "https://www.almanac.com/farming-moon", "desc": "A practical summary of waxing and waning planting traditions."}, {"title": "TheSkyLive Moon calendar 2026", "type": "astronomy", "url": "https://theskylive.com/moon-calendar?year=2026", "desc": "Year-long Moon calendar view."}, {"title": "Astrocal Moon phase personalities", "type": "study", "url": "https://www.astrocal.co.uk/the-moon/moon-phase-personalities/", "desc": "Moon phase personality inspiration and degree ranges."}, {"title": "Astro-Charts Moon phases", "type": "astrology", "url": "https://astro-charts.com/tools/moon-phases/", "desc": "Live Moon phase calendar with location support."}, {"title": "Astro-Charts birth chart", "type": "astrology", "url": "https://astro-charts.com/tools/new/birth-chart/", "desc": "Useful for exact natal Moon sign and full chart context."}, {"title": "OM Journal", "type": "study", "url": "https://om-journal.com/", "desc": "Included from your source list as an inspiration or journaling lane."}, {"title": "Astro-Seek progressed Moon calendar", "type": "calculator", "url": "https://horoscopes.astro-seek.com/the-progressed-moon-calendar-astrology-calculator", "desc": "Dates your progressed Moon changes sign and house."}, {"title": "Astro-Seek progressed lunation cycle", "type": "calculator", "url": "https://horoscopes.astro-seek.com/the-progressed-lunation-cycle-astrology-calculator", "desc": "Your progressed New and Full Moons across the 30 year cycle."}, {"title": "Lunarium progressions calculator", "type": "calculator", "url": "https://www.lunarium.co.uk/calculators/progress/", "desc": "Secondary progressions with interpretations."}], "signMood": {"Aries": "Quick, fiery, reactive emotion. You feel and act in the same breath.", "Taurus": "Slow, sensual, steady. Comfort, food, and touch regulate you.", "Gemini": "Curious, talkative emotion. You process by speaking it out.", "Cancer": "Deep tides, nurturing, protective. The Moon's home sign.", "Leo": "Warm, expressive, dramatic. Emotion wants an audience.", "Virgo": "Analytical, precise, sometimes anxious. You sort feelings like data.", "Libra": "Relational, balanced, mirrored. You feel through others.", "Scorpio": "Intense, transformative, all-or-nothing. Depth is non-negotiable.", "Sagittarius": "Restless, philosophical, freedom-loving. Emotion needs horizon.", "Capricorn": "Reserved, structured, slow to trust. You contain to function.", "Aquarius": "Detached, observational, future-leaning. Cool air over the water.", "Pisces": "Porous, dreamy, oceanic. You feel everyone's weather."}, "aspects": {"Moon conjunct Saturn": "Emotional restriction, early maturity, depth and resilience", "Moon square Mars": "Emotional reactivity, impulsive responses, tension release needed", "Moon opposite Sun": "Inner conflict between identity and emotional needs", "Moon trine Venus": "Emotional ease, relational harmony, artistic sensitivity", "Moon square Pluto": "Intense emotional transformation, power struggles, deep subconscious"}};
+  var SIGNS = ['Aries', 'Taurus', 'Gemini', 'Cancer', 'Leo', 'Virgo', 'Libra', 'Scorpio', 'Sagittarius', 'Capricorn', 'Aquarius', 'Pisces'];
+  var ORD = ['1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th', '9th', '10th', '11th', '12th'];
+  var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var SYS = [['P', 'Placidus', 'placidus', 0], ['K', 'Koch', 'koch', 0], ['T', 'Topocentric (Polich-Page)', 'topocentric', 0], ['B', 'Alcabitius', 'alcabitius', 0], ['Y', 'APC (Ascendant Parallel Circle)', 'apc', 0], ['I', 'Sunshine (Makransky)', 'sunshine', 0],
+    ['R', 'Regiomontanus', 'regiomontanus', 1], ['C', 'Campanus', 'campanus', 1], ['H', 'Horizontal (Azimuthal)', 'horizontal', 1], ['U', 'Krusinski-Pisa-Goelzer', 'krusinski', 1],
+    ['X', 'Meridian (Axial Rotation)', 'meridian', 2], ['M', 'Morinus', 'morinus', 2], ['F', 'Carter Poli-Equatorial', 'carter', 2],
+    ['O', 'Porphyry', 'porphyry', 3], ['S', 'Sripati', 'sripati', 3], ['L', 'Pullen Sinusoidal Delta', 'pullensd', 3], ['Q', 'Pullen Sinusoidal Ratio', 'pullensr', 3],
+    ['W', 'Whole Sign', 'whole', 4], ['E', 'Equal (from the Ascendant)', 'equal', 4], ['D', 'Equal from the Midheaven', 'equalmc', 4], ['V', 'Vehlow Equal', 'vehlow', 4], ['N', 'Equal from 0\u00b0 Aries (Natural Houses)', 'natural', 4]];
+  var SYSG = ['Time-based quadrant systems (semi-arcs)', 'Space-based quadrant systems', 'Equatorial systems', 'Ecliptic quadrant divisions', 'Equal and sign-based systems'];
+  var HKEY = 'aia_amc_hsys_v1';
+  /* House engine: 22 house systems, checked against Swiss Ephemeris to 0.001 degree */
+  var HSE = (function () {
+  var RAD = Math.PI / 180, DEG = 180 / Math.PI;
+  function n360(x) { x = x % 360; return x < 0 ? x + 360 : x; }
+  function sin(d) { return Math.sin(d * RAD); }
+  function cos(d) { return Math.cos(d * RAD); }
+  function tan(d) { return Math.tan(d * RAD); }
+  function atan(x) { return Math.atan(x) * DEG; }
+  function asin(x) { return Math.asin(x < -1 ? -1 : (x > 1 ? 1 : x)) * DEG; }
+  function acos(x) { return Math.acos(x < -1 ? -1 : (x > 1 ? 1 : x)) * DEG; }
+  function eclFromRA(ra, eps) { return n360(Math.atan2(sin(ra), cos(ra) * cos(eps)) * DEG); }
+  function raOfLon(lon, eps) { return n360(Math.atan2(sin(lon) * cos(eps), cos(lon)) * DEG); }
+  function declOf(lon, eps) { return asin(sin(eps) * sin(lon)); }
+  function adOf(lon, eps, phi) { return asin(tan(phi) * tan(declOf(lon, eps))); }
+  function cuspFromPole(oa, pole, eps) {
+    var h = oa - 90;
+    return n360(Math.atan2(cos(h), -(sin(h) * cos(eps) + tan(pole) * sin(eps))) * DEG);
+  }
+  function mcOf(ramc, eps) { return eclFromRA(ramc, eps); }
+  function ascOf(ramc, eps, phi) {
+    var a = cuspFromPole(ramc + 90, phi, eps);
+    if (sin(ramc - raOfLon(a, eps)) > 0) { a = n360(a + 180); }
+    return a;
+  }
+  /* vectors */
+  function v(ra, dec) { return [cos(dec) * cos(ra), cos(dec) * sin(ra), sin(dec)]; }
+  function cross(a, b) { return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; }
+  function dot(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+  function norm(a) { var l = Math.sqrt(dot(a, a)) || 1e-15; return [a[0] / l, a[1] / l, a[2] / l]; }
+  function lonOfVec(p, eps) {
+    var y = p[1] * cos(eps) + p[2] * sin(eps);
+    return n360(Math.atan2(y, p[0]) * DEG);
+  }
+  function raOfVec(p) { return n360(Math.atan2(p[1], p[0]) * DEG); }
+  /* ecliptic point on the great circle with normal n, on the side of ref */
+  function circleCusp(n, ref, eps) {
+    var K = [0, -sin(eps), cos(eps)], d = norm(cross(n, K));
+    if (dot(d, ref) < 0) { d = [-d[0], -d[1], -d[2]]; }
+    return lonOfVec(d, eps);
+  }
+  function opp(c) {
+    c[4] = n360(c[10] + 180); c[5] = n360(c[11] + 180); c[6] = n360(c[12] + 180);
+    c[7] = n360(c[1] + 180); c[8] = n360(c[2] + 180); c[9] = n360(c[3] + 180);
+    return c;
+  }
+  function quadSizes(c, asc, mc, f) {
+    /* f(q) returns the three house sizes of a quadrant of size q, first from its start */
+    var q1 = n360(asc - mc), s1 = f(q1), s2 = f(180 - q1);
+    c[10] = mc; c[11] = n360(mc + s1[0]); c[12] = n360(c[11] + s1[1]);
+    c[1] = asc; c[2] = n360(asc + s2[0]); c[3] = n360(c[2] + s2[1]);
+    return opp(c);
+  }
+  function apc(n, ph, e, az) {
+    ph = ph * RAD; e = e * RAD; az = az * RAD;
+    var kv = Math.atan(Math.tan(ph) * Math.tan(e) * Math.cos(az) / (1 + Math.tan(ph) * Math.tan(e) * Math.sin(az)));
+    var dasc, k, a, below = false;
+    if (Math.abs(ph * DEG) < 1e-7) { dasc = (90 - 1e-7) * RAD; if (ph < 0) { dasc = -dasc; } }
+    else { dasc = Math.atan(Math.sin(kv) / Math.tan(ph)); }
+    if (n < 8) { below = true; k = n - 1; } else { k = n - 13; }
+    if (below) { a = kv + az + Math.PI / 2 + k * (Math.PI / 2 - kv) / 3; }
+    else { a = kv + az + Math.PI / 2 + k * (Math.PI / 2 + kv) / 3; }
+    var r = Math.atan2(Math.tan(dasc) * Math.tan(ph) * Math.sin(az) + Math.sin(a),
+      Math.cos(e) * (Math.tan(dasc) * Math.tan(ph) * Math.cos(az) + Math.cos(a)) + Math.sin(e) * Math.tan(ph) * Math.sin(az - a));
+    return n360(r * DEG);
+  }
+
+  function houses(code, ramc, eps, phi, sunDec) {
+    var c = new Array(13), k, i, mc = mcOf(ramc, eps), asc = ascOf(ramc, eps, phi);
+    var Z = v(ramc, phi), E = v(ramc + 90, 0);
+    switch (code) {
+      case 'W': for (k = 1; k <= 12; k++) { c[k] = n360(Math.floor(asc / 30) * 30 + (k - 1) * 30); } return c;
+      case 'E': for (k = 1; k <= 12; k++) { c[k] = n360(asc + (k - 1) * 30); } return c;
+      case 'D': for (k = 1; k <= 12; k++) { c[k] = n360(mc + (k - 10) * 30); } return c;
+      case 'N': for (k = 1; k <= 12; k++) { c[k] = (k - 1) * 30; } return c;
+      case 'V': for (k = 1; k <= 12; k++) { c[k] = n360(asc - 15 + (k - 1) * 30); } return c;
+      case 'X': for (k = 1; k <= 12; k++) { c[k] = eclFromRA(ramc + 90 + (k - 1) * 30, eps); } return c;
+      case 'M': for (k = 1; k <= 12; k++) { var m = v(ramc + 90 + (k - 1) * 30, 0); c[k] = lonOfVec(m, eps); } return c;
+      case 'F': var ra1 = raOfLon(asc, eps); c[1] = asc; for (k = 2; k <= 12; k++) { c[k] = eclFromRA(ra1 + (k - 1) * 30, eps); } return c;
+      case 'O': return quadSizes(c, asc, mc, function (q) { return [q / 3, q / 3, q / 3]; });
+      case 'S':
+        var p = quadSizes(new Array(13), asc, mc, function (q) { return [q / 3, q / 3, q / 3]; });
+        for (k = 1; k <= 12; k++) { var pr = p[k === 1 ? 12 : k - 1]; c[k] = n360(pr + n360(p[k] - pr) / 2); }
+        return c;
+      case 'L': return quadSizes(c, asc, mc, function (q) {
+        var d = (q - 90) / 4;
+        if (q < 30) { return [q / 2, 0, q / 2]; }
+        return [30 + d, 30 + 2 * d, 30 + d];
+      });
+      case 'Q':
+        /* Pullen sinusoidal ratio: sizes a*r, a, a*r in the small quadrant and a*r^3, a*r^4, a*r^3 in the large one */
+        var qa = n360(asc - mc), small = qa <= 90 ? qa : 180 - qa, big = 180 - small, lo = 1, hi = 10, r = 1, f;
+        for (i = 0; i < 100; i++) { r = (lo + hi) / 2; f = r * r * r * (2 + r) / (2 * r + 1); if (f > big / small) { hi = r; } else { lo = r; } }
+        var a0 = small / (2 * r + 1), sm = [a0 * r, a0, a0 * r], bg = [a0 * r * r * r, a0 * r * r * r * r, a0 * r * r * r];
+        return quadSizes(c, asc, mc, function (q) { return Math.abs(q - small) < 1e-9 ? sm : bg; });
+      case 'Y':
+        for (k = 1; k <= 12; k++) { c[k] = apc(k, phi, eps, ramc); }
+        c[1] = asc; c[10] = mc; c[4] = n360(mc + 180); c[7] = n360(asc + 180);
+        return c;
+      case 'B':
+        var dek = asin(sin(asc) * sin(eps)), sda = acos(-tan(phi) * tan(dek)), sna = 180 - sda;
+        c[1] = asc; c[10] = mc;
+        c[11] = eclFromRA(ramc + sda / 3, eps); c[12] = eclFromRA(ramc + 2 * sda / 3, eps);
+        c[2] = eclFromRA(ramc + 180 - 2 * sna / 3, eps); c[3] = eclFromRA(ramc + 180 - sna / 3, eps);
+        return opp(c);
+      case 'U':
+        var A = v(raOfLon(asc, eps), declOf(asc, eps)), B = norm(Z);
+        for (k = 1; k <= 12; k++) {
+          var t = 30 * (1 - k), q = [A[0] * cos(t) + B[0] * sin(t), A[1] * cos(t) + B[1] * sin(t), A[2] * cos(t) + B[2] * sin(t)];
+          c[k] = eclFromRA(raOfVec(q), eps);
+        }
+        return c;
+      case 'H':
+        /* horizontal: Campanus geometry with horizon and equator exchanged */
+        var fi2 = phi > 0 ? 90 - phi : -90 - phi, th2 = n360(ramc + 180);
+        if (Math.abs(Math.abs(fi2) - 90) < 1e-9) { fi2 = fi2 < 0 ? -90 + 1e-9 : 90 - 1e-9; }
+        var hc = houses('C', th2, eps, fi2, 0);
+        hc[1] = cuspFromPole(th2 + 90, fi2, eps); hc[7] = n360(hc[1] + 180);
+        for (k = 1; k <= 12; k++) { c[k] = n360(hc[k] + 180); }
+        return c;
+      case 'I':
+        var dec = sunDec || 0, ad = asin(tan(phi) * tan(dec)), sd = 90 + ad, sn = 180 - sd;
+        var NP = [0, 0, 1], Nh2 = norm([NP[0] - Z[0] * Z[2], NP[1] - Z[1] * Z[2], NP[2] - Z[2] * Z[2]]);
+        var W = [-E[0], -E[1], -E[2]];
+        var cusp = function (H, side) { var P = v(ramc - H, dec); return circleCusp(cross(Nh2, P), side, eps); };
+        c[1] = asc; c[10] = mc; c[7] = n360(asc + 180); c[4] = n360(mc + 180);
+        c[11] = cusp(-sd / 3, E); c[12] = cusp(-2 * sd / 3, E); c[2] = cusp(-(sd + sn / 3), E); c[3] = cusp(-(sd + 2 * sn / 3), E);
+        c[9] = cusp(sd / 3, W); c[8] = cusp(2 * sd / 3, W); c[6] = cusp(sd + sn / 3, W); c[5] = cusp(sd + 2 * sn / 3, W);
+        return c;
+    }
+    /* time and space quadrant systems (same math as the site chart engine) */
+    var qd;
+    if (code === 'P') {
+      var placid = function (base, frac) {
+        var ra = ramc + base;
+        for (i = 0; i < 60; i++) {
+          var nra = ramc + base + frac * adOf(eclFromRA(ra, eps), eps, phi);
+          if (Math.abs(nra - ra) < 1e-10) { ra = nra; break; }
+          ra = nra;
+        }
+        return eclFromRA(ra, eps);
+      };
+      qd = [placid(30, 1 / 3), placid(60, 2 / 3), placid(120, 2 / 3), placid(150, 1 / 3)];
+    } else if (code === 'K') {
+      var ad3 = adOf(mc, eps, phi) / 3;
+      qd = [ascOf(ramc - 60 - 2 * ad3, eps, phi), ascOf(ramc - 30 - ad3, eps, phi), ascOf(ramc + 30 + ad3, eps, phi), ascOf(ramc + 60 + 2 * ad3, eps, phi)];
+    } else if (code === 'T') {
+      qd = [cuspFromPole(ramc + 30, atan(tan(phi) / 3), eps), cuspFromPole(ramc + 60, atan(tan(phi) * 2 / 3), eps),
+        cuspFromPole(ramc + 120, atan(tan(phi) * 2 / 3), eps), cuspFromPole(ramc + 150, atan(tan(phi) / 3), eps)];
+    } else if (code === 'R') {
+      var reg = function (dra) { return cuspFromPole(ramc + dra, atan(tan(phi) * sin(dra)), eps); };
+      qd = [reg(30), reg(60), reg(120), reg(150)];
+    } else if (code === 'C') {
+      var camp = function (dv) {
+        var dra = n360(Math.atan2(cos(dv) * cos(phi), sin(dv)) * DEG), ci = cos(dv) * sin(phi);
+        return cuspFromPole(ramc + dra, atan(ci / Math.sqrt(Math.max(1e-12, 1 - ci * ci))), eps);
+      };
+      qd = [camp(60), camp(30), camp(-30), camp(-60)];
+    } else { return null; }
+    c[1] = asc; c[10] = mc; c[11] = qd[0]; c[12] = qd[1]; c[2] = qd[2]; c[3] = qd[3];
+    return opp(c);
+  }
+  return { houses: houses, asc: ascOf, mc: mcOf };
+})();
+  var CITIES = [['Roseville, CA', 38.75, -121.29, 'America/Los_Angeles'], ['New York', 40.71, -74.01, 'America/New_York'], ['London', 51.51, -0.13, 'Europe/London']];
+  var BKEY = 'aia_apc_birth_v1', JKEY = 'aia_amc_journal_v1';
+  var ST = { place: null, results: [], slide: 0, phase: 0, today: false, last: null };
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function rich(s) { return esc(s).replace(/&lt;(\/?)(strong|em|b|i)&gt;/g, '<$1$2>'); }
+  function each(l, fn) { for (var i = 0; i < l.length; i++) { fn(l[i], i); } }
+  function qa(r, s) { return r.querySelectorAll(s); }
+  function store(k, v) { try { if (v === undefined) { return window.localStorage.getItem(k); } if (v === null) { window.localStorage.removeItem(k); return true; } window.localStorage.setItem(k, v); return true; } catch (e) { return null; } }
+  function n360(x) { return ((x % 360) + 360) % 360; }
+  function signOf(l) { return SIGNS[Math.floor(n360(l) / 30)]; }
+  function degOf(l) { var x = n360(l) % 30, d = Math.floor(x); return d + '°' + ('0' + Math.floor((x - d) * 60)).slice(-2) + "'"; }
+  function fit(root) {
+    var p = root, i;
+    for (i = 0; i < 12 && p; i++) {
+      var cn = String(p.className || '');
+      if (cn.indexOf('fe-block') > -1) { p.style.gridColumn = '1 / -1'; p.style.gridRow = '1 / -1'; p.style.height = 'auto'; }
+      if (cn.indexOf('fluid-engine') > -1) { p.style.gridTemplateRows = 'auto'; p.style.minHeight = '0'; }
+      if (cn.indexOf('page-section') > -1) { p.style.minHeight = '0'; p.style.height = 'auto'; p.style.paddingTop = '14px'; p.style.paddingBottom = '14px'; }
+      if (cn.indexOf('content-wrapper') > -1) { p.style.paddingTop = '0'; p.style.paddingBottom = '0'; }
+      p = p.parentElement;
+    }
+  }
+  function fmt(d, tz) {
+    try { return d.toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: tz || undefined, timeZoneName: 'short' }); } catch (e) { return MON[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getHours() + ':' + ('0' + d.getMinutes()).slice(-2); }
+  }
+  function fmtDay(d) { try { return d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' }); } catch (e) { return d.toDateString(); } }
+
+  /* ---------- ephemeris ---------- */
+  function A() { return window.Astronomy; }
+  function hasAstro() { return typeof window.Astronomy !== 'undefined' && window.Astronomy.GeoVector; }
+  function lonOf(body, date) {
+    var t = A().MakeTime(date), v = A().GeoVector(A().Body[body], t, true), e = A().RotateVector(A().Rotation_EQJ_ECT(t), v);
+    return n360(Math.atan2(e.y, e.x) * 180 / Math.PI);
+  }
+  function phaseIndex(elong) { return Math.floor(n360(elong + 22.5 - 22.5) / 45) % 8; }
+  function nextIngress(from) {
+    var s = signOf(lonOf('Moon', from)), t = from.getTime(), step = 3600000;
+    while (signOf(lonOf('Moon', new Date(t))) === s) { t += step; }
+    var lo = t - step, hi = t;
+    for (var k = 0; k < 16; k++) { var mid = (lo + hi) / 2; if (signOf(lonOf('Moon', new Date(mid))) === s) { lo = mid; } else { hi = mid; } }
+    return new Date(hi);
+  }
+  function lastAspectBefore(ingress) {
+    var bodies = ['Sun', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Pluto'], angles = [0, 60, 90, 120, 180];
+    var end = ingress.getTime(), start = end - 3 * 86400000, step = 1800000, best = null;
+    function off(ms, b, a) { var d = n360(lonOf('Moon', new Date(ms)) - lonOf(b, new Date(ms))); var x = d > 180 ? 360 - d : d; return x - a; }
+    each(bodies, function (b) {
+      each(angles, function (a) {
+        var prev = off(start, b, a);
+        for (var t = start + step; t <= end; t += step) {
+          var cur = off(t, b, a);
+          if ((prev <= 0 && cur > 0) || (prev >= 0 && cur < 0)) {
+            if (Math.abs(prev) < 5 && Math.abs(cur) < 5) {
+              var lo = t - step, hi = t, plo = prev;
+              for (var k = 0; k < 12; k++) { var mid = (lo + hi) / 2, dm = off(mid, b, a); if ((dm <= 0) === (plo <= 0)) { lo = mid; plo = dm; } else { hi = mid; } }
+              if (!best || hi > best.ms) { best = { ms: hi, body: b, angle: a }; }
+            }
+          }
+          prev = cur;
+        }
+      });
+    });
+    return best;
+  }
+  var ANAME = { 0: 'conjunction', 60: 'sextile', 90: 'square', 120: 'trine', 180: 'opposition' };
+
+  function disc(elong) {
+    var k = (1 - Math.cos(elong * Math.PI / 180)) / 2, r = 46, waxing = n360(elong) < 180;
+    var x = r * Math.abs(1 - 2 * k), sweepOuter = waxing ? 1 : 0, sweepInner = (k < 0.5) === waxing ? 0 : 1;
+    var path = 'M50 ' + (50 - r) + ' A' + r + ' ' + r + ' 0 0 ' + sweepOuter + ' 50 ' + (50 + r) + ' A' + x.toFixed(2) + ' ' + r + ' 0 0 ' + sweepInner + ' 50 ' + (50 - r) + 'Z';
+    return '<circle cx="50" cy="50" r="46" fill="#16302A"/><path d="' + path + '" fill="#F4EFE4"/><circle cx="50" cy="50" r="46" fill="none" stroke="#C9BFA8"/>';
+  }
+
+  /* ---------- Today ---------- */
+  function today() {
+    if (!hasAstro()) { setTimeout(today, 500); return; }
+    if (ST.today) { return; } ST.today = true;
+    var now = new Date(), ml = lonOf('Moon', now), sl = lonOf('Sun', now), el = n360(ml - sl), pi = phaseIndex(el), ph = D.phases[pi];
+    var illum = A().Illumination(A().Body.Moon, now).phase_fraction;
+    $('amc-disc').innerHTML = disc(el);
+    $('amc-now').innerHTML = '<div class="amc-big">' + esc(ph.name) + '</div><p>The Moon is at <b>' + degOf(ml) + ' ' + signOf(ml) + '</b>, ' + Math.round(illum * 100) + '% illuminated, ' + Math.round(el) + '° from the Sun.</p><p class="amc-muted">' + esc(D.signMood[signOf(ml)] || '') + '</p>';
+    var ing = nextIngress(now), la = lastAspectBefore(ing), voc = la && now.getTime() >= la.ms;
+    var vh = '<h4>Void of course</h4>';
+    if (la) { vh += voc ? '<p><b>The Moon is void of course now.</b> Its last major aspect was a ' + ANAME[la.angle] + ' to ' + la.body + ' at ' + fmt(new Date(la.ms)) + '. It enters ' + signOf(lonOf('Moon', new Date(ing.getTime() + 60000))) + ' at ' + fmt(ing) + '.</p>' : '<p>The Moon is not void of course. Its next void period begins ' + fmt(new Date(la.ms)) + ' after a ' + ANAME[la.angle] + ' to ' + la.body + ', and lasts until it enters ' + signOf(lonOf('Moon', new Date(ing.getTime() + 60000))) + ' at ' + fmt(ing) + '.</p>'; }
+    vh += '<p class="amc-muted">During a void of course Moon, traditional practice is to avoid launching new ventures and to favor routine work, rest and reflection. Times are in your browser\'s time zone.</p>';
+    $('amc-voc').innerHTML = vh;
+    var mi = Math.floor(ml / (360 / 28)), m = D.mansions[mi];
+    $('amc-mansion').innerHTML = '<h4>Lunar mansion ' + (mi + 1) + ': ' + esc(m[0]) + '</h4><p>' + esc(m[1]) + '</p><p class="amc-muted">Tropical mansions of 12°51\' each, counted from 0° Aries, in the tradition of Agrippa and the Picatrix.</p>';
+    var q = A().SearchMoonQuarter(now), h = '<table><tr><th>Phase</th><th>Date and time</th><th>Sign</th></tr>', QN = ['New Moon', 'First Quarter', 'Full Moon', 'Last Quarter'];
+    for (var i = 0; i < 8; i++) { var dt = q.time.date; h += '<tr><td><b>' + QN[q.quarter] + '</b></td><td>' + fmt(dt) + '</td><td>' + degOf(lonOf('Moon', dt)) + ' ' + signOf(lonOf('Moon', dt)) + '</td></tr>'; q = A().NextMoonQuarter(q); }
+    $('amc-next').innerHTML = h + '</table>';
+    var rh = '<table><tr><th>Place</th><th>Moonrise</th><th>Moonset</th></tr>', start = new Date(); start.setHours(0, 0, 0, 0);
+    each(CITIES, function (c) {
+      var ob = new (A().Observer)(c[1], c[2], 0), r = null, s = null;
+      try { r = A().SearchRiseSet(A().Body.Moon, ob, +1, start, 1.2); s = A().SearchRiseSet(A().Body.Moon, ob, -1, start, 1.2); } catch (e) {}
+      rh += '<tr><td>' + c[0] + '</td><td>' + (r ? fmt(r.date, c[3]) : 'None') + '</td><td>' + (s ? fmt(s.date, c[3]) : 'None') + '</td></tr>';
+    });
+    $('amc-rise').innerHTML = rh + '</table>';
+    $('amc-phase-today').innerHTML = '<h4>Working with the ' + esc(ph.name) + '</h4><p>' + esc(ph.practical) + '</p><ul>' + ph.activities.map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('') + '</ul>';
+    $('amc-j-sky').innerHTML = 'Today: ' + esc(ph.name) + ', Moon in ' + signOf(ml) + '.';
+    ST.sky = { phase: ph.name, sign: signOf(ml) };
+  }
+
+  /* ---------- Your Moon ---------- */
+  function tzList() { var l = []; try { if (Intl.supportedValuesOf) { l = Intl.supportedValuesOf('timeZone'); } } catch (e) {} if (!l.length) { l = ['America/Los_Angeles', 'America/Denver', 'America/Chicago', 'America/New_York', 'Pacific/Honolulu', 'Europe/London', 'Europe/Paris', 'Asia/Tokyo', 'Australia/Sydney', 'UTC']; } return l; }
+  function lookup(v) {
+    var x = new XMLHttpRequest();
+    x.open('GET', 'https://geocoding-api.open-meteo.com/v1/search?count=6&language=en&format=json&name=' + encodeURIComponent(v));
+    x.onload = function () { var r = [], h = ''; try { r = JSON.parse(x.responseText).results || []; } catch (e) { r = []; } ST.results = r; each(r, function (p, i) { h += '<button type="button" class="amc-place" data-pi="' + i + '">' + esc(p.name) + '<span>' + esc((p.admin1 ? p.admin1 + ', ' : '') + (p.country || '')) + '</span></button>'; }); $('amc-places').innerHTML = h || '<p class="amc-muted">No match found.</p>'; };
+    x.onerror = function () { $('amc-places').innerHTML = '<p class="amc-muted">Place search is unavailable right now.</p>'; };
+    x.send();
+  }
+  function setPlace(p) { ST.place = p; if (p.tz) { $('amc-tz').value = p.tz; } $('amc-placemsg').innerHTML = 'Using ' + esc(p.label) + ' (' + (+p.lat).toFixed(2) + ', ' + (+p.lon).toFixed(2) + ').'; }
+  function housePos(lon, c) {
+    if (!c) { return 0; }
+    for (var k = 1; k <= 12; k++) { var a = c[k], b = c[k === 12 ? 1 : k + 1], span = n360(b - a), into = n360(lon - a); if (span === 0) { span = 30; } if (into < span) { return k; } }
+    return 0;
+  }
+  function hsysCode() { var el = $('amc-hsys'); return (el && el.value) || 'P'; }
+  function chart(code) {
+    return window.aiaLocalChart({ date: $('amc-date').value, time: $('amc-time').value || '12:00', timezone: $('amc-tz').value, latitude: ST.place.lat, longitude: ST.place.lon, house_system: code });
+  }
+  function readMoon(save) {
+    if (!$('amc-date').value) { return 'Please enter a birth date.'; }
+    if (!ST.place) { return 'Please choose a birth place from the list.'; }
+    if (typeof window.aiaLocalChart !== 'function') { return 'The chart engine is still loading. Please try again in a moment.'; }
+    var base, sys = [];
+    try { base = chart('P'); } catch (e) { return 'Something went wrong with that birth data.'; }
+    var moon = null, sun = null; each(base.bodies, function (b) { if (b.name === 'Moon') { moon = b; } if (b.name === 'Sun') { sun = b; } });
+    var ang = base.angles || {}, ramc = +ang.armc, eps = +ang.obliquity, lat = +ST.place.lat, RD = Math.PI / 180;
+    var sdec = Math.asin(Math.sin((sun.latitude || 0) * RD) * Math.cos(eps * RD) + Math.cos((sun.latitude || 0) * RD) * Math.sin(eps * RD) * Math.sin(sun.longitude * RD)) / RD;
+    var polar = Math.abs(lat) > 90 - eps;
+    each(SYS, function (s) {
+      var h = 0;
+      try {
+        if (isFinite(ramc) && isFinite(eps) && !(polar && /[PKBI]/.test(s[0]))) { h = housePos(moon.longitude, HSE.houses(s[0], ramc, eps, lat, sdec)); }
+        else if (!polar && 'PWEKORCT'.indexOf(s[0]) > -1) { each(chart(s[0]).bodies, function (b) { if (b.name === 'Moon') { h = b.house; } }); }
+      } catch (e) { h = 0; }
+      sys.push([s[1], h, s[2], s[0], s[3]]);
+    });
+    var asp = []; each(base.aspects || [], function (a) { if ((a.body_a === 'Moon' || a.body_b === 'Moon') && /^(Conjunction|Sextile|Square|Trine|Opposition)$/.test(a.aspect)) { asp.push([a.body_a === 'Moon' ? a.body_b : a.body_a, a.aspect, a.orb]); } });
+    ST.last = { lon: moon.longitude, elong: n360(moon.longitude - sun.longitude), house: moon.house, sys: sys, asp: asp, noTime: !$('amc-time').value };
+    if (save) { store(BKEY, JSON.stringify({ date: $('amc-date').value, time: $('amc-time').value, tz: $('amc-tz').value, place: ST.place })); }
+    return '';
+  }
+  function renderMoon() {
+    var r = ST.last, lens = $('amc-lens').value, sign = signOf(r.lon), S = null, pi = phaseIndex(r.elong), P = D.phases[pi], code = hsysCode(), hn = 0, hl = 'Placidus';
+    each(r.sys, function (s) { if (s[3] === code && s[1]) { hn = s[1]; hl = s[0]; } });
+    if (!hn) { each(r.sys, function (s) { if (!hn && s[1] && (s[3] === 'P' || s[3] === 'O')) { hn = s[1]; hl = s[0]; } }); }
+    if (!hn) { hn = r.house; }
+    var H = D.houses[hn - 1];
+    each(D.signs, function (s) { if (s.sign === sign) { S = s; } });
+    var h = '<div class="amc-card"><span class="amc-tag">Your Moon</span><h3>Moon in ' + sign + ' ' + degOf(r.lon) + (r.noTime ? '' : ', ' + ORD[hn - 1] + ' house (' + esc(hl) + ')') + '</h3>';
+    h += '<p><span class="amc-pill">' + esc(S.element) + '</span><span class="amc-pill">' + esc(S.modality) + '</span><span class="amc-pill">Ruler ' + esc(S.ruler) + '</span></p>';
+    h += '<p>' + esc(S.focus[lens] || S.focus.core) + '</p><p><b>Emotional style:</b> ' + esc(S.style) + '.</p><p><b>Needs:</b> ' + esc(S.needs) + '.</p><p><b>How it shows care:</b> ' + esc(S.bonds) + '.</p><p><b>Growth edge:</b> ' + esc(S.growth) + '.</p><p><b>Body:</b> ' + esc(S.body) + '.</p></div>';
+    if (!r.noTime && H) { h += '<div class="amc-card amc-v"><span class="amc-tag">Moon in the ' + esc(H.name) + '</span><p>' + esc(H.focus[lens] || H.focus.core) + '</p>' + (H.extra ? '<p>' + esc(H.extra) + '</p>' : '') + '</div>'; }
+    h += '<div class="amc-card"><span class="amc-tag">Your natal Moon phase</span><h4>' + esc(P.name) + ' (' + Math.round(r.elong) + '° from the Sun)</h4><p>' + esc(P.focus[lens] || P.focus.core) + '</p><p>' + esc(P.personality) + '</p></div>';
+    if (!r.noTime) {
+      h += '<div class="amc-card"><span class="amc-tag">Your Moon in ' + r.sys.length + ' house systems</span><table><tr><th>System</th><th>House</th></tr>';
+      var set = {}, grp = -1; each(r.sys, function (s) { if (s[4] !== grp) { grp = s[4]; h += '<tr><th colspan="2">' + esc(SYSG[grp]) + '</th></tr>'; } if (s[1]) { set[s[1]] = 1; } h += '<tr' + (s[3] === code ? ' class="amc-hsel"' : '') + '><td>' + esc(s[0]) + '</td><td>' + (s[1] ? ORD[s[1] - 1] : 'Not defined at this latitude') + '</td></tr>'; });
+      var n = 0; for (var k in set) { if (set.hasOwnProperty(k)) { n++; } }
+      h += '</table><p>' + (n === 1 ? 'Every system agrees, so the house story is stable.' : 'Your Moon changes house depending on the system, so read both houses as part of the story: the sign stays the same, while the life area shifts.') + '</p></div>';
+    } else { h += '<p class="amc-muted">No birth time entered, so houses are not shown. The Moon moves about 13 degrees a day, so without a time the sign may also be uncertain near a sign boundary.</p>'; }
+    if (r.asp.length) { h += '<div class="amc-card amc-v"><span class="amc-tag">Major aspects to your Moon</span><ul>'; each(r.asp, function (a) { var key = 'Moon ' + a[1].toLowerCase() + ' ' + a[0]; h += '<li><b>' + esc(key) + '</b> (orb ' + (+a[2]).toFixed(1) + '°)' + (D.aspects[key] ? ': ' + esc(D.aspects[key]) + '.' : '') + '</li>'; }); h += '</ul></div>'; }
+    h += '<div class="amc-card"><span class="amc-tag">Journaling prompts</span><ul><li>' + esc(P.prompt) + '?</li>' + (H && !r.noTime ? '<li>' + esc(H.prompt) + (/[?.]$/.test(H.prompt) ? '' : '?') + '</li>' : '') + '<li>' + esc(P.journal) + '?</li></ul></div>';
+    $('amc-out').innerHTML = h;
+  }
+  function goMoon() { var e = readMoon(true); if (e) { $('amc-out').innerHTML = '<p class="amc-muted">' + esc(e) + '</p>'; return; } renderMoon(); }
+  function printOut() {
+    var f = document.createElement('iframe'); f.style.position = 'fixed'; f.style.width = '0'; f.style.height = '0'; f.style.border = '0'; document.body.appendChild(f);
+    var d = f.contentWindow.document; d.open();
+    d.write('<!DOCTYPE html><html><head><title>Moon report</title><style>body{font-family:Georgia,serif;color:#16302A;margin:16mm;font-size:12pt;line-height:1.45}table{border-collapse:collapse;width:100%}th,td{border:1px solid #999;padding:4pt 6pt;text-align:left}.amc-card{border:1px solid #ccc;padding:8pt 10pt;margin:0 0 8pt}.amc-tag{font-size:9pt;color:#4E3F7A}.amc-pill{border:1px solid #999;border-radius:9pt;padding:0 6pt;margin-right:4pt}</style></head><body><h2>Lunar Station: my Moon</h2>' + $('amc-out').innerHTML + '<p style="font-size:9pt">Adventures in Astrology LLC</p></body></html>');
+    d.close(); setTimeout(function () { try { f.contentWindow.print(); } catch (e) {} setTimeout(function () { if (f.parentNode) { f.parentNode.removeChild(f); } }, 4000); }, 500);
+  }
+
+  /* ---------- Phases ---------- */
+  function phaseShow(i) {
+    ST.phase = i; var p = D.phases[i];
+    each(qa($('amc-phase-btns'), 'button'), function (b, j) { b.setAttribute('aria-selected', j === i ? 'true' : 'false'); });
+    var h = '<div class="amc-card"><div class="amc-moon"><svg class="amc-disc" viewBox="0 0 100 100" aria-hidden="true">' + disc(i * 45 + 22.5) + '</svg><div><h3>' + esc(p.name) + '</h3><p class="amc-muted">' + esc(p.essence) + '</p></div></div>';
+    h += '<p><b>In the sky:</b> ' + esc(p.degree) + '. ' + esc(p.illum) + '. ' + esc(p.riseSet) + '.</p><p><b>In astrology:</b> ' + esc(p.astro) + '. This phase brings ' + esc(p.effect) + '</p><p><b>In practice:</b> ' + esc(p.practical) + '.</p><p><b>Gardening:</b> ' + esc(p.garden) + '</p><h4>Activities</h4><ul>' + p.activities.map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('') + '</ul><p><b>Journal:</b> ' + esc(p.journal) + '?</p><p><b>Born under this phase:</b> ' + esc(p.personality) + '</p></div>';
+    $('amc-phase-card').innerHTML = h;
+  }
+  function cycRead() { try { var c = JSON.parse(window.localStorage.getItem('aia-cycle-cal-v1') || 'null'); return (c && c.days) ? c : null; } catch (e) { return null; } }
+  function cycKey(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  var CYPH = { menstrual: 'menstrual', follicular: 'follicular', ovulation: 'ovulation', luteal: 'luteal', pms: 'premenstrual' };
+  function cycToday(c) { var x = c && c.days[cycKey(new Date())]; if (!x || !x.cd) { return ''; } return (x.e ? 'about ' : '') + 'cycle day ' + x.cd + (CYPH[x.ph] ? ', ' + CYPH[x.ph] + ' phase' : ''); }
+  function cycMoon(k) { var p = k.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2], 12), ml = lonOf('Moon', d); return D.phases[phaseIndex(n360(ml - lonOf('Sun', d)))].name + ', Moon in ' + signOf(ml); }
+  function cycHTML() {
+    var c = cycRead(), h = '<div class="amc-card"><h4>Your cycle and the Moon</h4>';
+    if (!c) { return h + '<p>If you track your period in <a href="/adventures-in-your-cycle">Adventures in Your Cycle</a>, your next expected period, premenstrual days and estimated ovulation show here with the Moon phase for each, so you can plan around both.</p></div>'; }
+    var t = new Date(), i, k, x, prev = null, out = [], seen = {};
+    for (i = 0; i <= 45; i++) {
+      k = cycKey(new Date(t.getFullYear(), t.getMonth(), t.getDate() + i, 12)); x = c.days[k];
+      var lab = x ? ((x.p && !x.f) ? 'Expected period' : (x.ph === 'pms' ? 'Premenstrual days begin' : (x.ph === 'ovulation' ? 'Estimated ovulation' : ''))) : '';
+      if (lab && lab !== prev && !seen[lab]) { seen[lab] = 1; out.push([k, lab]); }
+      prev = lab;
+    }
+    var td = cycToday(c);
+    if (td) { h += '<p>Today: <b>' + esc(td) + '</b>.</p>'; }
+    if (out.length) { h += '<ul>'; each(out, function (o) { var p = o[0].split('-'); h += '<li><b>' + esc(o[1]) + '</b>: ' + esc(fmtDay(new Date(+p[0], +p[1] - 1, +p[2], 12))) + ' (' + esc(cycMoon(o[0])) + ')</li>'; }); h += '</ul>'; }
+    else { h += '<p class="amc-muted">Log a period start in Adventures in Your Cycle to see the coming dates here.</p>'; }
+    return h + '<p class="amc-muted">Estimates from your own log. <a href="/adventures-in-your-cycle">Open the tracker</a></p></div>';
+  }
+  function planShow() { var p = D.planner[$('amc-plan').value]; var names = []; each(D.phases, function (x) { if (p.ids.indexOf(x.id) > -1) { names.push(x.name); } }); $('amc-plan-out').innerHTML = '<h4>' + esc(p.title) + '</h4><p><span class="amc-pill">' + esc(names.join(' and ')) + '</span></p><p>' + esc(p.general) + '</p><p><b>Astrology:</b> ' + esc(p.astrology) + '</p>' + (p.journaling ? '<p><b>Journaling:</b> ' + esc(p.journaling) + '</p>' : '') + cycHTML(); }
+
+  /* ---------- Learn ---------- */
+  function slide() { var s = D.course[ST.slide]; $('amc-slide').innerHTML = '<span class="amc-tag">Slide ' + (ST.slide + 1) + ' of ' + D.course.length + '</span><h3>' + esc(s.title) + '</h3><p>' + rich(s.body) + '</p>' + (s.activity ? '<p class="amc-card amc-v" style="margin-top:10px">' + rich(s.activity) + '</p>' : ''); $('amc-count').innerHTML = (ST.slide + 1) + ' of ' + D.course.length; }
+  function learnInit() {
+    var h = '<div class="amc-grid4">'; each(D.houses, function (x) { h += '<div class="amc-card"><h4>Moon in the ' + esc(x.name) + '</h4><p>' + esc(x.focus.core) + '</p><p class="amc-muted">' + esc(x.prompt) + '</p></div>'; }); $('amc-l-houses').innerHTML = h + '</div>';
+    h = '<p>The Moon\'s sign never changes between house systems, but its house can. This station calculates the Moon\'s house in all ' + SYS.length + ' systems below, grouped by how each one divides the chart.</p>'; var lg = -1; each(SYS, function (s) { if (s[3] !== lg) { lg = s[3]; h += '<h4>' + esc(SYSG[lg]) + '</h4>'; } if (D.systems[s[2]]) { h += '<div class="amc-card"><p>' + esc(D.systems[s[2]]) + '</p></div>'; } }); $('amc-l-systems').innerHTML = h;
+    h = '<p>The 28 lunar mansions divide the zodiac into the Moon\'s daily stations, each about 12°51\'. The Today tab shows the current one.</p><table><tr><th>#</th><th>Mansion</th><th>Span</th><th>Traditional use</th></tr>';
+    each(D.mansions, function (m, i) { var a = i * 360 / 28; h += '<tr><td>' + (i + 1) + '</td><td>' + esc(m[0]) + '</td><td>' + degOf(a) + ' ' + signOf(a) + '</td><td>' + esc(m[1]) + '</td></tr>'; }); $('amc-l-mansions').innerHTML = h + '</table>';
+    h = ''; var keys = []; for (var k in D.gloss) { if (D.gloss.hasOwnProperty(k)) { keys.push(k); } } keys.sort(); each(keys, function (k) { h += '<p><b>' + esc(k) + ':</b> ' + esc(D.gloss[k]) + '</p>'; }); $('amc-l-gloss').innerHTML = h;
+    h = ''; each(D.quiz, function (q, i) { h += '<div class="amc-q" data-qi="' + i + '"><b>' + (i + 1) + '. ' + esc(q.q) + '?</b>'; each(q.options, function (o, j) { h += '<label><input type="radio" name="amcq' + i + '" value="' + j + '"> ' + esc(o) + '</label>'; }); h += '<span class="amc-qr"></span></div>'; }); $('amc-quiz').innerHTML = h;
+    h = '<div class="amc-grid4">'; each(D.resources, function (r) { h += '<div class="amc-card"><span class="amc-tag">' + esc(r.type) + '</span><h4><a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(r.title) + '</a></h4><p>' + esc(r.desc) + '</p></div>'; }); $('amc-l-res').innerHTML = h + '</div>';
+    slide();
+  }
+  function grade() { var n = 0; each(D.quiz, function (q, i) { var p = $('amc-quiz').querySelector('input[name="amcq' + i + '"]:checked'), o = $('amc-quiz').querySelector('[data-qi="' + i + '"] .amc-qr'); if (p && +p.value === q.answer) { n++; o.className = 'amc-qr amc-ok'; o.innerHTML = ' Correct.'; } else { o.className = 'amc-qr amc-no'; o.innerHTML = ' Answer: ' + esc(q.options[q.answer]) + '.'; } }); $('amc-qscore').innerHTML = n + ' of ' + D.quiz.length + ' correct'; }
+
+  /* ---------- Journal ---------- */
+  function jLoad() { try { return JSON.parse(store(JKEY) || '[]') || []; } catch (e) { return []; } }
+  function jList() { var l = jLoad(), h = ''; if (!l.length) { h = '<p class="amc-muted">No entries yet.</p>'; } each(l.slice().reverse(), function (e) { h += '<div class="amc-card"><span class="amc-tag">' + esc(e.date) + '</span><span class="amc-tag">' + esc(e.sky || '') + '</span>' + (e.cyc ? '<span class="amc-tag">' + esc(e.cyc) + '</span>' : '') + (e.feel ? '<p><b>Feeling:</b> ' + esc(e.feel) + '</p>' : '') + (e.int ? '<p><b>Intending:</b> ' + esc(e.int) + '</p>' : '') + (e.rel ? '<p><b>Releasing:</b> ' + esc(e.rel) + '</p>' : '') + (e.grat ? '<p><b>Gratitude:</b> ' + esc(e.grat) + '</p>' : '') + '</div>'; }); $('amc-j-list').innerHTML = h; }
+  function jSave() {
+    var l = jLoad(); l.push({ date: fmtDay(new Date()), sky: ST.sky ? ST.sky.phase + ', Moon in ' + ST.sky.sign : '', feel: $('amc-j-feel').value, int: $('amc-j-int').value, rel: $('amc-j-rel').value, grat: $('amc-j-grat').value, cyc: cycToday(cycRead()) });
+    if (l.length > 120) { l = l.slice(-120); }
+    $('amc-j-msg').innerHTML = store(JKEY, JSON.stringify(l)) ? 'Saved on this device.' : 'Saving is not available in this browser.';
+    each(['amc-j-feel', 'amc-j-int', 'amc-j-rel', 'amc-j-grat'], function (id) { $(id).value = ''; }); jList();
+  }
+
+  /* ---------- tabs ---------- */
+  function setTab(n) {
+    each(qa($('amc-root'), '.amc-tabs button'), function (b) { b.setAttribute('aria-selected', b.getAttribute('data-tab') === n ? 'true' : 'false'); });
+    each(['today', 'yours', 'phases', 'learn', 'journal'], function (p) { $('amc-p-' + p).className = 'amc-panel' + (p === n ? '' : ' amc-hide'); });
+    try { if (history.replaceState) { history.replaceState(null, '', '#' + n); } } catch (e) {}
+  }
+  function setSub(sub) {
+    each(qa($('amc-root'), '.amc-sw[data-group="learn"] button'), function (b) { b.setAttribute('aria-selected', b.getAttribute('data-sub') === sub ? 'true' : 'false'); });
+    each(['course', 'houses', 'systems', 'mansions', 'gloss', 'quiz', 'res'], function (s) { $('amc-l-' + s).className = s === sub ? '' : 'amc-hide'; });
+  }
+
+  /* My Sky Passport: when it fills the birth date, also bring in the birth time and the saved birthplace */
+  function spSync() {
+    var d = null, p = null, i, date = $('amc-date').value;
+    try { d = JSON.parse(window.localStorage.getItem('aia-sky-passport-v1') || 'null'); } catch (e) { d = null; }
+    if (!d || !d.people || !d.people.length || !date) { return; }
+    for (i = 0; i < d.people.length; i++) { if (d.people[i].date === date && (!p || d.people[i].id === d.active)) { p = d.people[i]; } }
+    if (!p) { return; }
+    if (p.time && !p.noTime) { var t = String(p.time).split(':'); $('amc-time').value = ('0' + parseInt(t[0], 10)).slice(-2) + ':' + ('0' + parseInt(t[1] || '0', 10)).slice(-2); }
+    else { $('amc-time').value = ''; }
+    if (p.lat !== '' && p.lat !== null && p.lat !== undefined && p.lon !== '' && p.lon !== null && p.lon !== undefined && isFinite(+p.lat) && isFinite(+p.lon)) {
+      var label = p.place || ((+p.lat).toFixed(2) + ', ' + (+p.lon).toFixed(2));
+      $('amc-place').value = label; $('amc-places').innerHTML = '';
+      setPlace({ lat: +p.lat, lon: +p.lon, label: label, tz: p.tz || '' });
+    }
+  }
+  function init() {
+    var root = $('amc-root');
+    if (!root || root.getAttribute('data-ready')) { return !!root; }
+    if (!D) { return false; }
+    root.setAttribute('data-ready', '1'); fit(root);
+    var h = ''; each(D.phases, function (p, i) { h += '<button type="button" data-ph="' + i + '" aria-selected="false">' + esc(p.name) + '</button>'; }); $('amc-phase-btns').innerHTML = h;
+    h = ''; var hs = store(HKEY) || 'P', g = -1; each(SYS, function (s) { if (s[3] !== g) { if (g > -1) { h += '</optgroup>'; } g = s[3]; h += '<optgroup label="' + esc(SYSG[g]) + '">'; } h += '<option value="' + s[0] + '"' + (s[0] === hs ? ' selected' : '') + '>' + esc(s[1]) + '</option>'; }); $('amc-hsys').innerHTML = h + '</optgroup>';
+    h = ''; for (var k in D.planner) { if (D.planner.hasOwnProperty(k)) { h += '<option value="' + k + '">' + esc(D.planner[k].title.replace(/^Best fit for (a |an )?/, '').replace(/^./, function (c) { return c.toUpperCase(); })) + '</option>'; } } $('amc-plan').innerHTML = h;
+    var tz = tzList(), local = 'UTC'; h = ''; try { local = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'; } catch (e) {}
+    each(tz, function (z) { h += '<option' + (z === local ? ' selected' : '') + '>' + esc(z) + '</option>'; }); $('amc-tz').innerHTML = h;
+    phaseShow(0); planShow(); learnInit(); jList(); today();
+    var saved = null; try { saved = JSON.parse(store(BKEY) || 'null'); } catch (e) { saved = null; }
+    if (saved && saved.place) { $('amc-date').value = saved.date || ''; $('amc-time').value = saved.time || ''; setPlace(saved.place); if (saved.tz) { $('amc-tz').value = saved.tz; } var tries = 0, w = setInterval(function () { tries++; if (typeof window.aiaLocalChart === 'function') { clearInterval(w); if (!readMoon(false)) { renderMoon(); } } else if (tries > 40) { clearInterval(w); } }, 250); }
+    var timer = null;
+    $('amc-place').addEventListener('input', function () { var v = this.value; clearTimeout(timer); if (v.length < 3) { $('amc-places').innerHTML = ''; return; } timer = setTimeout(function () { lookup(v); }, 350); });
+    root.addEventListener('click', function (e) {
+      var t = e.target;
+      while (t && t !== root && !(t.getAttribute && (t.getAttribute('data-tab') || t.getAttribute('data-sub') || t.getAttribute('data-ph') || t.getAttribute('data-pi') || (t.id && t.tagName === 'BUTTON')))) { t = t.parentNode; }
+      if (!t || t === root || !t.getAttribute) { return; }
+      if (t.getAttribute('data-tab')) { setTab(t.getAttribute('data-tab')); return; }
+      if (t.getAttribute('data-sub')) { setSub(t.getAttribute('data-sub')); return; }
+      if (t.getAttribute('data-ph')) { phaseShow(+t.getAttribute('data-ph')); return; }
+      if (t.getAttribute('data-pi')) { var p = ST.results[+t.getAttribute('data-pi')]; if (p) { each(qa($('amc-places'), '.amc-place'), function (b) { b.setAttribute('aria-pressed', b === t ? 'true' : 'false'); }); setPlace({ lat: p.latitude, lon: p.longitude, tz: p.timezone, label: p.name + (p.admin1 ? ', ' + p.admin1 : '') + (p.country ? ', ' + p.country : '') }); } return; }
+      switch (t.id) {
+        case 'amc-go': goMoon(); break;
+        case 'amc-print': if (ST.last) { printOut(); } break;
+        case 'amc-forget': store(BKEY, null); ST.place = null; ST.last = null; $('amc-date').value = ''; $('amc-time').value = ''; $('amc-place').value = ''; $('amc-places').innerHTML = ''; $('amc-placemsg').innerHTML = 'Saved birth data removed from this browser.'; $('amc-out').innerHTML = ''; break;
+        case 'amc-prev': ST.slide = (ST.slide + D.course.length - 1) % D.course.length; slide(); break;
+        case 'amc-next-s': ST.slide = (ST.slide + 1) % D.course.length; slide(); break;
+        case 'amc-qgo': grade(); break;
+        case 'amc-j-save': jSave(); break;
+      }
+    });
+    root.addEventListener('change', function (e) { if (e.target.id === 'amc-plan') { planShow(); } if (e.target.id === 'amc-lens' && ST.last) { renderMoon(); } if (e.target.id === 'amc-hsys') { store(HKEY, e.target.value); if (ST.last) { renderMoon(); } } if (e.target.id === 'amc-date') { setTimeout(spSync, 150); } });
+    var hh = String(window.location.hash || '').replace('#', '');
+    if (/^(today|yours|phases|learn|journal)$/.test(hh)) { setTab(hh); }
+    return true;
+  }
+  window.addEventListener('mercury:load', function () { init(); });
+  if (!init()) { var tr = 0, iv = setInterval(function () { tr++; if (init() || tr > 40) { clearInterval(iv); } }, 250); }
+})();
+</script>

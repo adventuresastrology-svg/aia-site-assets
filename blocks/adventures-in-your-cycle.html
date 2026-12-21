@@ -1,0 +1,1340 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+#ayc-root{background:#F4EFE4 !important;color:#16302A !important;font-family:'EB Garamond',Georgia,serif !important;font-size:18px;line-height:1.5;border:1px solid #C9BFA8;border-radius:12px;max-width:1180px;margin:0 auto;padding:18px 20px 14px;box-sizing:border-box}
+#ayc-root *{box-sizing:border-box}
+#ayc-root h2,#ayc-root h3,#ayc-root h4{font-family:'Cinzel',Georgia,serif !important;color:#16302A !important;letter-spacing:.02em;margin:.5em 0 .35em;line-height:1.25;font-weight:600}
+#ayc-root h2{font-size:1.55em;margin-top:0}
+#ayc-root h3{font-size:1.12em}
+#ayc-root h4{font-size:.95em}
+#ayc-root p{margin:.35em 0 .7em;color:#16302A !important}
+#ayc-root a{color:#0E6058 !important;text-decoration:underline}
+#ayc-root .ayc-top{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:flex-start;justify-content:space-between}
+#ayc-root .ayc-sub{font-style:italic;color:#4E3F7A !important;margin:0}
+#ayc-root .ayc-chip{background:#FFFFFF;border:1px solid #C9BFA8;border-radius:999px;padding:5px 14px;font-size:.85em;color:#16302A !important}
+#ayc-root .ayc-sync{font-size:.85em;color:#0E6058 !important;margin:6px 0 8px}
+#ayc-root .ayc-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px;border-bottom:1px solid #DCD3BF;padding-bottom:10px}
+#ayc-root button,#ayc-root .ayc-btn{font-family:'Cinzel',Georgia,serif !important;font-size:.78em;letter-spacing:.03em;background:#FFFFFF !important;color:#16302A !important;border:1px solid #0E6058 !important;border-radius:999px;padding:6px 14px;cursor:pointer;line-height:1.3}
+#ayc-root button.ayc-on,#ayc-root .ayc-pri{background:#0E6058 !important;color:#FFFFFF !important}
+#ayc-root button:focus-visible,#ayc-root input:focus-visible,#ayc-root select:focus-visible,#ayc-root textarea:focus-visible{outline:2px solid #4E3F7A;outline-offset:2px}
+#ayc-root .ayc-panel{background:#FBF8F1;border:1px solid #DCD3BF;border-radius:10px;padding:14px 16px}
+#ayc-root .ayc-hide{display:none !important}
+#ayc-root label{display:block;font-family:'Cinzel',Georgia,serif !important;font-size:.74em;letter-spacing:.04em;color:#0E6058 !important;margin:8px 0 3px}
+#ayc-root input[type=text],#ayc-root input[type=date],#ayc-root input[type=time],#ayc-root input[type=number],#ayc-root select,#ayc-root textarea{width:100%;font-family:'EB Garamond',Georgia,serif !important;font-size:1em;color:#16302A !important;background:#FFFFFF !important;border:1px solid #C9BFA8;border-radius:8px;padding:6px 9px}
+#ayc-root textarea{min-height:64px;resize:vertical}
+#ayc-root .ayc-check{display:inline-flex;align-items:center;gap:6px;font-family:'EB Garamond',Georgia,serif !important;font-size:.95em;letter-spacing:0;color:#16302A !important;margin:3px 14px 3px 0}
+#ayc-root .ayc-check input{width:auto;margin:0}
+#ayc-root .ayc-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#ayc-root .ayc-g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#ayc-root .ayc-g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+#ayc-root .ayc-g4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+#ayc-root .ayc-card{background:#FFFFFF;border:1px solid #DCD3BF;border-radius:10px;padding:10px 14px;margin:0 0 12px}
+#ayc-root .ayc-mist{background:#E8F1EE}
+#ayc-root .ayc-tag{font-family:'Cinzel',Georgia,serif !important;font-size:.72em;letter-spacing:.06em;color:#4E3F7A !important;text-transform:uppercase}
+#ayc-root .ayc-muted{color:#4A5A55 !important;font-size:.88em}
+#ayc-root .ayc-warn{background:#FFF6E5;border:1px solid #D9B26A;border-radius:8px;padding:8px 12px;margin:8px 0}
+#ayc-root table{width:100%;border-collapse:collapse;font-size:.92em}
+#ayc-root th,#ayc-root td{border-bottom:1px solid #E5DDCB;padding:5px 7px;text-align:left;color:#16302A !important;vertical-align:top}
+#ayc-root th{font-family:'Cinzel',Georgia,serif !important;font-size:.78em;letter-spacing:.04em;background:#C9E1DD;font-weight:600}
+#ayc-root .ayc-cal-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+#ayc-root .ayc-month{font-family:'Cinzel',Georgia,serif !important;font-size:1.15em;font-weight:600}
+#ayc-root .ayc-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+#ayc-root .ayc-dow{font-family:'Cinzel',Georgia,serif !important;font-size:.7em;text-align:center;color:#4E3F7A !important;padding:2px 0}
+#ayc-root .ayc-day{position:relative;min-height:84px;background:#FFFFFF;border:1px solid #E1D8C4;border-radius:8px;padding:4px 5px 18px;cursor:pointer;text-align:left;font-family:'EB Garamond',Georgia,serif !important;font-size:.95em;color:#16302A !important;display:block;width:100%;letter-spacing:0;line-height:1.2}
+#ayc-root .ayc-day.ayc-out{opacity:.45}
+#ayc-root .ayc-day.ayc-today{border:2px solid #4E3F7A}
+#ayc-root .ayc-day.ayc-sel{box-shadow:0 0 0 2px #0E6058 inset}
+#ayc-root .ayc-day .ayc-dn{font-weight:600}
+#ayc-root .ayc-day .ayc-ms{position:absolute;right:5px;top:4px;font-size:.82em;color:#4E3F7A !important}
+#ayc-root .ayc-day svg{display:block;margin:3px 0 1px}
+#ayc-root .ayc-day .ayc-ev{display:block;font-size:.66em;font-family:'Cinzel',Georgia,serif !important;letter-spacing:.03em;color:#0E6058 !important}
+#ayc-root .ayc-day .ayc-bar{position:absolute;left:4px;right:4px;bottom:4px;height:8px;border-radius:4px}
+#ayc-root .ayc-p1{background:#B23A48}
+#ayc-root .ayc-p2{background:#D9707C}
+#ayc-root .ayc-p3{background:#EBB3B9}
+#ayc-root .ayc-pp{background:transparent;border:2px dashed #B23A48}
+#ayc-root .ayc-fw{background:#C9E1DD}
+#ayc-root .ayc-ov{background:#0E6058}
+#ayc-root .ayc-pm{background:#D8CDEA}
+#ayc-root .ayc-day .ayc-dot{position:absolute;right:6px;bottom:15px;width:7px;height:7px;border-radius:50%;background:#4E3F7A}
+#ayc-root .ayc-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.82em;margin:10px 0 2px}
+#ayc-root .ayc-legend span{display:inline-flex;align-items:center;gap:5px}
+#ayc-root .ayc-legend i{display:inline-block;width:18px;height:8px;border-radius:4px}
+#ayc-root .ayc-bars div.ayc-brow{display:grid;grid-template-columns:150px 1fr 48px;gap:8px;align-items:center;margin:3px 0;font-size:.92em}
+#ayc-root .ayc-bars .ayc-btrack{background:#EFE8DA;border-radius:4px;height:12px;overflow:hidden}
+#ayc-root .ayc-bars .ayc-bfill{background:#0E6058;height:12px;border-radius:4px}
+#ayc-root .ayc-tl{display:flex;height:22px;border-radius:6px;overflow:hidden;border:1px solid #DCD3BF;margin:6px 0}
+#ayc-root .ayc-tl div{height:100%}
+#ayc-root .ayc-tlk{display:flex;justify-content:space-between;font-size:.75em}
+#ayc-root ul{margin:.3em 0 .8em 1.1em;padding:0}
+#ayc-root li{margin:.2em 0;color:#16302A !important}
+#ayc-root .ayc-foot{font-size:.8em;color:#4A5A55 !important;text-align:center;margin-top:10px}
+#ayc-root .ayc-place{display:block;width:100%;text-align:left;margin:4px 0;font-family:'EB Garamond',Georgia,serif !important;font-size:.95em;letter-spacing:0}
+#ayc-root .ayc-wheel{width:100%;max-width:560px;display:block;margin:0 auto}
+#ayc-root .ayc-ig{overflow-x:auto}
+#ayc-root .ayc-ig table{min-width:520px}
+#ayc-root .ayc-ig td,#ayc-root .ayc-ig th{text-align:center;padding:4px 5px;white-space:nowrap}
+#ayc-root .ayc-ig td:first-child,#ayc-root .ayc-ig th:first-child{text-align:left}
+#ayc-root .ayc-hit{background:#E8F1EE;font-weight:600}
+#ayc-root .ayc-tight{background:#C9E1DD;font-weight:600}
+@media (max-width:820px){#ayc-root .ayc-g2,#ayc-root .ayc-g3,#ayc-root .ayc-g4{grid-template-columns:1fr 1fr}#ayc-root .ayc-day{min-height:64px;padding:3px 3px 16px}#ayc-root .ayc-day svg{width:16px;height:16px}#ayc-root .ayc-bars div.ayc-brow{grid-template-columns:110px 1fr 40px}}
+@media (max-width:520px){#ayc-root{padding:12px 10px}#ayc-root .ayc-g2,#ayc-root .ayc-g3,#ayc-root .ayc-g4{grid-template-columns:1fr}#ayc-root .ayc-day{min-height:54px;font-size:.85em}#ayc-root .ayc-day .ayc-ev{display:none}}
+@media print{#ayc-root .ayc-tabs,#ayc-root button{display:none !important}}
+</style>
+
+<div id="ayc-root">
+  <div class="ayc-top">
+    <div>
+      <h2>Adventures in Your Cycle</h2>
+      <p class="ayc-sub">A period and cycle calendar beside the Moon and your birth chart. Track it, then find your own patterns.</p>
+    </div>
+    <div class="ayc-chip" id="ayc-today">Loading today's Moon</div>
+  </div>
+  <p class="ayc-sync" id="ayc-sync" aria-live="polite">Saved on this device.</p>
+  <div class="ayc-tabs" role="tablist" aria-label="Adventures in Your Cycle">
+    <button type="button" role="tab" data-tab="cal" aria-selected="true" class="ayc-on">Calendar</button>
+    <button type="button" role="tab" data-tab="cycle" aria-selected="false">My Cycle</button>
+    <button type="button" role="tab" data-tab="pat" aria-selected="false">Patterns</button>
+    <button type="button" role="tab" data-tab="cc" aria-selected="false">Cycle Chart</button>
+    <button type="button" role="tab" data-tab="chart" aria-selected="false">My Chart</button>
+    <button type="button" role="tab" data-tab="learn" aria-selected="false">Learn</button>
+    <button type="button" role="tab" data-tab="data" aria-selected="false">My Data</button>
+  </div>
+
+  <div class="ayc-panel" role="tabpanel" id="ayc-p-cal">
+    <div class="ayc-cal-head">
+      <div class="ayc-row"><button type="button" id="ayc-prev" aria-label="Previous month">Previous</button><span class="ayc-month" id="ayc-mlabel"></span><button type="button" id="ayc-next" aria-label="Next month">Next</button></div>
+      <div class="ayc-row"><button type="button" id="ayc-gotoday">Today</button><button type="button" id="ayc-icsopen" aria-expanded="false">Add to my phone calendar</button><button type="button" class="ayc-pri" id="ayc-logtoday">Log today</button></div>
+    </div>
+    <div id="ayc-ics" class="ayc-card ayc-mist ayc-hide"></div>
+    <div class="ayc-grid" id="ayc-grid" aria-label="Cycle calendar"></div>
+    <div class="ayc-legend" id="ayc-legend">
+      <span><i class="ayc-p1"></i>Period, heavy</span><span><i class="ayc-p2"></i>Period, medium or light</span><span><i class="ayc-p3"></i>Spotting</span><span><i class="ayc-pp"></i>Expected period</span><span><i class="ayc-pm"></i>Premenstrual days</span><span><i class="ayc-fw"></i>Estimated fertile window</span><span><i class="ayc-ov"></i>Estimated ovulation</span><span><i style="width:8px;height:8px;border-radius:50%;background:#4E3F7A"></i>Something logged</span>
+    </div>
+    <div id="ayc-day" class="ayc-card ayc-mist" style="margin-top:12px"></div>
+  </div>
+
+  <div class="ayc-panel ayc-hide" role="tabpanel" id="ayc-p-cycle"></div>
+  <div class="ayc-panel ayc-hide" role="tabpanel" id="ayc-p-pat"></div>
+  <div class="ayc-panel ayc-hide" role="tabpanel" id="ayc-p-cc"></div>
+
+  <div class="ayc-panel ayc-hide" role="tabpanel" id="ayc-p-chart">
+    <h3>Your birth Moon</h3>
+    <p>Add your birth details to see your natal Moon and Sun, and to mark two personal Moon days on the calendar: your <b>lunar return</b> (the day the Moon comes back to the degree it held when you were born) and your <b>birth phase return</b> (the day the Sun and Moon repeat the angle they made at your birth). Your birth details stay with your cycle data.</p>
+    <div class="ayc-row" id="ayc-sp"></div>
+    <div class="ayc-g4">
+      <div><label for="ayc-bname">Name (optional)</label><input type="text" id="ayc-bname" autocomplete="off"></div>
+      <div><label for="ayc-bdate">Birth date</label><input type="date" id="ayc-bdate"></div>
+      <div><label for="ayc-btime">Birth time</label><input type="time" id="ayc-btime"></div>
+      <div><label for="ayc-btz">Birth time zone</label><select id="ayc-btz"></select></div>
+    </div>
+    <div class="ayc-g4">
+      <div style="grid-column:span 2"><label for="ayc-bplace">Birth place (for your houses)</label><input type="text" id="ayc-bplace" placeholder="City, e.g. Roseville, California" autocomplete="off"></div>
+      <div><label>&nbsp;</label><button type="button" id="ayc-bfind">Find place</button></div>
+      <div><label for="ayc-bhs">House system</label><select id="ayc-bhs"><option value="P">Placidus</option><option value="K">Koch</option><option value="W">Whole Sign</option><option value="E">Equal</option><option value="O">Porphyry</option><option value="R">Regiomontanus</option><option value="C">Campanus</option><option value="T">Topocentric</option></select></div>
+    </div>
+    <div id="ayc-bplaces"></div>
+    <p class="ayc-muted" id="ayc-bplacemsg"></p>
+    <p class="ayc-muted">No birth time? Leave it empty and noon is used. The Moon moves about 13 degrees a day, so the natal Moon degree can then be off by up to 6 or 7 degrees.</p>
+    <div class="ayc-row"><button type="button" class="ayc-pri" id="ayc-bsave">Save birth details</button><button type="button" id="ayc-bclear">Clear</button></div>
+    <div id="ayc-natal" style="margin-top:12px"></div>
+  </div>
+
+  <div class="ayc-panel ayc-hide" role="tabpanel" id="ayc-p-learn"></div>
+  <div class="ayc-panel ayc-hide" role="tabpanel" id="ayc-p-data"></div>
+
+  <p class="ayc-foot">For self-observation and astrology study. This is not medical advice, not a diagnosis and not a method of birth control. Talk with a doctor or nurse about very heavy bleeding, bleeding between periods that keeps happening, severe pain, a period that has stopped unexpectedly, or any bleeding after menopause. Moon positions from Astronomy Engine, calculated in your browser. Adventures In Astrology</p>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var root = document.getElementById('ayc-root');
+  if (!root || root.getAttribute('data-ready')) { return; }
+  root.setAttribute('data-ready', '1');
+
+  /* ---------- constants ---------- */
+  var KEY = 'aia-cycle-v1', SKEY = 'aia-cycle-v1';
+  var SB_URL = 'https://jjuwodjpcujxiatpictt.supabase.co';
+  var SB_KEY = 'sb_publishable_MgkVRFRyMv-EcRPHlwbspw_tZpE85ji';
+  var SB_LIB = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';
+  var AE_LIB = 'https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.js';
+  var DAY = 86400000;
+  var SIGNS = ['Aries', 'Taurus', 'Gemini', 'Cancer', 'Leo', 'Virgo', 'Libra', 'Scorpio', 'Sagittarius', 'Capricorn', 'Aquarius', 'Pisces'];
+  var GLY = ['\u2648\uFE0E', '\u2649\uFE0E', '\u264A\uFE0E', '\u264B\uFE0E', '\u264C\uFE0E', '\u264D\uFE0E', '\u264E\uFE0E', '\u264F\uFE0E', '\u2650\uFE0E', '\u2651\uFE0E', '\u2652\uFE0E', '\u2653\uFE0E'];
+  var ELEM = ['Fire', 'Earth', 'Air', 'Water'];
+  var PHASES = ['New Moon', 'Waxing Crescent', 'First Quarter', 'Waxing Gibbous', 'Full Moon', 'Waning Gibbous', 'Last Quarter', 'Waning Crescent'];
+  var MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  var MSH = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  var FLOW = [['', 'No bleeding'], ['spot', 'Spotting'], ['light', 'Light'], ['medium', 'Medium'], ['heavy', 'Heavy']];
+  var SYM = [
+    ['Body', [['cramps', 'Cramps'], ['headache', 'Headache'], ['migraine', 'Migraine'], ['bloating', 'Bloating'], ['breasts', 'Breast tenderness'], ['back', 'Back pain'], ['acne', 'Skin breakouts'], ['fatigue', 'Fatigue'], ['nausea', 'Nausea'], ['digestion', 'Digestive changes'], ['cravings', 'Cravings']]],
+    ['Mind and mood', [['anxious', 'Anxiety'], ['irritable', 'Irritability'], ['low', 'Low mood or tears'], ['fog', 'Brain fog'], ['sensitive', 'Extra sensitivity'], ['calm', 'Calm and clear'], ['creative', 'Creativity'], ['social', 'Feeling social'], ['intuitive', 'Vivid dreams or intuition']]],
+    ['Perimenopause and menopause', [['hot', 'Hot flashes'], ['sweats', 'Night sweats'], ['sleepless', 'Trouble sleeping'], ['joints', 'Joint aches'], ['palpit', 'Racing heart'], ['irreg', 'Unexpected bleeding']]]
+  ];
+  var SYMNAME = {};
+  (function () { var i, j; for (i = 0; i < SYM.length; i++) { for (j = 0; j < SYM[i][1].length; j++) { SYMNAME[SYM[i][1][j][0]] = SYM[i][1][j][1]; } } })();
+  var CM = [['', 'Not noted'], ['dry', 'Dry'], ['sticky', 'Sticky'], ['creamy', 'Creamy'], ['watery', 'Watery'], ['eggwhite', 'Clear and stretchy (egg white)']];
+  var STAGES = [['regular', 'Regular cycles'], ['irregular', 'Irregular cycles'], ['peri', 'Perimenopause (cycles changing)'], ['meno', 'Menopause (12 months or more without a period)'], ['moon', 'No bleeding to track (follow the Moon cycle)']];
+  var PHCOL = { menstrual: '#B23A48', follicular: '#E9D9A8', ovulation: '#0E6058', luteal: '#B9A9D6', pms: '#7E6AAE' };
+  var PHNAME = { menstrual: 'Menstrual', follicular: 'Follicular', ovulation: 'Ovulation window', luteal: 'Luteal', pms: 'Premenstrual' };
+
+  /* ---------- helpers ---------- */
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function each(l, fn) { for (var i = 0; i < l.length; i++) { fn(l[i], i); } }
+  function pad(n) { n = String(n); return n.length < 2 ? '0' + n : n; }
+  function n360(x) { x = x % 360; return x < 0 ? x + 360 : x; }
+  function keyOf(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function dateOf(k) { var p = k.split('-'); return new Date(+p[0], +p[1] - 1, +p[2], 12, 0, 0); }
+  function addDays(k, n) { var d = dateOf(k); d.setDate(d.getDate() + n); return keyOf(d); }
+  function diff(a, b) { return Math.round((dateOf(b) - dateOf(a)) / DAY); }
+  function todayKey() { return keyOf(new Date()); }
+  function nice(k) { var d = dateOf(k); return DOW[d.getDay()] + ', ' + MSH[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear(); }
+  function short(k) { var d = dateOf(k); return MSH[d.getMonth()] + ' ' + d.getDate(); }
+  function getLS(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+  function setLS(k, v) { try { window.localStorage.setItem(k, v); return true; } catch (e) { return false; } }
+  function parse(s, d) { try { var v = JSON.parse(s); return v == null ? d : v; } catch (e) { return d; } }
+  function isObj(x) { return !!x && typeof x === 'object' && !(x instanceof Array); }
+  function median(a) { if (!a.length) { return 0; } var s = a.slice().sort(function (x, y) { return x - y; }), m = Math.floor(s.length / 2); return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; }
+  function mean(a) { if (!a.length) { return 0; } var t = 0; each(a, function (x) { t += x; }); return t / a.length; }
+  function sd(a) { if (a.length < 2) { return 0; } var m = mean(a), t = 0; each(a, function (x) { t += (x - m) * (x - m); }); return Math.sqrt(t / (a.length - 1)); }
+  function r1(x) { return Math.round(x * 10) / 10; }
+  function plural(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
+
+  /* ---------- data ---------- */
+  function blank() { return { v: 1, settings: { stage: 'regular', cycleLen: 28, periodLen: 5, unit: 'F', sync: true, birth: null, u: 0 }, days: {}, u: 0 }; }
+  function load() {
+    var d = parse(getLS(KEY), null);
+    if (!isObj(d) || !isObj(d.days)) { d = blank(); }
+    var b = blank().settings, k;
+    if (!isObj(d.settings)) { d.settings = b; }
+    for (k in b) { if (b.hasOwnProperty(k) && d.settings[k] === undefined) { d.settings[k] = b[k]; } }
+    return d;
+  }
+  var D = load();
+  function dayRec(k) { var r = D.days[k]; return (r && !r.x) ? r : null; }
+  function hasContent(r) {
+    if (!r) { return false; }
+    return !!(r.flow || r.start || (r.sym && r.sym.length) || r.mood || r.energy || r.sleep || r.lh || r.cm || r.bbt || r.note);
+  }
+  function persist(cloud) {
+    D.u = Date.now();
+    setLS(KEY, JSON.stringify(D));
+    if (cloud !== false) { queuePush(); }
+  }
+
+  /* ---------- astronomy ---------- */
+  function A() { return window.Astronomy; }
+  var moonCache = {};
+  function moonAt(dt) {
+    var a = A(), ml, sl, ph;
+    ml = a.EclipticGeoMoon(dt).lon;
+    sl = a.SunPosition(dt).elon;
+    ph = n360(ml - sl);
+    return { lon: n360(ml), sun: n360(sl), phase: ph, illum: (1 - Math.cos(ph * Math.PI / 180)) / 2 };
+  }
+  function moonDay(k) {
+    if (moonCache[k]) { return moonCache[k]; }
+    var noon = dateOf(k), m = moonAt(noon);
+    m.sign = Math.floor(m.lon / 30);
+    m.deg = m.lon % 30;
+    m.pi = phaseIdx(m.phase);
+    var start = dateOf(k); start.setHours(0, 0, 0, 0);
+    var end = new Date(start.getTime() + DAY);
+    m.s0 = moonAt(start); m.s1 = moonAt(end);
+    moonCache[k] = m;
+    return m;
+  }
+  function phaseIdx(p) { return Math.floor(n360(p + 22.5) / 45) % 8; }
+  function signTxt(lon) { var s = Math.floor(n360(lon) / 30), d = n360(lon) % 30, dd = Math.floor(d), mm = Math.floor((d - dd) * 60); return dd + '\u00b0' + pad(mm) + '\u2032 ' + SIGNS[s]; }
+  function crossed(a, b, t) { var span = n360(b - a), into = n360(t - a); return into <= span && span < 180; }
+  /* exact lunations by day */
+  var lunations = {}, lunRange = null;
+  function fillLunations(fromKey, toKey) {
+    if (lunRange && fromKey >= lunRange[0] && toKey <= lunRange[1]) { return; }
+    var a = A(), t = a.MakeTime(dateOf(addDays(fromKey, -2))), stop = dateOf(addDays(toKey, 2)).getTime(), q, n = 0;
+    try {
+      q = a.SearchMoonQuarter(t);
+      while (q && q.time.date.getTime() < stop && n < 200) {
+        lunations[keyOf(q.time.date)] = ['New Moon', 'First Quarter', 'Full Moon', 'Last Quarter'][q.quarter];
+        q = a.NextMoonQuarter(q); n++;
+      }
+    } catch (e) {}
+    lunRange = lunRange ? [fromKey < lunRange[0] ? fromKey : lunRange[0], toKey > lunRange[1] ? toKey : lunRange[1]] : [fromKey, toKey];
+  }
+  function moonSvg(phase, size) {
+    size = size || 20;
+    var r = size / 2 - 1, c = size / 2, ph = n360(phase), k = Math.cos(ph * Math.PI / 180);
+    var lit = '#F4EFE4', dark = '#16302A';
+    var rx = Math.abs(k) * r, waxing = ph < 180;
+    var sweepOuter = waxing ? 1 : 0;
+    var sweepInner = (k > 0) ? (waxing ? 0 : 1) : (waxing ? 1 : 0);
+    var d = 'M' + c + ',' + (c - r) + ' A' + r + ',' + r + ' 0 0,' + sweepOuter + ' ' + c + ',' + (c + r) + ' A' + r2(rx) + ',' + r + ' 0 0,' + sweepInner + ' ' + c + ',' + (c - r) + ' Z';
+    return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 ' + size + ' ' + size + '" aria-hidden="true"><circle cx="' + c + '" cy="' + c + '" r="' + r + '" fill="' + dark + '"/><path d="' + d + '" fill="' + lit + '"/><circle cx="' + c + '" cy="' + c + '" r="' + r + '" fill="none" stroke="#9C8F74" stroke-width="0.8"/></svg>';
+  }
+  function r2(x) { return Math.round(x * 100) / 100; }
+
+  /* ---------- time zones and natal ---------- */
+  function zones() {
+    var z = [];
+    try { if (Intl.supportedValuesOf) { z = Intl.supportedValuesOf('timeZone'); } } catch (e) { z = []; }
+    if (!z.length) { z = ['America/Los_Angeles', 'America/Denver', 'America/Chicago', 'America/New_York', 'America/Anchorage', 'Pacific/Honolulu', 'Europe/London', 'Europe/Paris', 'Europe/Berlin', 'Asia/Kolkata', 'Asia/Tokyo', 'Australia/Sydney', 'UTC']; }
+    return z;
+  }
+  function localTz() { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'; } catch (e) { return 'UTC'; } }
+  function offsetMin(tz, utcMs) {
+    try {
+      var f = new Intl.DateTimeFormat('en-US', { timeZone: tz, hour12: false, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      var p = f.formatToParts(new Date(utcMs)), o = {};
+      each(p, function (x) { o[x.type] = x.value; });
+      var h = +o.hour === 24 ? 0 : +o.hour;
+      var asUtc = Date.UTC(+o.year, +o.month - 1, +o.day, h, +o.minute, +o.second);
+      return Math.round((asUtc - utcMs) / 60000);
+    } catch (e) { return 0; }
+  }
+  function zonedToUtc(dateK, timeS, tz) {
+    var p = dateK.split('-'), t = (timeS || '12:00').split(':');
+    var guess = Date.UTC(+p[0], +p[1] - 1, +p[2], +t[0], +t[1] || 0, 0);
+    var off = offsetMin(tz, guess), utc = guess - off * 60000, off2 = offsetMin(tz, utc);
+    if (off2 !== off) { utc = guess - off2 * 60000; }
+    return new Date(utc);
+  }
+  function natal() {
+    var b = D.settings.birth;
+    if (!b || !b.date || !A()) { return null; }
+    var dt = zonedToUtc(b.date, b.time || '12:00', b.tz || 'UTC'), m = moonAt(dt);
+    m.sign = Math.floor(m.lon / 30); m.pi = phaseIdx(m.phase); m.noTime = !b.time;
+    return m;
+  }
+
+  /* ---------- cycle analysis ---------- */
+  function sortedKeys() { var a = [], k; for (k in D.days) { if (D.days.hasOwnProperty(k) && dayRec(k)) { a.push(k); } } a.sort(); return a; }
+  function bleeds(r) { return !!r && (r.flow === 'light' || r.flow === 'medium' || r.flow === 'heavy'); }
+  function anyFlow(r) { return !!r && !!r.flow; }
+  function episodes() {
+    var ks = sortedKeys(), out = [], cur = null, lastBleed = null;
+    each(ks, function (k) {
+      var r = dayRec(k);
+      if (!bleeds(r) && !r.start) { return; }
+      var gap = lastBleed ? diff(lastBleed, k) : 999;
+      if (r.start ? (!cur || diff(cur.start, k) > 9) : gap > 4) {
+        cur = { start: k, end: k, heavy: r.flow === 'heavy' };
+        out.push(cur);
+      } else if (cur && gap <= 3) {
+        cur.end = k; if (r.flow === 'heavy') { cur.heavy = true; }
+      }
+      if (bleeds(r)) { lastBleed = k; }
+    });
+    each(out, function (e) { e.len = diff(e.start, e.end) + 1; });
+    return out;
+  }
+  function cycleInfo() {
+    var eps = episodes(), lens = [], i, s = D.settings;
+    for (i = 1; i < eps.length; i++) { eps[i - 1].cycle = diff(eps[i - 1].start, eps[i].start); }
+    for (i = 0; i < eps.length - 1; i++) { if (eps[i].cycle >= 15 && eps[i].cycle <= 60) { lens.push(eps[i].cycle); } }
+    var recent = lens.slice(-6);
+    var L = recent.length >= 2 ? Math.round(median(recent)) : (+s.cycleLen || 28);
+    var plens = []; each(eps.slice(-6), function (e) { if (e.len <= 12) { plens.push(e.len); } });
+    var P = plens.length >= 2 ? Math.round(median(plens)) : (+s.periodLen || 5);
+    var spread = recent.length >= 3 ? Math.max(2, Math.round(sd(recent))) : 3;
+    return { eps: eps, lens: lens, L: L, P: P, spread: spread, last: eps.length ? eps[eps.length - 1] : null };
+  }
+  /* LH positive inside a window, for a better ovulation estimate */
+  function lhIn(fromK, toK) {
+    var ks = sortedKeys(), hit = null;
+    each(ks, function (k) { if (k >= fromK && k <= toK) { var r = dayRec(k); if (r && r.lh === 'pos' && !hit) { hit = k; } } });
+    return hit;
+  }
+  /* label every day from the first logged period to 3 cycles ahead */
+  var phaseMap = {}, predMap = {};
+  function buildPhases() { var r = buildPhases0(); try { writeSummary(); } catch (e) {} return r; }
+  function buildPhases0() {
+    phaseMap = {}; predMap = {};
+    var ci = cycleInfo(), s = D.settings;
+    if (s.stage === 'meno' || s.stage === 'moon' || !ci.eps.length) { return ci; }
+    var starts = [], i;
+    each(ci.eps, function (e) { starts.push({ k: e.start, real: true, len: e.len }); });
+    var lastK = starts[starts.length - 1].k, t = todayKey();
+    var nextK = addDays(lastK, ci.L);
+    var guard = 0;
+    while (diff(nextK, t) > 0 && guard < 24) { nextK = addDays(nextK, ci.L); guard++; }
+    if (s.stage !== 'peri' || ci.lens.length >= 2) {
+      for (i = 0; i < 3; i++) { starts.push({ k: addDays(nextK, i * ci.L), real: false, len: ci.P }); }
+    }
+    for (i = 0; i < starts.length - 1; i++) {
+      var a = starts[i], b = starts[i + 1], clen = diff(a.k, b.k);
+      if (clen < 15 || clen > 60) { continue; }
+      var ov = addDays(b.k, -14), lh = lhIn(addDays(a.k, 7), addDays(b.k, -7));
+      if (lh) { ov = addDays(lh, 1); }
+      var d, k;
+      for (d = 0; d < clen; d++) {
+        k = addDays(a.k, d);
+        var ph = 'follicular', dd = diff(k, ov);
+        if (d < a.len) { ph = 'menstrual'; }
+        else if (dd >= -1 && dd <= 1) { ph = 'ovulation'; }
+        else if (dd < -1) { ph = (diff(k, b.k) <= 5) ? 'pms' : 'luteal'; }
+        phaseMap[k] = { ph: ph, day: d + 1, len: clen, start: a.k, next: b.k, est: !b.real || !a.real, ov: ov, fertile: (diff(ov, k) >= -5 && diff(ov, k) <= 1) };
+      }
+      if (!b.real) {
+        for (d = 0; d < ci.P; d++) { predMap[addDays(b.k, d)] = 1; }
+      }
+    }
+    /* the current open cycle when no future start was predicted */
+    return ci;
+  }
+  function moonCycleDay(k) {
+    /* days since the most recent New Moon (or Full Moon when chosen) */
+    var anchor = D.settings.anchor === 'full' ? 180 : 0, i;
+    for (i = 0; i < 31; i++) {
+      var kk = addDays(k, -i), m = moonDay(kk);
+      if (crossed(m.s0.phase, m.s1.phase, anchor)) { return i + 1; }
+    }
+    return 0;
+  }
+
+  /* ---------- tabs ---------- */
+  var tab = 'cal';
+  function setTab(t) {
+    tab = t;
+    each(root.querySelectorAll('[data-tab]'), function (b) {
+      var on = b.getAttribute('data-tab') === t;
+      b.className = on ? 'ayc-on' : '';
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    each(['cal', 'cycle', 'pat', 'cc', 'chart', 'learn', 'data'], function (p) { var el = $('ayc-p-' + p); if (el) { el.className = 'ayc-panel' + (p === t ? '' : ' ayc-hide'); } });
+    if (t === 'cal') { renderCal(); }
+    if (t === 'cycle') { renderCycle(); }
+    if (t === 'pat') { renderPatterns(); }
+    if (t === 'cc') { renderCC(); }
+    if (t === 'chart') { renderNatal(); }
+    if (t === 'learn') { renderLearn(); }
+    if (t === 'data') { renderData(); }
+  }
+
+  /* ---------- calendar ---------- */
+  var viewY, viewM, sel = todayKey();
+  (function () { var d = new Date(); viewY = d.getFullYear(); viewM = d.getMonth(); })();
+  function renderCal() {
+    if (!A()) { $('ayc-grid').innerHTML = '<p>Loading the Moon calculator.</p>'; return; }
+    buildPhases();
+    var first = new Date(viewY, viewM, 1, 12), startK = keyOf(new Date(viewY, viewM, 1 - first.getDay(), 12));
+    var endK = addDays(startK, 41), t = todayKey(), nat = natal(), stage = D.settings.stage;
+    fillLunations(startK, endK);
+    $('ayc-mlabel').textContent = MON[viewM] + ' ' + viewY;
+    var h = '', i;
+    for (i = 0; i < 7; i++) { h += '<div class="ayc-dow">' + DOW[i] + '</div>'; }
+    for (i = 0; i < 42; i++) {
+      var k = addDays(startK, i), d = dateOf(k), m = moonDay(k), r = dayRec(k), pm = phaseMap[k];
+      var cls = 'ayc-day' + (d.getMonth() !== viewM ? ' ayc-out' : '') + (k === t ? ' ayc-today' : '') + (k === sel ? ' ayc-sel' : '');
+      var ev = [];
+      if (lunations[k]) { ev.push(lunations[k]); }
+      if (nat && crossed(m.s0.lon, m.s1.lon, nat.lon)) { ev.push('Lunar return'); }
+      if (nat && crossed(m.s0.phase, m.s1.phase, nat.phase)) { ev.push('Birth phase'); }
+      if (stage === 'meno' || stage === 'moon') { if (moonCycleDay(k) === 1) { ev.push('Moon cycle day 1'); } }
+      else if (pm && pm.day === 1 && !pm.est) { ev.push('Cycle day 1'); }
+      var bar = '';
+      if (r && r.flow) { bar = r.flow === 'heavy' ? 'ayc-p1' : (r.flow === 'spot' ? 'ayc-p3' : 'ayc-p2'); }
+      else if (predMap[k] && k >= t) { bar = 'ayc-pp'; }
+      else if (pm && pm.ph === 'ovulation' && pm.est && k >= t) { bar = 'ayc-ov'; }
+      else if (pm && pm.fertile && pm.est && k >= t) { bar = 'ayc-fw'; }
+      else if (pm && pm.ph === 'pms' && k >= t) { bar = 'ayc-pm'; }
+      var lab = nice(k) + ', Moon ' + PHASES[m.pi] + ' in ' + SIGNS[m.sign] + (r && r.flow ? ', ' + flowName(r.flow) + ' flow' : '') + (predMap[k] && k >= t ? ', expected period' : '') + (hasContent(r) ? ', has a log entry' : '');
+      h += '<button type="button" class="' + cls + '" data-k="' + k + '" aria-label="' + esc(lab) + '">' +
+        '<span class="ayc-dn">' + d.getDate() + '</span><span class="ayc-ms" title="Moon in ' + SIGNS[m.sign] + '">' + GLY[m.sign] + '</span>' +
+        moonSvg(m.phase, 20) +
+        (ev.length ? '<span class="ayc-ev">' + esc(ev.join(' | ')) + '</span>' : '') +
+        (hasContent(r) ? '<span class="ayc-dot"></span>' : '') +
+        (bar ? '<span class="ayc-bar ' + bar + '"></span>' : '') + '</button>';
+    }
+    $('ayc-grid').innerHTML = h;
+    renderDay();
+    todayChip();
+  }
+  function flowName(f) { var i; for (i = 0; i < FLOW.length; i++) { if (FLOW[i][0] === f) { return FLOW[i][1]; } } return ''; }
+  function elemOf(sign) { return ELEM[sign % 4]; }
+  function renderDay() {
+    var k = sel, m = moonDay(k), r = dayRec(k) || {}, pm = phaseMap[k], nat = natal(), stage = D.settings.stage;
+    var h = '<h3>' + esc(nice(k)) + '</h3>';
+    h += '<div class="ayc-row" style="gap:14px;align-items:flex-start">' + moonSvg(m.phase, 46) + '<div><b>' + PHASES[m.pi] + '</b>, ' + Math.round(m.illum * 100) + '% lit' +
+      '<br>Moon in ' + signTxt(m.lon) + ' (' + elemOf(m.sign) + ')' +
+      (lunations[k] ? '<br>' + esc(lunations[k]) + ' today' : '') +
+      (nat && crossed(m.s0.lon, m.s1.lon, nat.lon) ? '<br>Your lunar return: the Moon returns to its birth degree today.' : '') +
+      (nat && crossed(m.s0.phase, m.s1.phase, nat.phase) ? '<br>Your birth phase return: the Sun and Moon repeat your birth angle today.' : '') +
+      '</div><div>';
+    if (stage === 'meno' || stage === 'moon') {
+      var mc = moonCycleDay(k);
+      if (mc) { h += '<span class="ayc-tag">Moon cycle</span><br>Day ' + mc + ' since the ' + (D.settings.anchor === 'full' ? 'Full' : 'New') + ' Moon'; }
+    } else if (pm) {
+      h += '<span class="ayc-tag">Cycle</span><br>' + (pm.est ? 'Estimated ' : '') + 'cycle day ' + pm.day + '<br>' + PHNAME[pm.ph] + ' phase' + (pm.fertile && pm.ph !== 'ovulation' && pm.ph !== 'menstrual' ? ', estimated fertile window' : '');
+    }
+    h += '</div></div>';
+    if (stage === 'meno' && r.flow && r.flow !== '') {
+      h += '<p class="ayc-warn">Bleeding after menopause is worth checking with a doctor, even when it is light.</p>';
+    }
+    h += '<h4 style="margin-top:12px">Log this day</h4>';
+    h += '<div class="ayc-g3"><div><label for="ayc-f-flow">Bleeding</label><select id="ayc-f-flow">';
+    each(FLOW, function (f) { h += '<option value="' + f[0] + '"' + ((r.flow || '') === f[0] ? ' selected' : '') + '>' + f[1] + '</option>'; });
+    h += '</select><label class="ayc-check" style="margin-top:6px"><input type="checkbox" id="ayc-f-start"' + (r.start ? ' checked' : '') + '>First day of my period</label><label for="ayc-f-time" style="margin-top:6px">Time it started (optional)</label><input type="time" id="ayc-f-time" value="' + esc(r.time || '') + '"></div>';
+    h += rateSel('mood', 'Mood', r.mood, ['Very low', 'Low', 'Okay', 'Good', 'Great']);
+    h += rateSel('energy', 'Energy', r.energy, ['Drained', 'Low', 'Steady', 'Good', 'High']);
+    h += rateSel('sleep', 'Sleep', r.sleep, ['Very poor', 'Poor', 'Fair', 'Good', 'Deep']);
+    h += '<div><label for="ayc-f-lh">Ovulation test</label><select id="ayc-f-lh"><option value="">Not taken</option><option value="neg"' + (r.lh === 'neg' ? ' selected' : '') + '>Negative</option><option value="pos"' + (r.lh === 'pos' ? ' selected' : '') + '>Positive</option></select></div>';
+    h += '<div><label for="ayc-f-cm">Cervical fluid</label><select id="ayc-f-cm">';
+    each(CM, function (c) { h += '<option value="' + c[0] + '"' + ((r.cm || '') === c[0] ? ' selected' : '') + '>' + c[1] + '</option>'; });
+    h += '</select></div>';
+    h += '<div><label for="ayc-f-bbt">Waking temperature (' + (D.settings.unit === 'C' ? '\u00b0C' : '\u00b0F') + ')</label><input type="number" step="0.01" id="ayc-f-bbt" value="' + esc(r.bbt || '') + '" placeholder="' + (D.settings.unit === 'C' ? '36.5' : '97.7') + '"></div>';
+    h += '</div>';
+    each(SYM, function (g) {
+      h += '<label>' + esc(g[0]) + '</label><div>';
+      each(g[1], function (s) { h += '<span class="ayc-check"><input type="checkbox" data-sym="' + s[0] + '" id="ayc-s-' + s[0] + '"' + (r.sym && r.sym.indexOf(s[0]) > -1 ? ' checked' : '') + '><label for="ayc-s-' + s[0] + '" style="display:inline;margin:0;font-family:inherit;font-size:1em;letter-spacing:0;color:#16302A">' + esc(s[1]) + '</label></span>'; });
+      h += '</div>';
+    });
+    h += '<label for="ayc-f-note">Notes</label><textarea id="ayc-f-note" placeholder="Anything you noticed today">' + esc(r.note || '') + '</textarea>';
+    h += '<div class="ayc-row" style="margin-top:10px"><button type="button" class="ayc-pri" id="ayc-save">Save this day</button><button type="button" id="ayc-clearday">Clear this day</button><span class="ayc-muted" id="ayc-saved" aria-live="polite"></span></div>';
+    $('ayc-day').innerHTML = h;
+  }
+  function rateSel(id, lab, val, words) {
+    var h = '<div><label for="ayc-f-' + id + '">' + lab + '</label><select id="ayc-f-' + id + '"><option value="">Not rated</option>', i;
+    for (i = 1; i <= 5; i++) { h += '<option value="' + i + '"' + (+val === i ? ' selected' : '') + '>' + i + ' | ' + words[i - 1] + '</option>'; }
+    return h + '</select></div>';
+  }
+  function saveDay() {
+    var k = sel, r = { u: Date.now() }, sym = [];
+    r.flow = $('ayc-f-flow').value; r.start = $('ayc-f-start').checked;
+    each(['mood', 'energy', 'sleep'], function (f) { var v = $('ayc-f-' + f).value; if (v) { r[f] = +v; } });
+    r.lh = $('ayc-f-lh').value; r.cm = $('ayc-f-cm').value;
+    var b = $('ayc-f-bbt').value; if (b !== '' && isFinite(+b)) { r.bbt = +b; }
+    each(root.querySelectorAll('[data-sym]'), function (c) { if (c.checked) { sym.push(c.getAttribute('data-sym')); } });
+    r.sym = sym;
+    var tm = $('ayc-f-time').value; if (/^\d{2}:\d{2}$/.test(tm) && (r.start || r.flow)) { r.time = tm; }
+    r.note = $('ayc-f-note').value.replace(/^\s+|\s+$/g, '').slice(0, 1000);
+    if (!r.flow) { delete r.flow; } if (!r.start) { delete r.start; } if (!r.lh) { delete r.lh; } if (!r.cm) { delete r.cm; } if (!r.note) { delete r.note; } if (!r.sym.length) { delete r.sym; }
+    D.days[k] = hasContent(r) ? r : { x: 1, u: r.u };
+    persist();
+    renderCal();
+    var s = $('ayc-saved'); if (s) { s.textContent = 'Saved.'; }
+  }
+  function clearDay() {
+    D.days[sel] = { x: 1, u: Date.now() };
+    persist(); renderCal();
+    var s = $('ayc-saved'); if (s) { s.textContent = 'Cleared.'; }
+  }
+
+  /* ---------- My Cycle ---------- */
+  function renderCycle() {
+    var ci = buildPhases(), s = D.settings, t = todayKey(), h = '';
+    h += '<h3>Your settings</h3><div class="ayc-g4">';
+    h += '<div><label for="ayc-stage">Life stage</label><select id="ayc-stage">';
+    each(STAGES, function (x) { h += '<option value="' + x[0] + '"' + (s.stage === x[0] ? ' selected' : '') + '>' + x[1] + '</option>'; });
+    h += '</select></div>';
+    h += '<div><label for="ayc-clen">Usual cycle length (days)</label><input type="number" min="15" max="60" id="ayc-clen" value="' + (+s.cycleLen || 28) + '"></div>';
+    h += '<div><label for="ayc-plen">Usual period length (days)</label><input type="number" min="1" max="12" id="ayc-plen" value="' + (+s.periodLen || 5) + '"></div>';
+    h += '<div><label for="ayc-unit">Temperature</label><select id="ayc-unit"><option value="F"' + (s.unit !== 'C' ? ' selected' : '') + '>Fahrenheit</option><option value="C"' + (s.unit === 'C' ? ' selected' : '') + '>Celsius</option></select></div>';
+    h += '</div>';
+    if (s.stage === 'meno' || s.stage === 'moon') {
+      h += '<div class="ayc-g4"><div><label for="ayc-anchor">Start each Moon cycle at the</label><select id="ayc-anchor"><option value="new"' + (s.anchor !== 'full' ? ' selected' : '') + '>New Moon</option><option value="full"' + (s.anchor === 'full' ? ' selected' : '') + '>Full Moon</option></select></div></div>';
+    }
+    h += '<p class="ayc-muted">Your usual lengths are used until you have logged two or more cycles. After that the calendar uses your own recent cycles.</p>';
+
+    h += '<h3>Right now</h3>';
+    if (s.stage === 'meno' || s.stage === 'moon') {
+      var mc = moonCycleDay(t), lastB = null;
+      each(sortedKeys(), function (k) { var r = dayRec(k); if (anyFlow(r)) { lastB = k; } });
+      h += '<div class="ayc-card"><p><b>Moon cycle day ' + (mc || '?') + '</b> counted from the ' + (s.anchor === 'full' ? 'Full' : 'New') + ' Moon. Many people who no longer bleed, or who never have, use the Moon\'s own 29.5 day cycle as a rhythm to track energy, sleep and mood against.</p>';
+      if (lastB) { h += '<p>Last bleeding logged: ' + esc(nice(lastB)) + ' (' + plural(diff(lastB, t), 'day') + ' ago).</p>'; }
+      if (s.stage === 'meno' && lastB && diff(lastB, t) < 365) { h += '<p class="ayc-warn">You have bleeding logged within the last year while your stage is set to menopause. Bleeding after menopause is worth checking with a doctor.</p>'; }
+      h += '</div>';
+    } else if (!ci.eps.length) {
+      h += '<div class="ayc-card"><p>Log the first day of your most recent period on the Calendar (choose a bleeding level and tick "First day of my period"). Your cycle day, phase and next expected period will show here.</p></div>';
+    } else {
+      var pm = phaseMap[t], last = ci.last, cd = diff(last.start, t) + 1;
+      var nextK = addDays(last.start, ci.L), late = diff(nextK, t);
+      h += '<div class="ayc-card"><div class="ayc-g3"><div><span class="ayc-tag">Cycle day</span><br><b style="font-size:1.4em">' + cd + '</b><br><span class="ayc-muted">since ' + esc(short(last.start)) + '</span></div>';
+      h += '<div><span class="ayc-tag">Phase</span><br><b>' + (pm ? PHNAME[pm.ph] : (cd <= ci.P ? 'Menstrual' : 'Not sure yet')) + '</b>' + (pm && pm.est ? '<br><span class="ayc-muted">estimated</span>' : '') + '</div>';
+      if (late > 0) { h += '<div><span class="ayc-tag">Next period</span><br><b>' + plural(late, 'day') + ' later than usual</b><br><span class="ayc-muted">expected around ' + esc(short(nextK)) + '</span></div>'; }
+      else { h += '<div><span class="ayc-tag">Next period</span><br><b>around ' + esc(short(nextK)) + '</b><br><span class="ayc-muted">give or take ' + plural(ci.spread, 'day') + '</span></div>'; }
+      h += '</div>';
+      var cur = phaseMap[addDays(last.start, 0)];
+      if (cur) {
+        var len = cur.len, segs = [], d;
+        for (d = 0; d < len; d++) { var pp = phaseMap[addDays(last.start, d)]; segs.push(pp ? pp.ph : 'follicular'); }
+        h += '<div class="ayc-tl" aria-hidden="true">';
+        var run = 1;
+        for (d = 1; d <= segs.length; d++) {
+          if (d < segs.length && segs[d] === segs[d - 1]) { run++; continue; }
+          h += '<div style="width:' + (run / len * 100) + '%;background:' + PHCOL[segs[d - 1]] + '" title="' + PHNAME[segs[d - 1]] + '"></div>'; run = 1;
+        }
+        h += '</div><div class="ayc-tlk"><span>Day 1</span><span>Day ' + len + '</span></div>';
+        h += '<div class="ayc-legend">'; each(['menstrual', 'follicular', 'ovulation', 'luteal', 'pms'], function (p) { h += '<span><i style="background:' + PHCOL[p] + '"></i>' + PHNAME[p] + '</span>'; }); h += '</div>';
+      }
+      h += '<p class="ayc-muted">Ovulation is estimated at about 14 days before the next expected period, or the day after a positive ovulation test. These are estimates for self-awareness, not for preventing or planning pregnancy.</p></div>';
+    }
+
+    if (s.stage === 'peri') {
+      var jumps = 0, i;
+      for (i = 1; i < ci.lens.length; i++) { if (Math.abs(ci.lens[i] - ci.lens[i - 1]) >= 7) { jumps++; } }
+      h += '<div class="ayc-card ayc-mist"><h4>Perimenopause notes</h4><p>In the years before menopause, cycles often change length, periods can be heavier or lighter, and symptoms such as hot flashes, night sweats and trouble sleeping can come and go. Researchers often describe the early transition as cycles that differ in length by 7 days or more, and the late transition as gaps of 60 days or more between periods.</p>';
+      if (ci.lens.length >= 2) { h += '<p>In your log, ' + plural(jumps, 'cycle') + ' changed length by 7 days or more from the one before.' + (ci.lens.length ? ' Your longest gap between periods was ' + Math.max.apply(null, ci.lens) + ' days.' : '') + '</p>'; }
+      h += '<p class="ayc-muted">This is a description of your log, not a diagnosis. A doctor can talk through what your pattern means for you.</p></div>';
+    }
+
+    if (ci.eps.length) {
+      h += '<h3>Your cycle history</h3><table><tr><th>Period started</th><th>Period length</th><th>Cycle length</th><th>Moon at start</th></tr>';
+      var list = ci.eps.slice().reverse().slice(0, 24);
+      each(list, function (e) {
+        var m = moonDay(e.start);
+        h += '<tr><td>' + esc(nice(e.start)) + '</td><td>' + plural(e.len, 'day') + '</td><td>' + (e.cycle ? plural(e.cycle, 'day') : 'current') + '</td><td>' + PHASES[m.pi] + ' in ' + SIGNS[m.sign] + '</td></tr>';
+      });
+      h += '</table>';
+      if (ci.lens.length >= 2) {
+        h += '<p class="ayc-muted">Average cycle ' + r1(mean(ci.lens)) + ' days (shortest ' + Math.min.apply(null, ci.lens) + ', longest ' + Math.max.apply(null, ci.lens) + '). Most cycles fall between 21 and 35 days.</p>';
+      }
+    }
+    $('ayc-p-cycle').innerHTML = h;
+  }
+
+  /* ---------- Patterns ---------- */
+  function bars(rows, max) {
+    var h = '<div class="ayc-bars">';
+    each(rows, function (r) {
+      var w = max ? Math.round(r[1] / max * 100) : 0;
+      h += '<div class="ayc-brow"><span>' + esc(r[0]) + '</span><span class="ayc-btrack"><span class="ayc-bfill" style="display:block;width:' + w + '%"></span></span><span>' + esc(r[2] != null ? r[2] : r[1]) + '</span></div>';
+    });
+    return h + '</div>';
+  }
+  function renderPatterns() {
+    var ci = buildPhases(), ks = sortedKeys(), logged = [], nat = natal(), h = '', found = [];
+    each(ks, function (k) { var r = dayRec(k); if (hasContent(r)) { logged.push(k); } });
+    h += '<p>Patterns compare what you log with the Moon\'s phase and sign on each day, your cycle phase, and your birth Moon. The more days you log, the more these mean. A pattern seen only two or three times may be chance.</p>';
+    if (logged.length < 10 && ci.eps.length < 3) {
+      h += '<div class="ayc-card"><p>You have ' + plural(logged.length, 'logged day') + ' and ' + plural(ci.eps.length, 'period') + ' so far. Patterns start to show after about 3 periods or 20 logged days. Keep logging, even on days when nothing stands out, because ordinary days are what the unusual ones are compared against.</p></div>';
+    }
+
+    /* period starts and the Moon */
+    if (ci.eps.length) {
+      var byPh = [0, 0, 0, 0, 0, 0, 0, 0], bySign = [], byEl = [0, 0, 0, 0], nearNew = 0, nearFull = 0, i;
+      for (i = 0; i < 12; i++) { bySign.push(0); }
+      each(ci.eps, function (e) {
+        var m = moonDay(e.start);
+        byPh[m.pi]++; bySign[m.sign]++; byEl[m.sign % 4]++;
+        if (m.phase < 45 || m.phase > 315) { nearNew++; } else if (m.phase > 135 && m.phase < 225) { nearFull++; }
+      });
+      var n = ci.eps.length, maxp = Math.max.apply(null, byPh), rows = [];
+      each(PHASES, function (p, j) { rows.push([p, byPh[j]]); });
+      h += '<h3>When your periods start: Moon phase</h3>' + bars(rows, maxp);
+      h += '<p class="ayc-muted">Of your ' + plural(n, 'period') + ', ' + nearNew + ' started within about 3 days of a New Moon and ' + nearFull + ' within about 3 days of a Full Moon. If periods landed at random, each would get about a quarter.</p>';
+      if (n >= 3) {
+        if (nearNew / n >= 0.5) { found.push('Your periods often start near the New Moon. In folk tradition this is called a White Moon cycle, with ovulation near the Full Moon.'); }
+        else if (nearFull / n >= 0.5) { found.push('Your periods often start near the Full Moon. In folk tradition this is called a Red Moon cycle, with ovulation near the New Moon.'); }
+      }
+      var srows = [], maxs = Math.max.apply(null, bySign);
+      each(SIGNS, function (s, j) { if (bySign[j]) { srows.push([s, bySign[j]]); } });
+      h += '<h3>When your periods start: Moon sign and element</h3>' + bars(srows, maxs);
+      var erows = []; each(ELEM, function (e, j) { erows.push([e, byEl[j]]); });
+      h += bars(erows, Math.max.apply(null, byEl));
+      if (n >= 4) { each(ELEM, function (e, j) { if (byEl[j] / n >= 0.5) { found.push('Half or more of your periods (' + byEl[j] + ' of ' + n + ') started with the Moon in ' + (e === 'Earth' || e === 'Air' ? 'an ' : 'a ') + e + ' sign.'); } }); }
+    }
+
+    /* ratings by Moon phase and cycle phase */
+    var groups = { phase: {}, cyc: {}, elem: {} };
+    each(logged, function (k) {
+      var r = dayRec(k), m = moonDay(k), pm = phaseMap[k];
+      var keys = [['phase', PHASES[m.pi]], ['elem', ELEM[m.sign % 4]]];
+      if (pm && !pm.est) { keys.push(['cyc', PHNAME[pm.ph]]); }
+      each(keys, function (g) {
+        var o = groups[g[0]][g[1]] || (groups[g[0]][g[1]] = { n: 0, mood: [], energy: [], sleep: [], sym: {} });
+        o.n++;
+        each(['mood', 'energy', 'sleep'], function (f) { if (r[f]) { o[f].push(r[f]); } });
+        each(r.sym || [], function (s) { o.sym[s] = (o.sym[s] || 0) + 1; });
+      });
+    });
+    function ratingTable(title, g, order) {
+      var any = false, t = '<h3>' + title + '</h3><table><tr><th></th><th>Days logged</th><th>Mood</th><th>Energy</th><th>Sleep</th></tr>';
+      each(order, function (name) {
+        var o = g[name]; if (!o) { return; }
+        any = true;
+        t += '<tr><td>' + esc(name) + '</td><td>' + o.n + '</td><td>' + (o.mood.length ? r1(mean(o.mood)) : '') + '</td><td>' + (o.energy.length ? r1(mean(o.energy)) : '') + '</td><td>' + (o.sleep.length ? r1(mean(o.sleep)) : '') + '</td></tr>';
+      });
+      return any ? t + '</table><p class="ayc-muted">Ratings are averages on your 1 to 5 scale.</p>' : '';
+    }
+    var cycOrder = []; each(['menstrual', 'follicular', 'ovulation', 'luteal', 'pms'], function (p) { cycOrder.push(PHNAME[p]); });
+    h += ratingTable('Mood, energy and sleep by cycle phase', groups.cyc, cycOrder);
+    h += ratingTable('Mood, energy and sleep by Moon phase', groups.phase, PHASES);
+    h += ratingTable('Mood, energy and sleep by the Moon\'s element', groups.elem, ELEM);
+    each([['phase', PHASES, 'Moon phase'], ['elem', ELEM, 'Moon element'], ['cyc', cycOrder, 'cycle phase']], function (gg) {
+      var g = groups[gg[0]], best = null, worst = null;
+      each(gg[1], function (name) {
+        var o = g[name]; if (!o || o.mood.length < 3) { return; }
+        var m = mean(o.mood);
+        if (!best || m > best[1]) { best = [name, m]; }
+        if (!worst || m < worst[1]) { worst = [name, m]; }
+      });
+      if (best && worst && best[1] - worst[1] >= 0.8) { found.push('By ' + gg[2] + ', your mood averages highest in ' + best[0] + ' (' + r1(best[1]) + ') and lowest in ' + worst[0] + ' (' + r1(worst[1]) + ').'); }
+    });
+
+    /* symptoms that cluster */
+    var totals = {}, nLog = logged.length;
+    each(logged, function (k) { each(dayRec(k).sym || [], function (s) { totals[s] = (totals[s] || 0) + 1; }); });
+    var symRows = [];
+    var sk; for (sk in totals) { if (totals.hasOwnProperty(sk)) { symRows.push([SYMNAME[sk] || sk, totals[sk]]); } }
+    symRows.sort(function (a, b) { return b[1] - a[1]; });
+    if (symRows.length) { h += '<h3>Your most logged symptoms</h3>' + bars(symRows.slice(0, 12), symRows[0][1]); }
+    var cand = [];
+    for (sk in totals) {
+      if (!totals.hasOwnProperty(sk) || totals[sk] < 3) { continue; }
+      var base = totals[sk] / nLog;
+      each([['phase', PHASES], ['elem', ELEM], ['cyc', cycOrder]], function (gg) {
+        each(gg[1], function (name) {
+          var o = groups[gg[0]][name]; if (!o || o.n < 4 || !o.sym[sk] || o.sym[sk] < 3) { return; }
+          var rate = o.sym[sk] / o.n;
+          if (rate >= base * 1.6 && rate >= 0.3) { cand.push({ s: sk, g: gg[0], name: name, rate: rate, base: base, lift: rate / base }); }
+        });
+      });
+    }
+    cand.sort(function (a, b) { return b.lift - a.lift; });
+    var symSeen = {}, symLines = 0;
+    each(cand, function (c) {
+      var key = c.s + c.g;
+      if (symSeen[key] || symLines >= 8) { return; }
+      symSeen[key] = 1; symLines++;
+      var where = c.g === 'cyc' ? 'your ' + c.name.toLowerCase() + ' phase' : (c.g === 'elem' ? 'days with the Moon in ' + c.name + ' signs' : 'the ' + c.name);
+      var nm = SYMNAME[c.s] || c.s; nm = (nm === 'Calm and clear') ? 'calm, clear days' : nm.charAt(0).toLowerCase() + nm.slice(1);
+      found.push('You logged ' + nm + ' on ' + Math.round(c.rate * 100) + '% of your days in ' + where + ', compared with ' + Math.round(c.base * 100) + '% of all your logged days.');
+    });
+
+    /* birth Moon */
+    if (nat && logged.length >= 10) {
+      var inSign = { n: 0, mood: [], sym: 0 }, other = { n: 0, mood: [], sym: 0 };
+      each(logged, function (k) {
+        var r = dayRec(k), m = moonDay(k), o = (m.sign === nat.sign) ? inSign : other;
+        o.n++; if (r.mood) { o.mood.push(r.mood); } o.sym += (r.sym || []).length;
+      });
+      h += '<h3>Your birth Moon sign</h3><p>When the Moon passes through ' + SIGNS[nat.sign] + ' (your natal Moon sign, about two and a half days each month) you logged ' + plural(inSign.n, 'day') + '.';
+      if (inSign.mood.length >= 2 && other.mood.length >= 2) { h += ' Mood averaged ' + r1(mean(inSign.mood)) + ' on those days and ' + r1(mean(other.mood)) + ' on the rest.'; }
+      if (inSign.n >= 2) { h += ' You logged ' + r1(inSign.sym / inSign.n) + ' symptoms a day then, and ' + r1(other.sym / Math.max(1, other.n)) + ' on other days.'; }
+      h += '</p>';
+      if (inSign.mood.length >= 3 && other.mood.length >= 3 && Math.abs(mean(inSign.mood) - mean(other.mood)) >= 0.8) {
+        found.push('Your mood is noticeably ' + (mean(inSign.mood) > mean(other.mood) ? 'higher' : 'lower') + ' when the Moon is back in your natal Moon sign, ' + SIGNS[nat.sign] + '.');
+      }
+    }
+
+    /* temperature chart for the current or last cycle */
+    if (ci.last) {
+      var pts = [], d0 = ci.last.start, dd;
+      for (dd = 0; dd < 45; dd++) { var kk = addDays(d0, dd); if (kk > todayKey()) { break; } var rr = dayRec(kk); if (rr && rr.bbt) { pts.push([dd + 1, rr.bbt]); } }
+      if (pts.length >= 4) { h += '<h3>Waking temperature this cycle</h3>' + tempChart(pts); }
+    }
+
+    var head = '<h3>What stands out</h3>';
+    if (found.length) { head += '<div class="ayc-card ayc-mist"><ul>'; each(found, function (f) { head += '<li>' + esc(f) + '</li>'; }); head += '</ul><p class="ayc-muted">These are patterns in your own log, not rules. Most large studies find no single Moon pattern that applies to everyone, which is exactly why your own record is the interesting part.</p></div>'; }
+    else { head += '<div class="ayc-card"><p>Nothing stands out strongly yet. Keep logging and check back after your next period.</p></div>'; }
+    $('ayc-p-pat').innerHTML = head + h;
+  }
+  function tempChart(pts) {
+    var W = 520, H = 160, minT = Infinity, maxT = -Infinity, maxD = 0;
+    each(pts, function (p) { if (p[1] < minT) { minT = p[1]; } if (p[1] > maxT) { maxT = p[1]; } if (p[0] > maxD) { maxD = p[0]; } });
+    if (maxT - minT < 0.4) { maxT += 0.2; minT -= 0.2; }
+    function x(d) { return 30 + (d - 1) / Math.max(1, maxD - 1) * (W - 45); }
+    function y(t) { return H - 20 - (t - minT) / (maxT - minT) * (H - 35); }
+    var path = '', h = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;max-width:640px;background:#FFFFFF;border:1px solid #DCD3BF;border-radius:8px" role="img" aria-label="Waking temperature by cycle day">';
+    each(pts, function (p, i) { path += (i ? 'L' : 'M') + x(p[0]).toFixed(1) + ',' + y(p[1]).toFixed(1); });
+    h += '<path d="' + path + '" fill="none" stroke="#4E3F7A" stroke-width="2"/>';
+    each(pts, function (p) { h += '<circle cx="' + x(p[0]).toFixed(1) + '" cy="' + y(p[1]).toFixed(1) + '" r="3" fill="#0E6058"/>'; });
+    h += '<text x="4" y="14" font-size="11" fill="#16302A">' + maxT.toFixed(1) + '</text><text x="4" y="' + (H - 20) + '" font-size="11" fill="#16302A">' + minT.toFixed(1) + '</text><text x="30" y="' + (H - 4) + '" font-size="11" fill="#16302A">Day 1</text><text x="' + (W - 60) + '" y="' + (H - 4) + '" font-size="11" fill="#16302A">Day ' + maxD + '</text></svg>';
+    return h + '<p class="ayc-muted">A rise that holds for three days or more usually comes after ovulation.</p>';
+  }
+
+  /* ---------- My Chart ---------- */
+  function fillTz() {
+    var s = $('ayc-btz'); if (!s || s.options.length) { return; }
+    var h = '', lt = localTz();
+    each(zones(), function (z) { h += '<option value="' + esc(z) + '"' + (z === lt ? ' selected' : '') + '>' + esc(z.replace(/_/g, ' ')) + '</option>'; });
+    s.innerHTML = h;
+  }
+  function renderNatal() {
+    fillTz();
+    var b = D.settings.birth;
+    if (b) { $('ayc-bname').value = b.name || ''; $('ayc-bdate').value = b.date || ''; $('ayc-btime').value = b.time || ''; if (b.tz) { $('ayc-btz').value = b.tz; } $('ayc-bplace').value = b.place || ''; $('ayc-bhs').value = b.hs || 'P'; }
+    if (b && !pendPlace && b.lat !== undefined && b.lat !== '') { pendPlace = { name: b.place, lat: b.lat, lon: b.lon }; }
+    $('ayc-bplacemsg').textContent = pendPlace ? 'Birth place: ' + (pendPlace.name || '') + ' (' + (+pendPlace.lat).toFixed(2) + ', ' + (+pendPlace.lon).toFixed(2) + ')' : 'Add your birth place to see your houses on the Cycle Chart tab.';
+    var sp = $('ayc-sp'), pp = passportPeople();
+    sp.innerHTML = pp.length ? '<button type="button" id="ayc-usesp">Use my Sky Passport</button><span class="ayc-muted">Fills in your saved birth details.</span>' : '';
+    var n = natal(), h = '';
+    if (n) {
+      h = '<div class="ayc-card"><div class="ayc-row" style="gap:14px">' + moonSvg(n.phase, 52) + '<div><b>Natal Moon ' + signTxt(n.lon) + '</b> (' + elemOf(n.sign) + ')<br>Natal Sun ' + signTxt(n.sun) + '<br>Born under a ' + PHASES[n.pi] + ', ' + Math.round(n.phase) + ' degrees from the Sun' + (n.noTime ? '<br><span class="ayc-muted">Calculated for noon, since no birth time was entered.</span>' : '') + '</div></div>';
+      var nxt = nextReturns(n);
+      h += '<p>Next lunar return: <b>' + esc(nxt.ret ? nice(nxt.ret) : 'not found') + '</b>. Next birth phase return: <b>' + esc(nxt.ph ? nice(nxt.ph) : 'not found') + '</b>. Both are marked on the Calendar each month.</p></div>';
+    }
+    $('ayc-natal').innerHTML = h;
+  }
+  function nextReturns(n) {
+    var out = { ret: null, ph: null }, t = todayKey(), i;
+    for (i = 0; i < 32 && (!out.ret || !out.ph); i++) {
+      var k = addDays(t, i), m = moonDay(k);
+      if (!out.ret && crossed(m.s0.lon, m.s1.lon, n.lon)) { out.ret = k; }
+      if (!out.ph && crossed(m.s0.phase, m.s1.phase, n.phase)) { out.ph = k; }
+    }
+    return out;
+  }
+  var pendPlace = null, placeHits = [];
+  function findPlace() {
+    var q = $('ayc-bplace').value.replace(/^\s+|\s+$/g, ''), box = $('ayc-bplaces');
+    if (q.length < 2) { return; }
+    if (!window.aiaPlaceSearch) { box.innerHTML = '<p class="ayc-muted">Place search is still loading. Try again in a moment.</p>'; return; }
+    box.innerHTML = '<p class="ayc-muted">Searching...</p>';
+    window.aiaPlaceSearch(q).then(function (list) {
+      placeHits = (list || []).slice(0, 6);
+      var h = ''; each(placeHits, function (p, i) { h += '<button type="button" class="ayc-place" id="ayc-pl-' + i + '">' + esc([p.name, p.admin1, p.country].filter(function (x) { return x; }).join(', ')) + '</button>'; });
+      box.innerHTML = h || '<p class="ayc-muted">No places found. Try the city with its state or country.</p>';
+    }, function () { box.innerHTML = '<p class="ayc-muted">Place search did not answer. Please try again.</p>'; });
+  }
+  function pickPlace(i) {
+    var p = placeHits[i]; if (!p) { return; }
+    var nm = [p.name, p.admin1, p.country].filter(function (x) { return x; }).join(', ');
+    pendPlace = { name: nm, lat: +p.latitude, lon: +p.longitude };
+    $('ayc-bplace').value = nm; $('ayc-bplaces').innerHTML = '';
+    if (p.timezone) { $('ayc-btz').value = p.timezone; }
+    $('ayc-bplacemsg').textContent = 'Birth place: ' + nm + '. Press Save to keep it.';
+  }
+  function passportPeople() { var d = parse(getLS('aia-sky-passport-v1'), null); return (d && d.people) ? d.people : []; }
+  function useSp() {
+    var d = parse(getLS('aia-sky-passport-v1'), null), p = null, i;
+    if (!d || !d.people || !d.people.length) { return; }
+    for (i = 0; i < d.people.length; i++) { if (d.people[i].id === d.active) { p = d.people[i]; } }
+    p = p || d.people[0];
+    $('ayc-bname').value = p.name || ''; $('ayc-bdate').value = p.date || '';
+    $('ayc-btime').value = (p.time && !p.noTime) ? p.time : '';
+    if (p.tz) { $('ayc-btz').value = p.tz; }
+    if (p.lat !== undefined && p.lat !== null && p.lat !== '' && isFinite(+p.lat)) { pendPlace = { name: p.place || '', lat: +p.lat, lon: +p.lon }; $('ayc-bplace').value = p.place || ''; $('ayc-bplacemsg').textContent = 'Birth place: ' + (p.place || '') + '. Press Save to keep it.'; }
+  }
+  function saveBirth() {
+    var date = $('ayc-bdate').value;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) { $('ayc-natal').innerHTML = '<p class="ayc-warn">Please enter a birth date.</p>'; return; }
+    D.settings.birth = { name: $('ayc-bname').value.slice(0, 60), date: date, time: $('ayc-btime').value || '', tz: $('ayc-btz').value || localTz(), hs: $('ayc-bhs').value || 'P' };
+    if (pendPlace) { D.settings.birth.place = String(pendPlace.name || '').slice(0, 120); D.settings.birth.lat = +pendPlace.lat; D.settings.birth.lon = +pendPlace.lon; }
+    D.settings.u = Date.now(); persist(); renderNatal();
+  }
+
+  /* ---------- natal chart and the Cycle Chart ---------- */
+  var ASP = [[0, 'Conjunction', '\u260C'], [60, 'Sextile', '\u26B9'], [90, 'Square', '\u25A1'], [120, 'Trine', '\u25B3'], [180, 'Opposition', '\u260D']];
+  var PGLY = { Sun: '\u2609', Moon: '\u263D', Mercury: '\u263F', Venus: '\u2640', Mars: '\u2642', Jupiter: '\u2643', Saturn: '\u2644', Uranus: '\u2645', Neptune: '\u2646', Pluto: '\u2647', 'North Node': '\u260A', Ascendant: 'AC', Midheaven: 'MC' };
+  var TPL = ['Sun', 'Moon', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Pluto', 'North Node'];
+  var NPL = ['Sun', 'Moon', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Pluto', 'North Node', 'Ascendant', 'Midheaven'];
+  var ORB = { Moon: 6, Sun: 3, Mercury: 3, Venus: 3, Mars: 3, Jupiter: 2, Saturn: 2, Uranus: 1.5, Neptune: 1.5, Pluto: 1.5, 'North Node': 1.5 };
+  var SLOW = { Jupiter: 1, Saturn: 1, Uranus: 1, Neptune: 1, Pluto: 1, 'North Node': 1 };
+  var HOUSEW = ['self, body and how you meet the world', 'resources, values and the senses', 'communication, siblings and the near environment', 'home, family, roots and private life', 'creativity, pleasure, romance and children', 'health, daily routines and work habits', 'partners and one-to-one relationships', 'intimacy, shared resources, release and renewal', 'beliefs, study, travel and meaning', 'career, reputation and public life', 'friends, groups and hopes', 'rest, solitude, dreams and what is hidden'];
+  var PLW = { Sun: 'vitality and identity', Moon: 'feelings, body rhythms and needs', Mercury: 'thinking and communication', Venus: 'pleasure, love and the reproductive system in the classical scheme', Mars: 'heat, blood, drive and inflammation', Jupiter: 'expansion and abundance', Saturn: 'limits, structure and endurance', Uranus: 'sudden change and disruption', Neptune: 'sensitivity, fog and dissolving', Pluto: 'intensity, depth and transformation', 'North Node': 'direction and growth', Ascendant: 'the body and self', Midheaven: 'public life and direction' };
+  var natCache = null, natKey = '';
+  function natalChart() {
+    var b = D.settings.birth;
+    if (!b || !b.date || b.lat === undefined || b.lat === '' || b.lat === null || !window.aiaLocalChart) { return null; }
+    var key = JSON.stringify(b);
+    if (natCache && natKey === key) { return natCache; }
+    try {
+      var c = window.aiaLocalChart({ date: b.date, time: b.time || '12:00', timezone: b.tz || 'UTC', latitude: +b.lat, longitude: +b.lon, house_system: b.hs || 'P', node_type: 'true' });
+      var pts = {}, cusps = [0];
+      each(c.bodies, function (x) { pts[x.name] = x.longitude; });
+      pts.Ascendant = c.angles.ascendant.longitude; pts.Midheaven = c.angles.midheaven.longitude;
+      each(c.houses, function (x) { cusps[x.house] = x.longitude; });
+      natCache = { pts: pts, cusps: cusps, asc: pts.Ascendant, hs: c.input.house_system_label || '', noTime: !b.time };
+      natKey = key;
+    } catch (e) { natCache = null; }
+    return natCache;
+  }
+  var trCache = {};
+  function transitAt(k, time) {
+    var b = D.settings.birth || {}, ck = k + ' ' + (time || '');
+    if (trCache[ck]) { return trCache[ck]; }
+    var out = null;
+    try {
+      var c = window.aiaLocalChart({ date: k, time: time || '12:00', timezone: localTz(), latitude: +b.lat || 0, longitude: +b.lon || 0, house_system: 'W', node_type: 'true' });
+      out = {}; each(c.bodies, function (x) { out[x.name] = x.longitude; });
+    } catch (e) { out = null; }
+    trCache[ck] = out;
+    return out;
+  }
+  function houseOf(lon, cusps) {
+    var k, a, b2, span, into;
+    for (k = 1; k <= 12; k++) { a = cusps[k]; b2 = cusps[k === 12 ? 1 : k + 1]; span = n360(b2 - a); into = n360(lon - a); if (into < span) { return k; } }
+    return 1;
+  }
+  function aspectOf(t, n, orb) {
+    var d = Math.abs(((t - n) % 360 + 540) % 360 - 180), sep = 180 - d, i;
+    for (i = 0; i < ASP.length; i++) { var o = Math.abs(sep - ASP[i][0]); if (o <= orb) { return { a: ASP[i], orb: o }; } }
+    return null;
+  }
+  var ORD = ['1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th', '9th', '10th', '11th', '12th'];
+  function eventSets() {
+    var sets = [['starts', 'Days my period started']], counts = {}, ks = sortedKeys();
+    each(ks, function (k) { var r = dayRec(k); each(r.sym || [], function (s) { counts[s] = (counts[s] || 0) + 1; }); });
+    var sk; for (sk in counts) { if (counts.hasOwnProperty(sk) && counts[sk] >= 2) { sets.push(['sym:' + sk, 'Days with ' + (SYMNAME[sk] || sk).toLowerCase()]); } }
+    sets.push(['heavy', 'Heavy flow days'], ['moodlow', 'Days I rated my mood 1 or 2'], ['moodhigh', 'Days I rated my mood 4 or 5']);
+    return sets;
+  }
+  function eventDays(set) {
+    var out = [], ks = sortedKeys();
+    if (set === 'starts') { each(cycleInfo().eps, function (e) { var r = dayRec(e.start) || {}; out.push({ k: e.start, time: r.time || '' }); }); return out; }
+    each(ks, function (k) {
+      var r = dayRec(k); if (!r) { return; }
+      var hit = (set === 'heavy' && r.flow === 'heavy') || (set === 'moodlow' && r.mood && r.mood <= 2) || (set === 'moodhigh' && r.mood >= 4) || (set.indexOf('sym:') === 0 && r.sym && r.sym.indexOf(set.slice(4)) > -1);
+      if (hit) { out.push({ k: k, time: '' }); }
+    });
+    return out;
+  }
+  var ccSet = 'starts', ccOne = '';
+  function renderCC() {
+    var el = $('ayc-p-cc'), nc = natalChart(), h = '';
+    if (!nc) {
+      el.innerHTML = '<h3>Your cycle on your chart</h3><p>This tab places each period start (or any day you choose) on your birth chart, so you can see which houses and signs the Moon keeps returning to, and which of your natal planets it touches. Add your birth date, time and birth place in <b>My Chart</b> first, since houses need the birth place.</p><button type="button" data-tab="chart">Open My Chart</button>';
+      return;
+    }
+    var sets = eventSets(), i, found = false;
+    each(sets, function (s) { if (s[0] === ccSet) { found = true; } });
+    if (!found) { ccSet = 'starts'; }
+    var evs = eventDays(ccSet);
+    h += '<div class="ayc-g3"><div><label for="ayc-ccset">Show</label><select id="ayc-ccset">';
+    each(sets, function (s) { h += '<option value="' + esc(s[0]) + '"' + (s[0] === ccSet ? ' selected' : '') + '>' + esc(s[1]) + '</option>'; });
+    h += '</select></div><div><label for="ayc-ccone">Chart for</label><select id="ayc-ccone"><option value="">All of them (Moon positions)</option>';
+    each(evs.slice().reverse(), function (e) { h += '<option value="' + e.k + '"' + (e.k === ccOne ? ' selected' : '') + '>' + esc(nice(e.k)) + '</option>'; });
+    h += '</select></div><div><p class="ayc-muted" style="margin-top:22px">' + esc(nc.hs) + ' houses' + (nc.noTime ? ', no birth time (houses are approximate)' : '') + '</p></div></div>';
+    if (!evs.length) { el.innerHTML = h + '<div class="ayc-card"><p>Nothing logged for this yet. Log your period start days on the Calendar and they will appear here.</p></div>'; return; }
+    var rows = [];
+    each(evs, function (e) {
+      var tr = transitAt(e.k, e.time); if (!tr) { return; }
+      var row = { k: e.k, time: e.time, tr: tr, mh: houseOf(tr.Moon, nc.cusps), ms: Math.floor(tr.Moon / 30), hits: [] };
+      each(TPL, function (tp) {
+        if (tr[tp] === undefined) { return; }
+        each(NPL, function (np) {
+          if (nc.pts[np] === undefined) { return; }
+          var a = aspectOf(tr[tp], nc.pts[np], ORB[tp] || 2);
+          if (a) { row.hits.push({ t: tp, n: np, a: a.a, orb: a.orb }); }
+        });
+      });
+      rows.push(row);
+    });
+    if (ccOne && !rows.some(function (r) { return r.k === ccOne; })) { ccOne = ''; }
+    var one = null; each(rows, function (r) { if (r.k === ccOne) { one = r; } });
+    h += '<div class="ayc-g2" style="align-items:start"><div>' + wheel(nc, rows, one) + '</div><div>';
+    if (one) {
+      h += '<h3>' + esc(nice(one.k)) + (one.time ? ' at ' + esc(one.time) : '') + '</h3><p>Transiting Moon in ' + signTxt(one.tr.Moon) + ', in your <b>' + ORD[one.mh - 1] + ' house</b> (' + HOUSEW[one.mh - 1] + ').</p>';
+      h += '<table><tr><th>Transit</th><th>Aspect</th><th>Natal</th><th>Orb</th><th>Natal house of transit</th></tr>';
+      one.hits.sort(function (a, b) { return a.orb - b.orb; });
+      each(one.hits, function (x) { h += '<tr><td>' + PGLY[x.t] + ' ' + x.t + '</td><td>' + x.a[2] + ' ' + x.a[1] + '</td><td>' + (PGLY[x.n] || '') + ' ' + x.n + '</td><td>' + x.orb.toFixed(1) + '\u00b0</td><td>' + ORD[houseOf(one.tr[x.t], nc.cusps) - 1] + '</td></tr>'; });
+      h += '</table><p class="ayc-muted">' + (one.time ? '' : 'Calculated for noon on that day. Add the time your period started on the Calendar for an exact Moon.') + '</p>';
+    } else {
+      h += summaryHTML(rows, nc);
+    }
+    h += '</div></div>';
+    h += impactHTML(rows);
+    el.innerHTML = h;
+  }
+  function summaryHTML(rows, nc) {
+    var n = rows.length, hc = [], sc = [], th = [], i, h = '';
+    for (i = 0; i < 12; i++) { hc.push(0); sc.push(0); th.push(0); }
+    each(rows, function (r) { hc[r.mh - 1]++; sc[r.ms]++; th[r.mh - 1]++; if (r.ms !== r.mh - 1) { th[r.ms]++; } });
+    var top = 0; for (i = 1; i < 12; i++) { if (th[i] > th[top]) { top = i; } }
+    h += '<h3>Where the Moon was</h3>';
+    if (n >= 2 && th[top] >= 2) {
+      h += '<div class="ayc-card ayc-mist"><p>On <b>' + th[top] + ' of ' + n + '</b> of these days the Moon was in <b>' + SIGNS[top] + ' or your ' + ORD[top] + ' house</b>, the sign and house that share one theme: ' + HOUSEW[top] + '.</p></div>';
+    }
+    var hr = [], sr = [];
+    for (i = 0; i < 12; i++) { if (hc[i]) { hr.push([ORD[i] + ' house', hc[i]]); } if (sc[i]) { sr.push([SIGNS[i], sc[i]]); } }
+    h += '<h4>By your houses</h4>' + bars(hr, Math.max.apply(null, hc)) + '<h4>By sign</h4>' + bars(sr, Math.max.apply(null, sc));
+    return h;
+  }
+  function impactHTML(rows) {
+    var h = '', cols = rows.slice(-12), n = rows.length, pair = {}, i;
+    each(rows, function (r) { var seen = {}; each(r.hits, function (x) { var key = x.t + '|' + x.a[1] + '|' + x.n; if (seen[key]) { return; } seen[key] = 1; pair[key] = (pair[key] || 0) + 1; }); });
+    var list = [], k;
+    for (k in pair) { if (pair.hasOwnProperty(k) && pair[k] >= 2 && pair[k] / n >= 0.4) { var p = k.split('|'); list.push({ t: p[0], a: p[1], n: p[2], c: pair[k] }); } }
+    list.sort(function (a, b) { return (SLOW[a.t] ? 1 : 0) - (SLOW[b.t] ? 1 : 0) || b.c - a.c; });
+    h += '<h3>What keeps getting touched</h3>';
+    if (n < 2) { h += '<p>Log a few more of these days to see repeating contacts.</p>'; }
+    else if (!list.length) { h += '<p>No single transit to your chart repeats on 40% or more of these days yet.</p>'; }
+    else {
+      h += '<ul>';
+      each(list.slice(0, 12), function (x) {
+        h += '<li><b>' + x.t + ' ' + x.a.toLowerCase() + ' your natal ' + x.n + '</b> on ' + x.c + ' of ' + n + (SLOW[x.t] ? ' (a slow transit, so it stays in place for months and shows up on most days)' : '') + '. ' + x.n + ' in your chart speaks to ' + (PLW[x.n] || '') + '.</li>';
+      });
+      h += '</ul>';
+    }
+    h += '<h3>Impact chart</h3><p class="ayc-muted">Each column is one of these days (most recent 12). A cell shows which transiting planets aspect that natal point, with the aspect glyph. Shaded cells are within 2 degrees.</p><div class="ayc-ig"><table><tr><th>Natal</th>';
+    each(cols, function (r) { h += '<th>' + esc(short(r.k)) + '<br><span class="ayc-muted">Moon ' + ORD[r.mh - 1] + '</span></th>'; });
+    h += '</tr>';
+    each(NPL, function (np) {
+      h += '<tr><td>' + (PGLY[np] || '') + ' ' + np + '</td>';
+      each(cols, function (r) {
+        var cell = [], tight = false;
+        each(r.hits, function (x) { if (x.n === np) { cell.push('<span title="' + x.t + ' ' + x.a[1] + ' ' + np + ', orb ' + x.orb.toFixed(1) + '">' + PGLY[x.t] + x.a[2] + '</span>'); if (x.orb <= 2) { tight = true; } } });
+        h += '<td class="' + (cell.length ? (tight ? 'ayc-tight' : 'ayc-hit') : '') + '">' + cell.join(' ') + '</td>';
+      });
+      h += '</tr>';
+    });
+    return h + '</table></div>';
+  }
+  function wheel(nc, rows, one) {
+    var S = 560, c = S / 2, R0 = 262, R1 = 228, R2 = 200, R3 = 70, asc = nc.asc, h = '';
+    function ang(lon) { return (180 - (lon - asc)) * Math.PI / 180; }
+    function px(lon, r) { return (c + r * Math.cos(ang(lon))).toFixed(1); }
+    function py(lon, r) { return (c - r * Math.sin(ang(lon))).toFixed(1); }
+    h += '<svg class="ayc-wheel" viewBox="0 0 ' + S + ' ' + S + '" role="img" aria-label="Your birth chart with the Moon positions of these days">';
+    h += '<circle cx="' + c + '" cy="' + c + '" r="' + R0 + '" fill="#FFFDF8" stroke="#9C8F74"/><circle cx="' + c + '" cy="' + c + '" r="' + R1 + '" fill="#F4EFE4" stroke="#9C8F74"/><circle cx="' + c + '" cy="' + c + '" r="' + R2 + '" fill="#FFFFFF" stroke="#9C8F74"/><circle cx="' + c + '" cy="' + c + '" r="' + R3 + '" fill="#FBF8F1" stroke="#C9BFA8"/>';
+    var i;
+    for (i = 0; i < 12; i++) {
+      var l0 = i * 30;
+      h += '<line x1="' + px(l0, R1) + '" y1="' + py(l0, R1) + '" x2="' + px(l0, R2) + '" y2="' + py(l0, R2) + '" stroke="#9C8F74"/>';
+      h += '<text x="' + px(l0 + 15, (R1 + R2) / 2) + '" y="' + py(l0 + 15, (R1 + R2) / 2) + '" font-size="15" text-anchor="middle" dominant-baseline="central" fill="#4E3F7A">' + GLY[i] + '</text>';
+    }
+    for (i = 1; i <= 12; i++) {
+      var cl = nc.cusps[i], nx = nc.cusps[i === 12 ? 1 : i + 1], mid = cl + n360(nx - cl) / 2, ax = (i === 1 || i === 4 || i === 7 || i === 10);
+      h += '<line x1="' + px(cl, R2) + '" y1="' + py(cl, R2) + '" x2="' + px(cl, R3) + '" y2="' + py(cl, R3) + '" stroke="' + (ax ? '#16302A' : '#C9BFA8') + '" stroke-width="' + (ax ? 1.6 : 1) + '"/>';
+      h += '<text x="' + px(mid, R3 + 14) + '" y="' + py(mid, R3 + 14) + '" font-size="11" text-anchor="middle" dominant-baseline="central" fill="#4A5A55">' + i + '</text>';
+    }
+    /* natal planets, spread so glyphs do not overlap */
+    var nl = [];
+    each(NPL, function (p) { if (nc.pts[p] !== undefined && p !== 'Ascendant' && p !== 'Midheaven') { nl.push({ p: p, lon: nc.pts[p], d: nc.pts[p] }); } });
+    nl.sort(function (a, b) { return a.lon - b.lon; });
+    for (i = 1; i < nl.length; i++) { if (n360(nl[i].d - nl[i - 1].d) < 8) { nl[i].d = nl[i - 1].d + 8; } }
+    each(nl, function (x) {
+      h += '<line x1="' + px(x.lon, R2) + '" y1="' + py(x.lon, R2) + '" x2="' + px(x.lon, R2 - 8) + '" y2="' + py(x.lon, R2 - 8) + '" stroke="#16302A"/>';
+      h += '<text x="' + px(x.d, R2 - 24) + '" y="' + py(x.d, R2 - 24) + '" font-size="17" text-anchor="middle" dominant-baseline="central" fill="#16302A"><title>Natal ' + x.p + ' ' + signTxt(x.lon) + '</title>' + PGLY[x.p] + '\uFE0E</text>';
+    });
+    h += '<text x="' + px(asc, R3 - 14) + '" y="' + py(asc, R3 - 14) + '" font-size="11" text-anchor="middle" dominant-baseline="central" fill="#16302A">AC</text>';
+    if (one) {
+      var tl = [];
+      each(TPL, function (p) { if (one.tr[p] !== undefined) { tl.push({ p: p, lon: one.tr[p], d: one.tr[p] }); } });
+      tl.sort(function (a, b) { return a.lon - b.lon; });
+      for (i = 1; i < tl.length; i++) { if (n360(tl[i].d - tl[i - 1].d) < 8) { tl[i].d = tl[i - 1].d + 8; } }
+      each(tl, function (x) {
+        h += '<line x1="' + px(x.lon, R0) + '" y1="' + py(x.lon, R0) + '" x2="' + px(x.lon, R0 - 8) + '" y2="' + py(x.lon, R0 - 8) + '" stroke="#B23A48"/>';
+        h += '<text x="' + px(x.d, R0 + 14) + '" y="' + py(x.d, R0 + 14) + '" font-size="16" text-anchor="middle" dominant-baseline="central" fill="' + (x.p === 'Moon' ? '#B23A48' : '#4E3F7A') + '"><title>Transiting ' + x.p + ' ' + signTxt(x.lon) + '</title>' + PGLY[x.p] + '\uFE0E</text>';
+      });
+      each(one.hits, function (x) {
+        if (x.t !== 'Moon' || nc.pts[x.n] === undefined || x.n === 'Ascendant' || x.n === 'Midheaven') { return; }
+        h += '<line x1="' + px(one.tr.Moon, R3) + '" y1="' + py(one.tr.Moon, R3) + '" x2="' + px(nc.pts[x.n], R3) + '" y2="' + py(nc.pts[x.n], R3) + '" stroke="' + (x.a[0] === 90 || x.a[0] === 180 ? '#B23A48' : '#0E6058') + '" stroke-width="1.4" opacity=".8"/>';
+      });
+    } else {
+      each(rows, function (r, j) {
+        var rr = R0 - 12 - (j % 3) * 9, last = j === rows.length - 1;
+        h += '<circle cx="' + px(r.tr.Moon, rr) + '" cy="' + py(r.tr.Moon, rr) + '" r="' + (last ? 6 : 4.5) + '" fill="#B23A48" fill-opacity="' + (last ? 1 : 0.55) + '" stroke="#FFFFFF" stroke-width="1"><title>' + esc(nice(r.k)) + ': Moon ' + signTxt(r.tr.Moon) + ', ' + ORD[r.mh - 1] + ' house</title></circle>';
+      });
+    }
+    h += '</svg><p class="ayc-muted" style="text-align:center">' + (one ? 'Inner wheel: your birth chart. Outer ring: the sky on this day (Moon in red). Lines show the Moon\'s aspects to your planets.' : 'Each red dot is where the Moon was on one of these days. The darkest dot is the most recent. Tap a date in "Chart for" to see the whole sky that day.') + '</p>';
+    return h;
+  }
+
+  /* ---------- phone calendar (.ics) ---------- */
+  function renderIcs() {
+    var h = '<h4>Add to my phone calendar</h4><p class="ayc-muted">Downloads a calendar file with the next 12 months. On an iPhone or iPad, open the file and choose Add All; on Android or a computer, open it with Google Calendar or your calendar app. Download a fresh file after you log more periods so the dates stay current.</p><div>';
+    each([['per', 'Expected periods', true], ['pms', 'Premenstrual days', false], ['fert', 'Estimated fertile window', false], ['ret', 'My lunar returns and birth phase returns', true], ['lun', 'New and Full Moons', true]], function (o) {
+      h += '<label class="ayc-check"><input type="checkbox" data-ics="' + o[0] + '"' + (o[2] ? ' checked' : '') + '>' + o[1] + '</label>';
+    });
+    h += '</div><div class="ayc-row" style="margin-top:8px"><button type="button" class="ayc-pri" id="ayc-icsget">Download calendar file</button><span class="ayc-muted" id="ayc-icsmsg" aria-live="polite"></span></div>';
+    $('ayc-ics').innerHTML = h;
+  }
+  function icsDate(k) { return k.replace(/-/g, ''); }
+  function buildIcs() {
+    var want = {}, evs = [], t = todayKey(), end = addDays(t, 366), ci = cycleInfo(), s = D.settings;
+    each(root.querySelectorAll('[data-ics]'), function (c) { want[c.getAttribute('data-ics')] = c.checked; });
+    if (ci.last && s.stage !== 'meno' && s.stage !== 'moon') {
+      var k = addDays(ci.last.start, ci.L), g = 0;
+      while (k < t && g < 30) { k = addDays(k, ci.L); g++; }
+      while (k <= end) {
+        if (want.per) { evs.push(['Expected period', k, addDays(k, ci.P), 'Estimated from your logged cycles in Adventures in Your Cycle.']); }
+        if (want.pms) { evs.push(['Premenstrual days', addDays(k, -5), k, 'Estimated premenstrual days.']); }
+        if (want.fert) { var ov = addDays(k, -14); evs.push(['Estimated fertile window', addDays(ov, -5), addDays(ov, 2), 'An estimate only. Not a method of birth control.']); }
+        k = addDays(k, ci.L);
+      }
+    }
+    var nat = natal(), d;
+    if (want.ret && nat) {
+      for (d = 0; d < 366; d++) {
+        var kk = addDays(t, d), m = moonDay(kk);
+        if (crossed(m.s0.lon, m.s1.lon, nat.lon)) { evs.push(['My lunar return', kk, addDays(kk, 1), 'The Moon returns to its birth degree, ' + signTxt(nat.lon) + '.']); }
+        if (crossed(m.s0.phase, m.s1.phase, nat.phase)) { evs.push(['My birth phase return', kk, addDays(kk, 1), 'The Sun and Moon repeat the angle they made at your birth.']); }
+      }
+    }
+    if (want.lun) {
+      fillLunations(t, end);
+      var lk; for (lk in lunations) { if (lunations.hasOwnProperty(lk) && lk >= t && lk <= end && /New|Full/.test(lunations[lk])) { var mm = moonDay(lk), tg = /Full/.test(lunations[lk]) ? 180 : 0, ph0 = mm.s0.phase, ph1 = mm.s1.phase; if (tg === 0 && ph0 > 180) { ph0 -= 360; } if (ph1 < ph0) { ph1 += 360; } var fr = (ph1 - ph0) ? Math.min(1, Math.max(0, (tg - ph0) / (ph1 - ph0))) : 0.5, ml = n360(mm.s0.lon + fr * n360(mm.s1.lon - mm.s0.lon)); evs.push([lunations[lk] + ' in ' + SIGNS[Math.floor(ml / 30)], lk, addDays(lk, 1), 'From the Moon calendar at adventuresinastrology.com.']); } }
+    }
+    var now = new Date(), stamp = now.getUTCFullYear() + pad(now.getUTCMonth() + 1) + pad(now.getUTCDate()) + 'T' + pad(now.getUTCHours()) + pad(now.getUTCMinutes()) + '00Z';
+    var L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Adventures In Astrology//Adventures in Your Cycle//EN', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:My Cycle and Moon'];
+    each(evs, function (e, i) {
+      L.push('BEGIN:VEVENT', 'UID:ayc-' + icsDate(e[1]) + '-' + i + '@adventuresinastrology.com', 'DTSTAMP:' + stamp, 'DTSTART;VALUE=DATE:' + icsDate(e[1]), 'DTEND;VALUE=DATE:' + icsDate(e[2]), 'SUMMARY:' + e[0], 'DESCRIPTION:' + e[3].replace(/,/g, '\\,'), 'TRANSP:TRANSPARENT', 'END:VEVENT');
+    });
+    L.push('END:VCALENDAR');
+    return { text: L.join('\r\n'), n: evs.length };
+  }
+  function downloadIcs() {
+    var r = buildIcs(), msg = $('ayc-icsmsg');
+    if (!r.n) { if (msg) { msg.textContent = 'Nothing to add yet. Log a period start, or add your birth details for lunar returns.'; } return; }
+    var blob = new Blob([r.text], { type: 'text/calendar' }), a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'my-cycle-and-moon.ics';
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.parentNode.removeChild(a); }, 1000);
+    if (msg) { msg.textContent = r.n + ' dates in the file.'; }
+  }
+
+  /* ---------- share with the Moon Phase Station and Lunar Station ---------- */
+  function writeSummary() {
+    var t = todayKey(), out = { v: 1, u: Date.now(), stage: D.settings.stage, days: {} }, d, ci = cycleInfo();
+    for (d = -400; d <= 200; d++) {
+      var k = addDays(t, d), r = dayRec(k), pm = phaseMap[k], o = null;
+      if (r && r.flow) { o = o || {}; o.f = r.flow; }
+      if (r && r.start) { o = o || {}; o.s = 1; }
+      if (predMap[k] && k >= t) { o = o || {}; o.p = 1; }
+      if (pm) { o = o || {}; o.ph = pm.ph; o.cd = pm.day; if (pm.est) { o.e = 1; } }
+      if (o) { out.days[k] = o; }
+    }
+    if (ci.last) { out.next = addDays(ci.last.start, ci.L); out.L = ci.L; }
+    setLS('aia-cycle-cal-v1', JSON.stringify(out));
+  }
+  function importPms() {
+    var p = parse(getLS('aia-moon-research-v1'), null), k, n = 0;
+    if (!p || !isObj(p.days)) { return; }
+    var starts = isObj(p.starts) ? p.starts : {};
+    for (k in p.days) {
+      if (p.days.hasOwnProperty(k) && p.days[k] && !D.days[k] && /^\d{4}-\d{2}-\d{2}$/.test(k)) { D.days[k] = { flow: 'medium', u: 1 }; if (starts[k]) { D.days[k].start = true; } n++; }
+    }
+    for (k in starts) { if (starts.hasOwnProperty(k) && starts[k] && !D.days[k] && /^\d{4}-\d{2}-\d{2}$/.test(k)) { D.days[k] = { flow: 'medium', start: true, u: 1 }; n++; } }
+    if (n) { persist(); }
+  }
+
+  /* ---------- Learn ---------- */
+  function renderLearn() {
+    if ($('ayc-p-learn').getAttribute('data-done')) { return; }
+    $('ayc-p-learn').setAttribute('data-done', '1');
+    var h = '';
+    h += '<h3>The four phases of a menstrual cycle</h3><div class="ayc-g2">';
+    h += '<div class="ayc-card"><span class="ayc-tag">Menstrual</span><p>Cycle day 1 is the first day of real bleeding (not spotting). The uterine lining sheds over about 3 to 7 days. Hormones are at their lowest, and many people feel more inward and tired.</p></div>';
+    h += '<div class="ayc-card"><span class="ayc-tag">Follicular</span><p>From day 1 until ovulation, estrogen climbs as a follicle matures. Energy, focus and sociability often rise through this phase. Its length is what varies most from cycle to cycle.</p></div>';
+    h += '<div class="ayc-card"><span class="ayc-tag">Ovulation</span><p>An egg is released, usually 12 to 16 days before the next period. Signs include a positive ovulation (LH) test, clear and stretchy cervical fluid, and a small rise in waking temperature over the next days.</p></div>';
+    h += '<div class="ayc-card"><span class="ayc-tag">Luteal and premenstrual</span><p>After ovulation, progesterone rises and then falls if there is no pregnancy. The last 5 or so days before bleeding are the premenstrual days, when bloating, breast tenderness, cravings, irritability and low mood are most common.</p></div>';
+    h += '</div>';
+    h += '<h3>Perimenopause and menopause</h3><p><b>Perimenopause</b> is the transition before menopause, often starting in the 40s and lasting several years. Cycles may shorten, lengthen or skip, flow can change, and hot flashes, night sweats, sleep changes and mood shifts can begin. <b>Menopause</b> is reached after 12 months in a row without a period. After that, set your stage to Menopause and the calendar counts Moon cycles instead, so you can keep tracking energy, sleep and symptoms against a steady rhythm.</p>';
+    h += '<h3>The Moon and the cycle</h3><p>The average menstrual cycle (about 29 days) is close to the synodic month (29.5 days from New Moon to New Moon), and the words month and menses both come from the Moon. Traditions name cycles by where bleeding falls: a <b>White Moon</b> cycle bleeds near the New Moon and ovulates near the Full Moon, and a <b>Red Moon</b> cycle bleeds near the Full Moon. Cycles drift through the phases over time, and large studies have not found one Moon pattern that holds for everyone. That is why this station looks for your own pattern instead of assuming one.</p>';
+    h += '<h3>Astrology and the body</h3><p>In traditional astrology the <b>Moon</b> rules the body\'s fluids, tides and monthly rhythms, and is the natural significator of the cycle. <b>Venus</b> rules the reproductive system and fertility in the classical scheme, <b>Mars</b> rules blood, heat and inflammation, and <b>Scorpio</b> is the sign traditionally given to the reproductive organs. The Moon changes sign about every two and a half days, which makes the Moon\'s sign and element a fine-grained way to compare days.</p>';
+    h += '<p>Two personal Moon days are marked on your calendar once you add your birth details. Your <b>lunar return</b> is the day the Moon comes back to its birth degree each month, a time often felt as an emotional reset. Your <b>birth phase return</b> is the day the Sun and Moon make the same angle they made when you were born. Some traditions treat it as a personal monthly peak; the Patterns tab lets you see whether anything in your own log lines up with it.</p>';
+    h += '<h3>Good to know</h3><ul><li>Spotting is logged but does not start a new cycle unless you tick "First day of my period".</li><li>Predictions use the middle value of your last six cycles, which handles one unusual cycle better than an average.</li><li>This station is not a birth control method and cannot tell you whether you are pregnant.</li></ul>';
+    $('ayc-p-learn').innerHTML = h;
+  }
+
+  /* ---------- My Data ---------- */
+  function renderData() {
+    var me = signedIn(), s = D.settings, ks = sortedKeys(), h = '';
+    h += '<h3>Where your log is saved</h3>';
+    h += '<p>Your entries are always saved in this browser.' + (me ? ' You are signed in to My Charts' + (me.email ? ' as ' + esc(me.email) : '') + '.' : ' Sign in to your free <a href="/my-charts">My Charts</a> account to also keep them in your account and see them on your other devices.') + '</p>';
+    if (me) { h += '<label class="ayc-check"><input type="checkbox" id="ayc-syncon"' + (s.sync ? ' checked' : '') + '>Save my cycle log to my My Charts account</label><p class="ayc-muted">Your cycle log is private to your account. It is never shared, sold or shown to anyone else, and turning this off keeps it on this device only.</p>'; }
+    h += '<p>' + plural(ks.length, 'day') + ' logged.</p>';
+    h += '<h3>Move or back up your log</h3><div class="ayc-row"><button type="button" id="ayc-exp">Download a backup file</button><label class="ayc-btn" for="ayc-imp" style="display:inline-block;margin:0;font-size:.78em;letter-spacing:.03em;color:#16302A">Restore from a backup file</label><input type="file" id="ayc-imp" accept=".json,application/json" style="display:none"><button type="button" id="ayc-print">Print a summary</button></div>';
+    h += '<p class="ayc-muted" id="ayc-datamsg" aria-live="polite"></p>';
+    h += '<h3>Delete</h3><p>This removes every logged day and your settings from this browser' + (me ? ' and from your account' : '') + '.</p><button type="button" id="ayc-wipe">Delete my cycle log</button>';
+    $('ayc-p-data').innerHTML = h;
+  }
+  function exportData() {
+    var blob = new Blob([JSON.stringify(D, null, 1)], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'adventures-in-your-cycle-' + todayKey() + '.json';
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.parentNode.removeChild(a); }, 500);
+  }
+  function importData(file) {
+    var fr = new FileReader();
+    fr.onload = function () {
+      var inc = parse(fr.result, null), msg = $('ayc-datamsg');
+      if (!isObj(inc) || !isObj(inc.days)) { if (msg) { msg.textContent = 'That file is not an Adventures in Your Cycle backup.'; } return; }
+      D = merge(D, inc); persist();
+      if (msg) { msg.textContent = 'Restored. Your backup was combined with what was already here.'; }
+      setTab('cal');
+    };
+    fr.readAsText(file);
+  }
+  function printSummary() {
+    var ci = cycleInfo(), w = window.open('', '_blank');
+    if (!w) { return; }
+    var h = '<!DOCTYPE html><html><head><title>Cycle summary</title><style>body{font-family:Georgia,serif;color:#16302A;margin:16mm;font-size:12pt;line-height:1.4}h1{font-size:18pt}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #ccc;padding:4px 6px;text-align:left}</style></head><body>';
+    h += '<h1>Cycle summary</h1><p>Printed ' + esc(nice(todayKey())) + '. Life stage: ' + esc(stageName(D.settings.stage)) + '.</p>';
+    if (ci.lens.length) { h += '<p>Average cycle ' + r1(mean(ci.lens)) + ' days, shortest ' + Math.min.apply(null, ci.lens) + ', longest ' + Math.max.apply(null, ci.lens) + '.</p>'; }
+    h += '<table><tr><th>Period started</th><th>Period length</th><th>Cycle length</th></tr>';
+    each(ci.eps.slice().reverse(), function (e) { h += '<tr><td>' + esc(nice(e.start)) + '</td><td>' + e.len + ' days</td><td>' + (e.cycle ? e.cycle + ' days' : 'current') + '</td></tr>'; });
+    h += '</table><p style="font-size:9pt">From Adventures in Your Cycle, adventuresinastrology.com. For self-observation, not a diagnosis.</p></body></html>';
+    w.document.write(h); w.document.close(); setTimeout(function () { try { w.print(); } catch (e) {} }, 400);
+  }
+  function stageName(s) { var i; for (i = 0; i < STAGES.length; i++) { if (STAGES[i][0] === s) { return STAGES[i][1]; } } return s; }
+  var wipeArmed = false;
+  function wipe(btn) {
+    if (!wipeArmed) { wipeArmed = true; btn.textContent = 'Tap again to delete everything'; return; }
+    wipeArmed = false;
+    var keepSync = D.settings.sync;
+    D = blank(); D.settings.sync = keepSync; D.wiped = Date.now();
+    persist(); pushNow(true);
+    setTab('cal');
+  }
+
+  /* ---------- merge and My Charts sync ---------- */
+  function merge(a, b) {
+    var out = blank(), k;
+    var wa = +a.wiped || 0, wb = +b.wiped || 0, w = Math.max(wa, wb);
+    out.wiped = w || undefined;
+    out.settings = ((+((b.settings || {}).u) || 0) > (+((a.settings || {}).u) || 0)) ? b.settings : a.settings;
+    var all = {};
+    for (k in a.days) { if (a.days.hasOwnProperty(k)) { all[k] = a.days[k]; } }
+    for (k in b.days) { if (b.days.hasOwnProperty(k) && (!all[k] || (+b.days[k].u || 0) > (+all[k].u || 0))) { all[k] = b.days[k]; } }
+    for (k in all) { if (all.hasOwnProperty(k) && (+all[k].u || 0) > w) { out.days[k] = all[k]; } }
+    out.u = Math.max(+a.u || 0, +b.u || 0);
+    return out;
+  }
+  function session() {
+    var s = parse(getLS('pc-auth'), null);
+    if (s && s.currentSession) { s = s.currentSession; }
+    if (!s || !s.user || !s.refresh_token) { return null; }
+    return s;
+  }
+  function signedIn() { var s = session(); return s ? { id: s.user.id, email: s.user.email || '' } : null; }
+  var sb = null;
+  function loadScript(src, test, cb) {
+    if (test()) { cb(); return; }
+    var s = document.createElement('script'); s.src = src; s.async = true; document.head.appendChild(s);
+    var n = 0, t = setInterval(function () { n++; if (test()) { clearInterval(t); cb(); } else if (n > 150) { clearInterval(t); cb(new Error('load')); } }, 100);
+  }
+  function client(cb) {
+    if (sb) { cb(sb); return; }
+    loadScript(SB_LIB, function () { return !!(window.supabase && window.supabase.createClient); }, function (err) {
+      if (err) { cb(null); return; }
+      try { sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, storageKey: 'pc-auth', autoRefreshToken: false, detectSessionInUrl: false } }); } catch (e) { sb = null; }
+      cb(sb);
+    });
+  }
+  function syncMsg(t) { var el = $('ayc-sync'); if (el) { el.textContent = t; } }
+  function syncLabel() {
+    var me = signedIn();
+    if (!me) { syncMsg('Saved on this device. Sign in to My Charts to keep your log on all your devices.'); return; }
+    syncMsg(D.settings.sync ? 'Saved on this device and to your My Charts account.' : 'Saved on this device only (account saving is turned off in My Data).');
+  }
+  var pushTimer = null, busy = false;
+  function queuePush() { clearTimeout(pushTimer); pushTimer = setTimeout(function () { pushNow(false); }, 2000); }
+  function pushNow(force) {
+    var me = signedIn();
+    if (!me || (!D.settings.sync && !force)) { syncLabel(); return; }
+    if (busy) { queuePush(); return; }
+    busy = true; syncMsg('Saving to your account...');
+    client(function (c) {
+      if (!c) { busy = false; syncMsg('Saved on this device. Your account could not be reached right now.'); return; }
+      c.from('aia_saves').select('data').eq('user_id', me.id).eq('skey', SKEY).maybeSingle().then(function (res) {
+        if (res.error) { throw res.error; }
+        var cloud = res.data && isObj(res.data.data) && isObj(res.data.data.days) ? res.data.data : null;
+        var m = cloud ? merge(D, cloud) : D;
+        if (cloud && JSON.stringify(m.days) !== JSON.stringify(D.days)) { D = m; setLS(KEY, JSON.stringify(D)); rerender(); }
+        return c.from('aia_saves').upsert({ user_id: me.id, skey: SKEY, data: m, updated_at: new Date().toISOString() }, { onConflict: 'user_id,skey' });
+      }).then(function (r) {
+        busy = false;
+        if (r && r.error) { throw r.error; }
+        syncLabel();
+      }).then(null, function (err) {
+        busy = false;
+        syncMsg('Saved on this device. Saving to your account did not work this time and will be tried again.');
+        if (window.console) { console.log('[ayc] sync', err && err.message); }
+      });
+    });
+  }
+  function pullNow() {
+    var me = signedIn();
+    syncLabel();
+    if (!me || !D.settings.sync) { return; }
+    client(function (c) {
+      if (!c) { return; }
+      c.from('aia_saves').select('data').eq('user_id', me.id).eq('skey', SKEY).maybeSingle().then(function (res) {
+        if (res.error) { throw res.error; }
+        var cloud = res.data && isObj(res.data.data) && isObj(res.data.data.days) ? res.data.data : null;
+        if (!cloud) { if (sortedKeys().length) { pushNow(false); } return; }
+        var m = merge(D, cloud), changed = JSON.stringify(m) !== JSON.stringify(D);
+        D = m; setLS(KEY, JSON.stringify(D));
+        if (changed) { rerender(); pushNow(false); }
+        syncLabel();
+      }).then(null, function (err) { if (window.console) { console.log('[ayc] pull', err && err.message); } });
+    });
+  }
+  function rerender() { moonCache = {}; setTab(tab); }
+
+  /* ---------- events ---------- */
+  root.addEventListener('click', function (e) {
+    var t = e.target;
+    while (t && t !== root && !(t.getAttribute && (t.getAttribute('data-tab') || t.getAttribute('data-k') || (t.id && t.tagName === 'BUTTON')))) { t = t.parentNode; }
+    if (!t || t === root || !t.getAttribute) { return; }
+    if (t.getAttribute('data-tab')) { setTab(t.getAttribute('data-tab')); return; }
+    if (t.getAttribute('data-k')) { sel = t.getAttribute('data-k'); renderCal(); var dp = $('ayc-day'); if (dp && dp.scrollIntoView && window.innerWidth < 900) { dp.scrollIntoView({ behavior: 'smooth', block: 'start' }); } return; }
+    if (/^ayc-pl-\d$/.test(t.id)) { pickPlace(+t.id.slice(7)); return; }
+    switch (t.id) {
+      case 'ayc-prev': viewM--; if (viewM < 0) { viewM = 11; viewY--; } renderCal(); break;
+      case 'ayc-next': viewM++; if (viewM > 11) { viewM = 0; viewY++; } renderCal(); break;
+      case 'ayc-gotoday': (function () { var d = new Date(); viewY = d.getFullYear(); viewM = d.getMonth(); sel = todayKey(); renderCal(); })(); break;
+      case 'ayc-logtoday': (function () { var d = new Date(); viewY = d.getFullYear(); viewM = d.getMonth(); sel = todayKey(); renderCal(); var dp = $('ayc-day'); if (dp && dp.scrollIntoView) { dp.scrollIntoView({ behavior: 'smooth', block: 'start' }); } })(); break;
+      case 'ayc-save': saveDay(); break;
+      case 'ayc-clearday': clearDay(); break;
+      case 'ayc-bsave': saveBirth(); break;
+      case 'ayc-bclear': D.settings.birth = null; D.settings.u = Date.now(); persist(); $('ayc-bdate').value = ''; $('ayc-btime').value = ''; $('ayc-bname').value = ''; renderNatal(); break;
+      case 'ayc-usesp': useSp(); break;
+      case 'ayc-bfind': findPlace(); break;
+      case 'ayc-icsopen': (function () { var p = $('ayc-ics'), open = p.className.indexOf('ayc-hide') > -1; if (open) { renderIcs(); } p.className = 'ayc-card ayc-mist' + (open ? '' : ' ayc-hide'); t.setAttribute('aria-expanded', open ? 'true' : 'false'); })(); break;
+      case 'ayc-icsget': downloadIcs(); break;
+      case 'ayc-exp': exportData(); break;
+      case 'ayc-print': printSummary(); break;
+      case 'ayc-wipe': wipe(t); break;
+    }
+  });
+  root.addEventListener('keydown', function (e) { if (e.target && e.target.id === 'ayc-bplace' && (e.key === 'Enter' || e.keyCode === 13)) { e.preventDefault(); findPlace(); } });
+  root.addEventListener('change', function (e) {
+    var id = e.target.id, s = D.settings;
+    if (id === 'ayc-stage') { s.stage = e.target.value; s.u = Date.now(); persist(); renderCycle(); }
+    else if (id === 'ayc-clen') { var v = Math.round(+e.target.value); if (v >= 15 && v <= 60) { s.cycleLen = v; s.u = Date.now(); persist(); renderCycle(); } }
+    else if (id === 'ayc-plen') { var p = Math.round(+e.target.value); if (p >= 1 && p <= 12) { s.periodLen = p; s.u = Date.now(); persist(); renderCycle(); } }
+    else if (id === 'ayc-unit') { s.unit = e.target.value; s.u = Date.now(); persist(); }
+    else if (id === 'ayc-anchor') { s.anchor = e.target.value; s.u = Date.now(); persist(); renderCycle(); }
+    else if (id === 'ayc-syncon') { s.sync = e.target.checked; s.u = Date.now(); persist(false); if (s.sync) { pushNow(false); } syncLabel(); }
+    else if (id === 'ayc-ccset') { ccSet = e.target.value; ccOne = ''; renderCC(); }
+    else if (id === 'ayc-ccone') { ccOne = e.target.value; renderCC(); }
+    else if (id === 'ayc-imp' && e.target.files && e.target.files[0]) { importData(e.target.files[0]); }
+    else if (id === 'ayc-f-flow' && /light|medium|heavy/.test(e.target.value)) {
+      var prev = dayRec(addDays(sel, -1)), st = $('ayc-f-start');
+      if (st && !st.checked && !(prev && prev.flow)) { st.checked = true; }
+    }
+  });
+
+  /* ---------- today chip, layout, start ---------- */
+  function todayChip() {
+    var k = todayKey(), m = moonDay(k), pm = phaseMap[k], s = D.settings, txt = 'Today | ' + PHASES[m.pi] + ' in ' + SIGNS[m.sign];
+    if (s.stage === 'meno' || s.stage === 'moon') { var mc = moonCycleDay(k); if (mc) { txt += ' | Moon day ' + mc; } }
+    else if (pm) { txt += ' | ' + (pm.est ? 'about ' : '') + 'cycle day ' + pm.day; }
+    $('ayc-today').textContent = txt;
+  }
+  function fit() {
+    var p = root, i;
+    for (i = 0; i < 12 && p; i++) {
+      var cn = String(p.className || '');
+      if (cn.indexOf('fe-block') > -1) { p.style.gridColumn = '1 / -1'; p.style.height = 'auto'; }
+      if (cn.indexOf('content-wrapper') > -1) { p.style.setProperty('padding-top', '0', 'important'); p.style.setProperty('padding-bottom', '0', 'important'); }
+      if (cn.indexOf('page-section') > -1 && cn.indexOf('asc-sec') < 0) { p.className += ' asc-sec'; }
+      if (cn.indexOf('page-section') > -1) { p.style.setProperty('padding-top', '16px', 'important'); p.style.setProperty('padding-bottom', '24px', 'important'); p.style.minHeight = '0'; }
+      p = p.parentElement;
+    }
+  }
+  function start() {
+    fit();
+    if (!D.settings.pmsIn) { importPms(); D.settings.pmsIn = 1; setLS(KEY, JSON.stringify(D)); }
+    buildPhases(); renderCal(); todayChip(); syncLabel();
+    setTimeout(pullNow, 2500);
+    window.addEventListener('storage', function (e) { if (e.key === KEY) { D = load(); rerender(); } });
+  }
+  function boot() {
+    if (window.Astronomy && window.Astronomy.EclipticGeoMoon) { start(); return; }
+    loadScript(AE_LIB, function () { return !!(window.Astronomy && window.Astronomy.EclipticGeoMoon); }, function (err) {
+      if (err) { $('ayc-grid').innerHTML = '<p>The Moon calculator could not load. Please refresh the page.</p>'; return; }
+      start();
+    });
+  }
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', boot); } else { boot(); }
+})();
+</script>
