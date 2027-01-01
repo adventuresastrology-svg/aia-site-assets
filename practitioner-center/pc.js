@@ -2020,7 +2020,7 @@ var NMS_PUB = {"num":{"1":{"title":"The Initiator","planet":"Sun","tarot":"I The
 var NMS_CHAL = {a:1,i:1,j:1,q:1,y:1,b:2,k:2,r:2,c:3,g:3,l:3,s:3,d:4,m:4,t:4,e:5,h:5,n:5,x:5,u:6,v:6,w:6,o:7,z:7,f:8,p:8};
 var NMS_PLANES = {Physical:'demw', Mental:'aghjlnp', Emotional:'biorstxz', Intuitive:'cfkquvy'};
 var NMS_RULER = {1:'Sun',2:'Moon',3:'Jupiter',4:'Uranus',5:'Mercury',6:'Venus',7:'Neptune',8:'Saturn',9:'Mars',11:'Moon',22:'Uranus',33:'Venus'};
-var NMS_ARCH = {Sun:'The Hero',Moon:'The Inner Child',Mercury:'The Messenger',Venus:'The Lover',Mars:'The Warrior',Jupiter:'The Teacher',Saturn:'The Elder',Uranus:'The Rebel',Neptune:'The Mystic'};
+var NMS_ARCH = {Sun:'The Hero',Moon:'The Nurturer',Mercury:'The Messenger',Venus:'The Lover',Mars:'The Warrior',Jupiter:'The Sage',Saturn:'The Elder',Uranus:'The Rebel',Neptune:'The Mystic'};
 var NMS_MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 var NMS_CORE = [['lifePath','Life Path','the road you are on'],['expression','Expression','your natural talents'],['soul','Soul Urge','what your heart wants'],['personality','Personality','how others first see you'],['birthday','Birthday','a gift you carry'],['maturity','Maturity','what you grow into']];
 
@@ -2299,7 +2299,7 @@ function trsName(id){ var q = trsParse(id); return q.maj ? TRS_PUB.maj[q.n].n : 
 function trsAll(){ var a = [], i; for (i = 0; i < 22; i++) a.push('m' + i); 'wcsp'.split('').forEach(function(s){ for (i = 1; i < 15; i++) a.push(s + i); }); return a; }
 
 var TRS_SIGNA = {Aries:'The Pioneer',Taurus:'The Builder',Gemini:'The Storyteller',Cancer:'The Nurturer',Leo:'The Performer',Virgo:'The Healer',Libra:'The Diplomat',Scorpio:'The Investigator',Sagittarius:'The Explorer',Capricorn:'The Architect',Aquarius:'The Visionary',Pisces:'The Dreamer'};
-var TRS_PA = {Sun:'The Hero',Moon:'The Inner Child',Mercury:'The Messenger',Venus:'The Lover',Mars:'The Warrior',Jupiter:'The Teacher',Saturn:'The Elder',Uranus:'The Rebel',Neptune:'The Mystic',Pluto:'The Alchemist'};
+var TRS_PA = {Sun:'The Hero',Moon:'The Nurturer',Mercury:'The Messenger',Venus:'The Lover',Mars:'The Warrior',Jupiter:'The Sage',Saturn:'The Elder',Uranus:'The Rebel',Neptune:'The Mystic',Pluto:'The Alchemist'};
 var TRS_RULER = {Aries:'Mars',Taurus:'Venus',Gemini:'Mercury',Cancer:'Moon',Leo:'Sun',Virgo:'Mercury',Libra:'Venus',Scorpio:'Mars',Sagittarius:'Jupiter',Capricorn:'Saturn',Aquarius:'Saturn',Pisces:'Jupiter'};
 var TRS_SPREADS = (function(){ var a = TRS_PUB.spreads.slice(0);
   a.splice(4, 0, {id:'path', name:'Two Paths', pos:['Where you stand','Path one','Where path one leads','Path two','Where path two leads','What matters most'], tip:'For a decision between two options.'}, {id:'rel', name:'Relationship', pos:['You','The other person','What connects you','What challenges you','What each of you needs','Where this is heading','Advice'], tip:'For two people, of any kind.'});
@@ -2311,7 +2311,7 @@ function trsInfo(id){
   var q = trsParse(id), o = {id: id, q: q, name: trsName(id)};
   if (q.maj) { var m = TRS_PUB.maj[q.n], a = TRS_MATTR[q.n]; o.key = m.k; o.up = m.u; o.rev = m.r; o.ask = m.q; if (TRS_PA[a]) o.planet = a; else o.sign = a; o.line = 'Major Arcana | ' + (o.planet ? a + ' | ' + TRS_PA[a] : a + ' | ' + TRS_SIGNA[a]); }
   else { var t = TRS_PUB.min[q.s][q.n - 1], S = TRS_PUB.suits[q.s]; o.key = t[0]; o.up = t[1]; o.rev = t[2];
-    if (q.n > 1 && q.n < 11) { var d = TRS_PUB.decans[q.s][q.n - 2]; o.planet = d[0]; o.sign = d[1]; o.line = d[0] + ' in ' + d[1] + ' | ' + TRS_PA[d[0]] + ' as ' + TRS_SIGNA[d[1]].replace('The ', ''); }
+    if (q.n > 1 && q.n < 11) { var d = TRS_PUB.decans[q.s][q.n - 2]; o.planet = d[0]; o.sign = d[1]; o.line = d[0] + ' in ' + d[1] + ' | ' + TRS_PA[d[0]] + (TRS_PA[d[0]] === TRS_SIGNA[d[1]] ? ' in her own sign' : ' as ' + TRS_SIGNA[d[1]].replace('The ', '')); }
     else if (q.n === 1) o.line = 'Root of ' + S.el + ' | ' + S.th; else { var c = TRS_PUB.courts[['Page','Knight','Queen','King'][q.n - 11]]; o.court = c; o.line = S.el + ' | ' + c.role; } }
   return o;
 }
