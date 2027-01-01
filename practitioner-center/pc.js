@@ -2029,7 +2029,7 @@ function nmsWords(s){ s = String(s || '').replace(/\([^)]*\)/g, ' '); if (s.norm
 function nmsNote(c, label){ var m = new RegExp('(?:^|\\n)\\s*' + label + ':\\s*([^\\n]+)', 'i').exec(c.notes || ''); return m ? m[1].trim() : ''; }
 function nmsBirthName(c){ return nmsNote(c, 'Birth name') || c.name || ''; }
 function nmsDebts(list){ var o = []; list.forEach(function(n){ if (NMS_PUB.debt[n] && o.indexOf(n) < 0) o.push(n); }); return o; }
-function nmsVowel(w, i){ var ch = w.charAt(i), p = i ? w.charAt(i - 1) : '', n = w.charAt(i + 1); if ('aeiou'.indexOf(ch) >= 0) return true; return ch === 'y' && !(p && 'aeiou'.indexOf(p) >= 0) && !(n && 'aeiou'.indexOf(n) >= 0) && !(i === 0 && n !== ''); }
+function nmsVowel(w, i){ var ch = w.charAt(i), p = i ? w.charAt(i - 1) : '', n = w.charAt(i + 1); if ('aeiou'.indexOf(ch) >= 0) return true; return ch === 'y' && !(p && 'aeiou'.indexOf(p) >= 0) && !(n && 'aeiou'.indexOf(n) >= 0); }
 function nmsName(full){
   var W = nmsWords(full); if (!W.length) return null;
   var E = 0, V = 0, C = 0, debts = [], raw = 0, counts = {}, parts = [], chal = 0, init = 0, i, fv = '', planes = {}, k;
