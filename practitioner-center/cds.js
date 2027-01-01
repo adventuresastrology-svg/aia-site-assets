@@ -568,8 +568,8 @@ window.CDS_GLYPHS={"Earth":"M0 -40A40 40 0 1 1 0 40A40 40 0 1 1 0 -40ZM0 -31A31 
       compass: false, arrows: false, centerFill: 'rgba(0,0,0,0)', planetsFill: 'rgba(0,0,0,0)', lineW: 0.8, thin: true
     },
     starlight: {
-      name: 'Starlight', bg: '#141A33', ink: '#F3E9C6', soft: '#C9BF9E', rule: '#6F7AB0', ruleSoft: '#38447A',
-      bandFill: { fire: 'rgba(255,138,101,0.16)', earth: 'rgba(120,200,150,0.14)', air: 'rgba(245,214,138,0.14)', water: 'rgba(120,180,255,0.16)' },
+      name: 'Starlight', bg: '#141A33', ink: '#F3E9C6', soft: '#E6DDBC', rule: '#9AA6E0', ruleSoft: '#5A68A8', minOp: 0.65,
+      bandFill: { fire: '#7D3142', earth: '#24614F', air: '#75602A', water: '#2A4F9A' },
       signInk: { fire: '#FFB39A', earth: '#A9E3B5', air: '#F5D68A', water: '#9FD3FF' },
       group: { light: '#F5D68A', personal: '#E9C9FF', social: '#A9E3B5', outer: '#9FD3FF', point: '#C9BF9E', angle: '#F3E9C6' },
       outerGroup: { light: '#E8C36A', personal: '#E8C36A', social: '#E8C36A', outer: '#E8C36A', point: '#E8C36A', angle: '#E8C36A' },
@@ -612,15 +612,15 @@ window.CDS_GLYPHS={"Earth":"M0 -40A40 40 0 1 1 0 40A40 40 0 1 1 0 -40ZM0 -31A31 
       compass: false, arrows: true, centerFill: 'rgba(255,248,228,0.6)', planetsFill: 'rgba(255,248,228,0.35)', lineW: 1.1
     },
     jewel: {
-      name: 'Emerald and brass', bg: '#0B3B36', ink: '#F4E7C3', soft: '#D2C49C', rule: '#B9975C', ruleSoft: '#2F665D',
-      bandFill: { fire: 'rgba(242,140,105,0.2)', earth: 'rgba(170,205,120,0.18)', air: 'rgba(200,165,240,0.2)', water: 'rgba(110,205,205,0.2)' },
-      signInk: { fire: '#F5AE94', earth: '#C2DC9B', air: '#DCC5F5', water: '#9BE0DC' },
-      group: { light: '#F0C75E', personal: '#F4E7C3', social: '#C2DC9B', outer: '#9BE0DC', point: '#D2C49C', angle: '#F4E7C3' },
-      outerGroup: { light: '#F0C75E', personal: '#F0C75E', social: '#F0C75E', outer: '#F0C75E', point: '#F0C75E', angle: '#F0C75E' },
-      asp: { hard: '#F59A78', soft: '#8FDAD6', minor: '#CDB2EE', neutral: '#F0C75E' }, third: '#DCC5F5',
-      dash: { hard: '', soft: '', minor: '4 3', neutral: '' },
+      name: 'Emerald and brass', bg: '#062B27', ink: '#FFFDF3', soft: '#F0E4C0', rule: '#E8C56E', ruleSoft: '#6FA298',
+      bandFill: { fire: '#8E3A22', earth: '#3F6B22', air: '#5B3A8C', water: '#12697A' },
+      signInk: { fire: '#FFC2A8', earth: '#D3F09F', air: '#E6D2FF', water: '#A5F1F0' }, bandInk: '#FFFFFF',
+      group: { light: '#FFD75E', personal: '#FFFFFF', social: '#D3F09F', outer: '#A5F1F0', point: '#F0E4C0', angle: '#FFFDF3' },
+      outerGroup: { light: '#FFD75E', personal: '#FFD75E', social: '#FFD75E', outer: '#FFD75E', point: '#FFD75E', angle: '#FFD75E' },
+      asp: { hard: '#FF9A73', soft: '#7FF0E6', minor: '#DCC0FF', neutral: '#FFD75E' }, third: '#E6D2FF',
+      dash: { hard: '', soft: '', minor: '4 3', neutral: '' }, minOp: 0.75,
       head: "'Cinzel', 'Trajan Pro', Georgia, serif", num: "'EB Garamond', Garamond, Georgia, serif",
-      compass: true, arrows: true, centerFill: 'rgba(6,42,38,0.7)', planetsFill: 'rgba(16,76,69,0.5)', lineW: 1
+      compass: true, arrows: true, centerFill: '#041F1C', planetsFill: '#0A3A34', lineW: 1.25
     },
     print: {
       name: 'Print', bg: '#FFFFFF', ink: '#000000', soft: '#333333', rule: '#000000', ruleSoft: '#8A8A8A',
@@ -819,7 +819,7 @@ window.CDS_GLYPHS={"Earth":"M0 -40A40 40 0 1 1 0 40A40 40 0 1 1 0 -40ZM0 -31A31 
         p = P(rA, pa.lon); q = P(rA, pb.lon);
         var col = aspInk(as, T, opts);
         var maxo = 8;
-        var op = Math.max(0.35, 1 - as.orb / maxo * 0.75);
+        var op = Math.max(T.minOp || 0.35, 1 - as.orb / maxo * 0.75);
         var wdt = (as.type === 'conj' ? 0 : (['opp', 'sq', 'tri', 'sex'].indexOf(as.type) >= 0 ? 1.5 : 1)) * (T.thin ? 0.85 : 1) * (T === THEMES.print ? 1.2 : 1) * (opts.aspectWeight || 1);
         if (as.type === 'conj') { continue; }
         o.push('<line x1="' + f1(p.x) + '" y1="' + f1(p.y) + '" x2="' + f1(q.x) + '" y2="' + f1(q.y) + '" stroke="' + col + '" stroke-width="' + f1(wdt) + '" stroke-opacity="' + f1(op) + '"' + (T.dash[as.nature] ? ' stroke-dasharray="' + T.dash[as.nature] + '"' : '') + ' stroke-linecap="round"/>');
@@ -1047,8 +1047,8 @@ window.CDS_GLYPHS={"Earth":"M0 -40A40 40 0 1 1 0 40A40 40 0 1 1 0 -40ZM0 -31A31 
   function signColors(T, opts) {
     var pal = PALETTES[opts.zodiacColor] ? opts.zodiacColor : 'element', deep = !!opts.zodiacDeep, base = baseColors(pal, T, opts.elemColors), dark = lum(T.bg) < 0.22, r = { base: base, fill: [], ink: [], text: [] }, i;
     for (i = 0; i < 12; i++) {
-      var el = ELEM[i % 4], soft = mix(base[i], T.bg, dark ? 0.6 : 0.68);
-      if (pal === 'element' && !deep) { r.fill.push(T.bandFill[el]); r.ink.push(T.signInk[el]); r.text.push(T.signInk[el]); }
+      var el = ELEM[i % 4], soft = mix(base[i], T.bg, dark ? 0.42 : 0.68);
+      if (pal === 'element' && !deep) { r.fill.push(T.bandFill[el]); r.ink.push(T.bandInk || T.signInk[el]); r.text.push(T.signInk[el]); }
       else { r.fill.push(deep ? base[i] : soft); r.ink.push(deep ? (contrast('#FFFFFF', base[i]) > contrast('#1A1A1A', base[i]) * 0.72 ? '#FFFFFF' : '#1A1A1A') : readable(base[i], soft, 4.2)); r.text.push(readable(base[i], T.bg, 3.6)); }
     }
     return r;
@@ -1117,16 +1117,16 @@ window.CDS_GLYPHS={"Earth":"M0 -40A40 40 0 1 1 0 40A40 40 0 1 1 0 -40ZM0 -31A31 
       var R = 400, a, p, q, names = ['Cardinal', 'Fixed', 'Mutable'];
       var dp = function (r, d) { return polar(500, 530, r, 90 + d * 4); };
       o.push(circ(500, 530, R, T.planetsFill, T.rule, 1.6), circ(500, 530, R - 46, 'none', T.rule, 1), circ(500, 530, 190, T.centerFill, T.rule, 1));
-      if (opts.elementTint) { for (i = 0; i < 3; i++) { o.push('<path d="' + sector(500, 530, R, R - 46, 90 + i * 120, 210 + i * 120) + '" fill="' + mix(opts.zodiacColor === 'element' || !opts.zodiacColor ? MODAL[i] : pal.base[i * 4], T.bg, lum(T.bg) < 0.22 ? 0.6 : 0.72) + '" stroke="' + T.rule + '" stroke-width="1"/>'); } }
-      for (i = 0; i < 90; i++) { a = i % 10 === 0 ? 16 : i % 5 === 0 ? 11 : 6; p = dp(R - 46, i); q = dp(R - 46 - a, i); o.push(line(p.x, p.y, q.x, q.y, i % 5 === 0 ? T.ink : T.rule, i % 5 === 0 ? 1.2 : 0.7)); if (i % 5 === 0) { p = dp(R - 23, i); o.push(txt(p.x, p.y, i % 30 + '\u00b0', i % 30 === 0 ? 17 : 14, T.ink, 'middle', ' dominant-baseline="central"' + (i % 30 === 0 ? ' font-weight="700"' : ''))); } }
-      for (i = 0; i < 3; i++) { p = dp(R + 18, i * 30 + 15); o.push(txt(p.x, p.y, names[i], 15, T.soft, i === 1 ? 'middle' : i === 0 ? 'end' : 'start', ' dominant-baseline="central"' + hf)); }
+      if (opts.elementTint) { for (i = 0; i < 3; i++) { o.push('<path d="' + sector(500, 530, R, R - 46, 90 + i * 120, 210 + i * 120) + '" fill="' + mix(opts.zodiacColor === 'element' || !opts.zodiacColor ? MODAL[i] : pal.base[i * 4], T.bg, lum(T.bg) < 0.22 ? 0.4 : 0.72) + '" stroke="' + T.rule + '" stroke-width="1"/>'); } }
+      for (i = 0; i < 90; i++) { a = i % 10 === 0 ? 16 : i % 5 === 0 ? 11 : 6; p = dp(R - 46, i); q = dp(R - 46 - a, i); o.push(line(p.x, p.y, q.x, q.y, i % 5 === 0 ? T.ink : T.rule, i % 5 === 0 ? 1.2 : 0.7)); if (i % 5 === 0) { p = dp(R - 23, i); o.push(txt(p.x, p.y, i % 30 + '\u00b0', i % 30 === 0 ? 19 : 17, T.ink, 'middle', ' dominant-baseline="central" font-weight="' + (i % 30 === 0 ? 700 : 600) + '"')); } }
+      for (i = 0; i < 3; i++) { p = dp(R + 18, i * 30 + 15); o.push(txt(p.x, p.y, names[i], 17, T.ink, i === 1 ? 'middle' : i === 0 ? 'end' : 'start', ' dominant-baseline="central"' + hf)); }
       for (i = 0; i < 8; i++) { p = dp(190, i * 11.25); q = dp(R - 62, i * 11.25); o.push(line(p.x, p.y, q.x, q.y, T.ruleSoft, 0.8, i % 2 ? ' stroke-dasharray="3 5"' : '')); }
-      var it = []; for (i = 0; i < g.keys.length; i++) { it.push({ key: g.keys[i], lon: (g.points[g.keys[i]].lon % 90) * 4, tl: g.points[g.keys[i]].lon, halfA: 4.6 }); }
+      var it = []; for (i = 0; i < g.keys.length; i++) { it.push({ key: g.keys[i], lon: (g.points[g.keys[i]].lon % 90) * 4, tl: g.points[g.keys[i]].lon, halfA: 5.2 }); }
       spread(it);
       for (i = 0; i < it.length; i++) {
-        var c = planetInk(it[i].key, T, opts, E.signOf(it[i].tl), pal), e1 = polar(500, 530, R - 62, 90 + it[i].lon), e2 = polar(500, 530, R - 78, 90 + it[i].lon), e3 = polar(500, 530, R - 92, 90 + it[i].disp), e4 = polar(500, 530, R - 110, 90 + it[i].disp), e5 = polar(500, 530, R - 146, 90 + it[i].disp), d = E.fmtDeg(it[i].tl), e6 = polar(500, 530, 190, 90 + it[i].lon);
-        o.push(line(e1.x, e1.y, e2.x, e2.y, c, 1.8), line(e2.x, e2.y, e3.x, e3.y, c, 0.8), glyph(it[i].key, e4.x, e4.y, 27, c), circ(e6.x, e6.y, 2.6, c));
-        if (opts.showDegrees) { o.push(txt(e5.x, e5.y, d.deg + '\u00b0' + pad2(d.min) + '\u2032', 13, T.ink, 'middle', ' dominant-baseline="central"')); }
+        var c = planetInk(it[i].key, T, opts, E.signOf(it[i].tl), pal), e1 = polar(500, 530, R - 62, 90 + it[i].lon), e2 = polar(500, 530, R - 78, 90 + it[i].lon), e3 = polar(500, 530, R - 92, 90 + it[i].disp), e4 = polar(500, 530, R - 110, 90 + it[i].disp), e5 = polar(500, 530, R - 156, 90 + it[i].disp), d = E.fmtDeg(it[i].tl), e6 = polar(500, 530, 190, 90 + it[i].lon);
+        o.push(line(e1.x, e1.y, e2.x, e2.y, c, 1.8), line(e2.x, e2.y, e3.x, e3.y, c, 0.8), glyph(it[i].key, e4.x, e4.y, 32, c), circ(e6.x, e6.y, 2.6, c));
+        if (opts.showDegrees) { o.push(txt(e5.x, e5.y, d.deg + '\u00b0' + pad2(d.min) + '\u2032', 16, T.ink, 'middle', ' dominant-baseline="central" font-weight="600"')); }
       }
       o.push(txt(500, 520, '90\u00b0 dial', 24, T.ink, 'middle', ' font-weight="700"' + hf), txt(500, 546, 'Hard aspects sit together', 15, T.soft), txt(500, 566, 'or straight across', 15, T.soft));
     } else if (g.kind === 'local') {
