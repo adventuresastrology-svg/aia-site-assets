@@ -2298,7 +2298,7 @@ function trsBack(){ return '<svg xmlns="http://www.w3.org/2000/svg" class="trs-c
 function trsName(id){ var q = trsParse(id); return q.maj ? TRS_PUB.maj[q.n].n : ['','Ace','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Page','Knight','Queen','King'][q.n] + ' of ' + TRS_PUB.suits[q.s].n; }
 function trsAll(){ var a = [], i; for (i = 0; i < 22; i++) a.push('m' + i); 'wcsp'.split('').forEach(function(s){ for (i = 1; i < 15; i++) a.push(s + i); }); return a; }
 
-var TRS_SIGNA = {Aries:'The Pioneer',Taurus:'The Builder',Gemini:'The Storyteller',Cancer:'The Nurturer',Leo:'The Performer',Virgo:'The Healer',Libra:'The Diplomat',Scorpio:'The Investigator',Sagittarius:'The Explorer',Capricorn:'The Architect',Aquarius:'The Visionary',Pisces:'The Dreamer'};
+var TRS_SIGNA = {Aries:'The Pioneer',Taurus:'The Gardener',Gemini:'The Storyteller',Cancer:'The Guardian',Leo:'The Performer',Virgo:'The Healer',Libra:'The Diplomat',Scorpio:'The Detective',Sagittarius:'The Explorer',Capricorn:'The Architect',Aquarius:'The Inventor',Pisces:'The Poet'};
 var TRS_PA = {Sun:'The Hero',Moon:'The Nurturer',Mercury:'The Messenger',Venus:'The Lover',Mars:'The Warrior',Jupiter:'The Sage',Saturn:'The Elder',Uranus:'The Rebel',Neptune:'The Mystic',Pluto:'The Alchemist'};
 var TRS_RULER = {Aries:'Mars',Taurus:'Venus',Gemini:'Mercury',Cancer:'Moon',Leo:'Sun',Virgo:'Mercury',Libra:'Venus',Scorpio:'Mars',Sagittarius:'Jupiter',Capricorn:'Saturn',Aquarius:'Saturn',Pisces:'Jupiter'};
 var TRS_SPREADS = (function(){ var a = TRS_PUB.spreads.slice(0);
