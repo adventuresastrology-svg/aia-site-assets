@@ -1,0 +1,481 @@
+<div class="sqs-block website-component-block sqs-block-website-component sqs-block-code code-block" data-block-css="[&quot;https://definitions.sqspcdn.com/website-component-definition/static-assets/website.components.code/64035452-49fb-4c0c-aee8-99b5820cb447_1132/website.components.code.styles.css&quot;]" data-block-scripts="[&quot;https://definitions.sqspcdn.com/website-component-definition/static-assets/website.components.code/64035452-49fb-4c0c-aee8-99b5820cb447_1132/website.components.code.visitor.js&quot;]" data-block-type="1337" data-definition-name="website.components.code" data-sqsp-block="code" data-website-component-id="yui_3_17_2_1_1795571123530_1217" id="block-yui_3_17_2_1_1795571123530_1217"><div class="sqs-block-content"><div
+  class="sqs-code-container"
+  
+  
+    data-localized="{&quot;enableSafeModeButton&quot;:&quot;Preview in safe mode&quot;,&quot;enableSafeModeText&quot;:&quot;This block contains embedded scripts. Embedded scripts are disabled while you're logged in and editing your site.&quot;,&quot;enableSafeModeTitle&quot;:&quot;Embedded Scripts&quot;,&quot;exitSafeModeButton&quot;:&quot;Exit safe preview&quot;,&quot;exitSafeModeText&quot;:&quot;Please view the page after logging out for accurate rendering.&quot;,&quot;exitSafeModeTitle&quot;:&quot;Safe Preview&quot;,&quot;globalSafeMode&quot;:&quot;Embedded Code: This block contains embedded code that has been disabled.&quot;,&quot;scriptDisabled&quot;:&quot;Script Disabled&quot;}"
+  
+  
+  
+  
+>
+  
+    <!-- Adventures in Transits: tab controller.
+     Shows one part of the Transit Study Center at a time instead of one long scroll.
+     It only shows and hides the existing tools (Adventures in Right Now, the Sky Right Now,
+     the transit chart, My Year, the lessons, history and the library); none of them are edited.
+     Links such as /transit-study-center#trc-year open the right tab. -->
+<div id="tsx-root">
+<div class="tsx-card">
+<p class="tsx-eyebrow">Timing Station</p>
+<h1 class="tsx-title">Adventures in <span>Transits</span></h1>
+<p class="tsx-lede">Where the planets are now, what they are touching in your chart, and how to read them.</p>
+<div class="tsx-tabs" role="tablist" aria-label="Transit Study Center sections">
+<button class="tsx-tab" type="button" role="tab" data-tsx-tab="start" aria-selected="true">Start Here</button>
+<button class="tsx-tab" type="button" role="tab" data-tsx-tab="now" aria-selected="false">Right Now</button>
+<button class="tsx-tab" type="button" role="tab" data-tsx-tab="sky" aria-selected="false">Sky Today</button>
+<button class="tsx-tab" type="button" role="tab" data-tsx-tab="mine" aria-selected="false">My Transits</button>
+<button class="tsx-tab" type="button" role="tab" data-tsx-tab="year" aria-selected="false">My Year</button>
+<button class="tsx-tab" type="button" role="tab" data-tsx-tab="two" aria-selected="false">Transits for Two</button>
+<button class="tsx-tab" type="button" role="tab" data-tsx-tab="learn" aria-selected="false">Learn</button>
+<button class="tsx-tab" type="button" role="tab" data-tsx-tab="path" aria-selected="false">Study Path</button>
+<button class="tsx-tab" type="button" role="tab" data-tsx-tab="history" aria-selected="false">History</button>
+<button class="tsx-tab" type="button" role="tab" data-tsx-tab="library" aria-selected="false">Every Tool</button>
+</div>
+</div>
+</div>
+
+<style>
+#tsx-root { max-width: 1100px !important; margin: 0 auto !important; padding: 0 !important; box-sizing: border-box; font-family: "EB Garamond", Georgia, serif !important; color: #1c1814 !important; }
+#tsx-root .tsx-card { background: #f4ead4 !important; border: 1px solid rgba(106,76,32,.45) !important; border-top: 4px solid #6e1f1f !important; border-radius: 10px; padding: 14px 18px 12px !important; box-shadow: 0 4px 16px rgba(28,24,20,.12); }
+#tsx-root .tsx-eyebrow { font-family: Cinzel, Georgia, serif !important; font-size: 12px !important; font-weight: 600; letter-spacing: .2em !important; text-transform: uppercase !important; color: #5a3f17 !important; margin: 0 !important; }
+#tsx-root .tsx-title { font-family: Cinzel, Georgia, serif !important; font-weight: 600 !important; font-size: 28px !important; line-height: 1.1 !important; color: #1c1814 !important; margin: 2px 0 4px !important; letter-spacing: .02em; }
+#tsx-root .tsx-title span { color: #6e1f1f !important; }
+#tsx-root .tsx-lede { font-style: italic; font-size: 16.5px !important; color: #3d342a !important; margin: 0 0 10px !important; line-height: 1.4 !important; }
+#tsx-root .tsx-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 !important; padding: 0 !important; }
+#tsx-root .tsx-tab { font-family: Cinzel, Georgia, serif !important; font-size: 13px !important; font-weight: 600; letter-spacing: .05em; color: #5a3f17 !important; background: #fbf6ea !important; border: 1px solid rgba(106,76,32,.5) !important; border-radius: 999px; padding: 6px 14px !important; cursor: pointer; line-height: 1.2 !important; margin: 0 !important; }
+#tsx-root .tsx-tab[aria-selected="true"] { background: #5a3f17 !important; color: #fbf6ea !important; border-color: #5a3f17 !important; }
+#tsx-root .tsx-tab:focus { outline: 2px solid #6e1f1f; outline-offset: 2px; }
+.tsx-off { display: none !important; }
+body.tsx-on #trc-root .trc-jump { display: none !important; }
+/* Sky Today: show the first three items of each list, with a button for the rest. */
+body.tsx-on #trc-sky .trc-list:not(.tsx-all) > li:nth-child(n+4) { display: none !important; }
+#trc-root .tsx-more { font-family: Cinzel, Georgia, serif !important; font-size: 12px !important; font-weight: 600; letter-spacing: .05em; color: #5a3f17 !important; background: #fbf6ea !important; border: 1px solid rgba(106,76,32,.5) !important; border-radius: 999px; padding: 5px 12px !important; margin: 8px 0 0 !important; cursor: pointer; }
+@media (max-width: 640px) {
+  #tsx-root .tsx-card { padding: 12px 12px 10px !important; }
+  #tsx-root .tsx-title { font-size: 22px !important; }
+  #tsx-root .tsx-tab { font-size: 12px !important; padding: 5px 11px !important; }
+}
+</style>
+
+<script>
+(function () {
+  // Which existing parts belong to each tab. Anything not listed stays as it is.
+  var PANELS = {
+    start: ["#trc-start", "#trc-members"],
+    now: ["#arn-root"],
+    sky: ["#trc-sky"],
+    mine: ["#trc-mine", "#trc-chart"],
+    year: ["#trc-year", ".aia-yap-host"],
+    two: ["#trc-two"],
+    learn: ["#trc-basics", "#trc-decoder"],
+    path: ["#trc-path"],
+    history: ["#trc-history"],
+    library: ["#trc-tools", "#transit-pathways"]
+  };
+  var current = "start";
+
+  function $(id) { return document.getElementById(id); }
+  function up(el, test) { while (el && el !== document.body) { if (test(el)) { return el; } el = el.parentNode; } return null; }
+  function cls(e, c) { return String(e.className || "").indexOf(c) > -1; }
+  function feOf(el) { return up(el, function (e) { return cls(e, "fe-block"); }); }
+  function secOf(el) { return up(el, function (e) { return e.tagName === "SECTION" && cls(e, "page-section"); }); }
+
+  function find(sel) {
+    var list = document.querySelectorAll(sel), out = [], i;
+    for (i = 0; i < list.length; i++) { out.push(list[i]); }
+    return out;
+  }
+
+  function tabFor(el) {
+    var k, j, n;
+    for (k in PANELS) {
+      if (!PANELS.hasOwnProperty(k)) { continue; }
+      for (j = 0; j < PANELS[k].length; j++) {
+        n = find(PANELS[k][j]);
+        for (var m = 0; m < n.length; m++) { if (n[m] === el || n[m].contains(el)) { return k; } }
+      }
+    }
+    return null;
+  }
+
+  function trim(sec) {
+    if (!sec || sec.getAttribute("data-tsx-trim") === "1") { return; }
+    sec.setAttribute("data-tsx-trim", "1");
+    var grids = sec.querySelectorAll(".fluid-engine"), i;
+    for (i = 0; i < grids.length; i++) {
+      grids[i].style.setProperty("grid-template-rows", "none", "important");
+      grids[i].style.setProperty("grid-auto-rows", "auto", "important");
+      grids[i].style.setProperty("min-height", "0", "important");
+    }
+    var fes = sec.querySelectorAll(".fe-block");
+    for (i = 0; i < fes.length; i++) { fes[i].style.setProperty("grid-row", "auto", "important"); }
+    var wraps = sec.querySelectorAll(".content-wrapper");
+    for (i = 0; i < wraps.length; i++) { wraps[i].style.paddingTop = "12px"; wraps[i].style.paddingBottom = "16px"; }
+    var fix = function () {
+      if (sec.style.paddingTop !== "0px") { sec.style.paddingTop = "0px"; }
+      if (sec.style.minHeight !== "0px") { sec.style.minHeight = "0px"; }
+    };
+    fix();
+    if (window.MutationObserver) { new MutationObserver(fix).observe(sec, { attributes: true, attributeFilter: ["style"] }); }
+  }
+
+  function show(name, scroll) {
+    if (!PANELS[name]) { return; }
+    current = name;
+    var root = $("tsx-root");
+    var tabs = root.querySelectorAll(".tsx-tab"), i, k, j, n, m;
+    for (i = 0; i < tabs.length; i++) { tabs[i].setAttribute("aria-selected", tabs[i].getAttribute("data-tsx-tab") === name ? "true" : "false"); }
+    for (k in PANELS) {
+      if (!PANELS.hasOwnProperty(k)) { continue; }
+      for (j = 0; j < PANELS[k].length; j++) {
+        n = find(PANELS[k][j]);
+        for (m = 0; m < n.length; m++) { if (k === name) { n[m].classList.remove("tsx-off"); } else { n[m].classList.add("tsx-off"); } }
+      }
+    }
+    // Hide a block or a whole section when nothing in it is showing, so no empty space is left behind.
+    var arn = $("arn-root"), trc = $("trc-root");
+    if (arn) {
+      var arnFe = feOf(arn);
+      var tpw = $("transit-pathways");
+      var arnShowing = !cls(arn, "tsx-off") || (tpw && !cls(tpw, "tsx-off"));
+      if (arnFe) { arnFe.style.display = arnShowing ? "" : "none"; }
+    }
+    if (trc) {
+      var trcFe = feOf(trc), trcSec = secOf(trc), mySec = secOf(root);
+      var trcShowing = name !== "now";
+      if (trcFe) { trcFe.style.display = trcShowing ? "" : "none"; }
+      if (trcSec && trcSec !== mySec) { trcSec.style.display = trcShowing ? "" : "none"; }
+    }
+    if (scroll) {
+      var top = root.getBoundingClientRect().top;
+      if (top < 0 || top > 200) { window.scrollTo(0, Math.max(0, top + window.pageYOffset - 90)); }
+    }
+  }
+
+  function goToId(id, scroll) {
+    var el = id ? $(id) : null;
+    if (!el) { return false; }
+    var t = tabFor(el);
+    if (!t) { return false; }
+    show(t, false);
+    if (scroll) {
+      setTimeout(function () {
+        var r = el.getBoundingClientRect();
+        window.scrollTo(0, Math.max(0, r.top + window.pageYOffset - 90));
+      }, 60);
+    }
+    return true;
+  }
+
+  function addMore(list) {
+    if (!list || list.getAttribute("data-tsx-more") === "1") { return; }
+    list.setAttribute("data-tsx-more", "1");
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "tsx-more";
+    list.parentNode.insertBefore(btn, list.nextSibling);
+    var update = function () {
+      var count = list.children.length;
+      var open = cls(list, "tsx-all");
+      btn.style.display = count > 3 ? "" : "none";
+      btn.textContent = open ? "Show fewer" : "Show all " + count;
+    };
+    btn.addEventListener("click", function () {
+      if (cls(list, "tsx-all")) { list.classList.remove("tsx-all"); } else { list.classList.add("tsx-all"); }
+      update();
+    });
+    update();
+    if (window.MutationObserver) { new MutationObserver(update).observe(list, { childList: true }); }
+  }
+
+  function init() {
+    var root = $("tsx-root");
+    if (!root || !$("trc-root")) { return false; }
+    if (root.getAttribute("data-tsx-ready") === "1") { return true; }
+    root.setAttribute("data-tsx-ready", "1");
+    document.body.classList.add("tsx-on");
+    var trcW = $("trc-root").offsetWidth;
+    if (trcW > 300) { root.style.setProperty("max-width", trcW + "px", "important"); }
+
+    // Put this tab bar first on the page.
+    var myFe = feOf(root);
+    if (myFe) { myFe.style.setProperty("order", "-1", "important"); myFe.style.setProperty("grid-column", "2 / -2", "important"); }
+    var lists = ["trc-now", "trc-next"], L;
+    for (L = 0; L < lists.length; L++) { addMore($(lists[L])); }
+    var secs = [secOf(root), secOf($("trc-root")), $("arn-root") ? secOf($("arn-root")) : null], s;
+    for (s = 0; s < secs.length; s++) { trim(secs[s]); }
+
+    var tabs = root.querySelectorAll(".tsx-tab"), i;
+    for (i = 0; i < tabs.length; i++) {
+      tabs[i].addEventListener("click", function () {
+        var name = this.getAttribute("data-tsx-tab");
+        show(name, true);
+        if (window.history && window.history.replaceState) { window.history.replaceState(null, "", "#" + name); }
+      });
+    }
+
+    // Links inside the tools that jump to another part of the page open the matching tab.
+    document.addEventListener("click", function (e) {
+      var a = up(e.target, function (x) { return x.tagName === "A"; });
+      if (!a) { return; }
+      var href = a.getAttribute("href") || "";
+      var id = "";
+      if (href.charAt(0) === "#") { id = href.slice(1); }
+      else if (href.indexOf("/transit-study-center#") === 0) { id = href.split("#")[1]; }
+      if (!id) { return; }
+      if (PANELS[id]) { e.preventDefault(); show(id, true); return; }
+      if (goToId(id, true)) { e.preventDefault(); }
+    }, true);
+
+    var hash = (window.location.hash || "").replace("#", "");
+    if (PANELS[hash]) { show(hash, false); }
+    else if (!goToId(hash, true)) { show("start", false); }
+    window.addEventListener("hashchange", function () {
+      var h = (window.location.hash || "").replace("#", "");
+      if (PANELS[h]) { show(h, true); } else { goToId(h, true); }
+    });
+    return true;
+  }
+
+  if (!init()) {
+    var n = 0;
+    var timer = setInterval(function () { n++; if (init() || n > 80) { clearInterval(timer); } }, 250);
+  }
+})();
+</script>
+
+  
+  
+
+
+
+</div>
+
+<style class="transform-vars">
+    .fe-block-yui_3_17_2_1_1795571123530_1217 {
+      --opacity: 100%;
+      --translate-x: 0px;
+      --translate-y: 0px;
+      --rotation: 0deg;
+      --scale-x: 100%;
+      --scale-y: 100%;
+      --skew-x: 0deg;
+      --skew-y: 0deg;
+      --origin-x: 50%;
+      --origin-y: 50%;
+      --block-transform: none;
+
+      opacity: var(--opacity, 1);
+      transform: var(--block-transform);
+      transform-origin: var(--origin-x) var(--origin-y);
+    }
+  </style><style class="transform-overrides-vars">
+  
+</style>
+
+</div></div></div></div></div>
+    </div>
+  
+  </div>
+  
+</section>
+
+    
+  
+    
+      
+      
+
+
+  
+  
+
+
+
+
+
+
+
+
+
+
+
+<section
+  data-test="page-section"
+  
+  data-section-theme=""
+  class='page-section 
+    
+      full-bleed-section
+      layout-engine-section
+    
+    background-width--full-bleed
+    
+      section-height--medium
+    
+    
+      content-width--wide
+    
+    horizontal-alignment--center
+    vertical-alignment--middle
+    
+      
+    
+    
+    '
+  
+  data-section-id="6ac48d8d6cb960734787a8ab"
+  
+  data-controller="SectionWrapperController"
+  data-current-styles="{
+&quot;imageOverlayOpacity&quot;: 0.15,
+&quot;backgroundWidth&quot;: &quot;background-width--full-bleed&quot;,
+&quot;sectionHeight&quot;: &quot;section-height--medium&quot;,
+&quot;customSectionHeight&quot;: 10,
+&quot;horizontalAlignment&quot;: &quot;horizontal-alignment--center&quot;,
+&quot;verticalAlignment&quot;: &quot;vertical-alignment--middle&quot;,
+&quot;contentWidth&quot;: &quot;content-width--wide&quot;,
+&quot;customContentWidth&quot;: 50,
+&quot;sectionTheme&quot;: &quot;&quot;,
+&quot;sectionAnimation&quot;: &quot;none&quot;,
+&quot;backgroundMode&quot;: &quot;image&quot;
+}"
+  data-current-context="{
+&quot;video&quot;: null,
+&quot;backgroundImageId&quot;: null,
+&quot;backgroundMediaEffect&quot;: null,
+&quot;divider&quot;: null,
+&quot;typeName&quot;: &quot;page&quot;
+}"
+  data-animation="none"
+  data-fluid-engine-section
+   
+  
+    
+  
+  
+  
+  
+  
+
+
+  data-sqsp-section="fluid-engine"
+
+
+>
+  <div
+    class="section-border"
+    
+  >
+    <div class="section-background">
+    
+      
+    
+    </div>
+  </div>
+  <div
+    class='content-wrapper'
+    style='
+      
+        
+      
+    '
+  >
+    <div
+      class="content"
+      
+    >
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      <div data-fluid-engine="true"><style>
+
+.fe-6ac48d8d6e42901387fdd530 {
+  --grid-gutter: calc(var(--sqs-mobile-site-gutter, 6vw) - 11.0px);
+  --cell-max-width: calc( ( var(--sqs-site-max-width, 1500px) - (11.0px * (8 - 1)) ) / 8 );
+
+  display: grid;
+  position: relative;
+  grid-area: 1/1/-1/-1;
+  grid-template-rows: repeat(6,minmax(24px, auto));
+  grid-template-columns:
+    minmax(var(--grid-gutter), 1fr)
+    repeat(8, minmax(0, var(--cell-max-width)))
+    minmax(var(--grid-gutter), 1fr);
+  row-gap: 11.0px;
+  column-gap: 11.0px;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+@media (min-width: 768px) {
+  .background-width--inset .fe-6ac48d8d6e42901387fdd530 {
+    --inset-padding: calc(var(--sqs-site-gutter) * 2);
+  }
+
+  .fe-6ac48d8d6e42901387fdd530 {
+    --grid-gutter: calc(var(--sqs-site-gutter, 4vw) - 11.0px);
+    --cell-max-width: calc( ( var(--sqs-site-max-width, 1500px) - (11.0px * (24 - 1)) ) / 24 );
+    --inset-padding: 0vw;
+
+    --row-height-scaling-factor: 0.0215;
+    --container-width: min(var(--sqs-site-max-width, 1500px), calc(100vw - var(--sqs-site-gutter, 4vw) * 2 - var(--inset-padding) ));
+
+    grid-template-rows: repeat(447,minmax(calc(var(--container-width) * var(--row-height-scaling-factor)), auto));
+    grid-template-columns:
+      minmax(var(--grid-gutter), 1fr)
+      repeat(24, minmax(0, var(--cell-max-width)))
+      minmax(var(--grid-gutter), 1fr);
+  }
+}
+
+
+  .fe-block-yui_3_17_2_1_1791266175093_430 {
+    grid-area: 1/2/7/10;
+    z-index: 1;
+
+    @media (max-width: 767px) {
+      
+        
+      
+      
+    }
+  }
+
+  .fe-block-yui_3_17_2_1_1791266175093_430 .sqs-block {
+    justify-content: flex-start;
+  }
+
+  .fe-block-yui_3_17_2_1_1791266175093_430 .sqs-block-alignment-wrapper {
+    align-items: flex-start;
+  }
+
+  @media (min-width: 768px) {
+    .fe-block-yui_3_17_2_1_1791266175093_430 {
+      grid-area: 1/2/446/6;
+      z-index: 1;
+
+      
+        
+      
+
+      
+    }
+
+    .fe-block-yui_3_17_2_1_1791266175093_430 .sqs-block {
+      justify-content: flex-start;
+    }
+
+    .fe-block-yui_3_17_2_1_1791266175093_430 .sqs-block-alignment-wrapper {
+      align-items: flex-start;
+    }
+  }
+
+</style><div class="fluid-engine fe-6ac48d8d6e42901387fdd530"><div class="fe-block fe-block-yui_3_17_2_1_1791266175093_430">
