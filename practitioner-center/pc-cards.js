@@ -18,7 +18,7 @@
     '/store': { pic: 'sample', at: '#aiasg-root', how: 'after', h: 'Want to make readings like these for your clients?', p: 'The Practitioner Center gives astrologers, coaches and readers the Adventures interpretation library and chart tools, with your practice name on every PDF. $23 a month.', alt: 'The cover and a page of a sample birth chart reading' },
     '/astrocartography': { pic: 'places', at: '#acgc', how: 'after', h: 'Helping a client choose where to live?', p: 'Chart Design in the Practitioner Center draws relocated charts for any city and a local space compass, then saves them to the client\u2019s file to print with your practice name.', alt: 'A local space compass and a relocated chart from Chart Design' },
     '/asteroid-center': { pic: 'asteroids', at: END, how: 'end', h: 'Do you read asteroids for clients?', p: 'Chart Design in the Practitioner Center places Chiron, Ceres, Pallas, Juno, Vesta and Eris in the client\u2019s chart, ready to save and print with your practice name.', alt: 'Two birth charts with Chiron and the asteroids from Chart Design' },
-    '/transit-study-center': { pic: 'timeline', at: END, last: 1, how: 'end', h: 'Following transits for clients?', p: 'The Practitioner Center builds a one year timeline of transits, progressions and solar arcs for any client, and draws the year as a graphic ephemeris.', alt: 'A one year timeline of transits from the Practitioner Center' },
+    '/transit-study-center': { pic: 'timeline', at: '#atr-root', how: 'after', h: 'Following transits for clients?', p: 'The Practitioner Center builds a one year timeline of transits, progressions and solar arcs for any client, and draws the year as a graphic ephemeris.', alt: 'A one year timeline of transits from the Practitioner Center' },
     '/destiny-matrix-center': { pic: 'matrix', at: END, how: 'end', h: 'Do you read the Destiny Matrix for clients?', p: 'The Practitioner Center draws the matrix from a birth date and writes a client reading on talents, comfort zone, karmic tail, ancestral lines and life purposes.', alt: 'A Destiny Matrix chart from the Practitioner Center' },
     '/solar-arc-station': { pic: 'arc', at: END, how: 'end', h: 'Using solar arcs with clients?', p: 'Chart Design in the Practitioner Center draws solar arcs around the birth chart, or in three rings with progressions, and saves them to each client\u2019s file.', alt: 'A three-ring chart and a solar arc chart from Chart Design' },
     '/return-station': { pic: 'returns', at: END, how: 'end', h: 'Reading returns for clients?', p: 'The Practitioner Center draws solar, lunar and planet returns for any place, and writes a solar return reading you can send with your practice name.', alt: 'A solar return and a lunar return from Chart Design' },
@@ -38,7 +38,7 @@
   function esc(s) { return s.replace(/&/g, '&amp;').replace(/"/g, '&quot;'); }
   function place() {
     if (document.querySelector('.pcx-card')) { return; }
-    var at = document.querySelector(c.at), all; if (at && c.last) { all = document.querySelectorAll(c.at); at = all[all.length - 1]; }
+    var at = document.querySelector(c.at);
     if (!at) { if (++tries < 40) { setTimeout(place, 300); } return; }
     if (!document.getElementById('pcx-style')) { var st = document.createElement('style'); st.id = 'pcx-style'; st.textContent = CSS; document.head.appendChild(st); }
     var el = document.createElement('aside'); el.className = 'pcx-card'; el.setAttribute('aria-label', 'For practitioners');
